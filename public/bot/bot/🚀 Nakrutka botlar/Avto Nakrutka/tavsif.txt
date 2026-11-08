@@ -1,0 +1,2 @@
+SMM xizmatlarni sotish uchun mukammal bot turi. Ushbu botda bo'lim, ichki bo'lim va xizmatlarni cheksiz qo'shishingiz, tahrirlashingiz va o'chirishingiz mumkin. Cheklanmagan tarzda majburiy obuna ulash, adminlar va hamyonlar qo'shishinguz mumkin. Botdagi tugma va matnlarni tahrirlash imkoniyati bor. Nakrutka uchun ViP status qo'shilgan va hohlagan saytingizdan API havola hamda API kalit ulashingiz mumkin.
+va xizmat qo'yish juda oson chunki narx qo'yish foizli

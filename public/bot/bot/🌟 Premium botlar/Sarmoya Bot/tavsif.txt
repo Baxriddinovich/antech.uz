@@ -1,0 +1,3 @@
+Invest bot - keng imkoniyatlar, mukammal boshqaruv va ishonchli tizim.
+Kanallar hamyonlar va yechib olib tizimlarini qo'shish cheklanmagan. Admin panel orqali pul kiritish va chiqarishni minimal miqdorini belgilash kiritgan pulini necha % oshishini belgilashingiz mumkin
+Va kiritilgan sarmoya nechi kun turadi shuni xam belgilashi mumkun.

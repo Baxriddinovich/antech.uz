@@ -1,0 +1,1 @@
+Kanallarni ko'tarish uchun qulay bot turi. Botda odamlarni qiziqtirish uchun har xil funksiyalar mavjud va bu borada kanallarga aktiv o'zbek obunachi yig'ib olishingiz mumkin.

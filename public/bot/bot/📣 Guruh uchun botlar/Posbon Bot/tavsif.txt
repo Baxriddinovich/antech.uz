@@ -1,0 +1,1 @@
+Ushbu bot guruhingizni boshqarishga yordam beradi juda ham ko'p ishlarni qila oladi masalan odam qo'shganlarni sanaydi, guruhga kanalni bog'laydi, ya'ni guruh a'zolari bog'langan kanalga a'zo bo'lmaguncha guruhga yozolmaydigan bo'ladi va boshqa ko'plab imkoniyatga ega admin paneli orqali statistikani ko'rish, foydalanuvchilarga va guruhlarga habar yuborish imkoni bor.

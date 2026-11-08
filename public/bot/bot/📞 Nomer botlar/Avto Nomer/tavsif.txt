@@ -1,0 +1,1 @@
+Siz bu botga kerakli API ni ulab turli tarmoqlar uchun nomerlarni avto olishingiz mumkin yahshigina admin panelga ega.

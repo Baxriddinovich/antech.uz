@@ -1,0 +1,1 @@
+Ushbu bot yordamida Telegram kanali adminlari kanallar va kanallardagi reklama narxi haqida ma'lumot almashadilar admin paneli mavjud.
