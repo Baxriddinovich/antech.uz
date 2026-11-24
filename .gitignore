@@ -1,0 +1,3 @@
+/shop-config.php
+/public/shop/assets/uploads/*
+!/public/shop/assets/uploads/.gitkeep

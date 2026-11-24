@@ -861,17 +861,17 @@ select{appearance:none}
             <p class="section-desc">Telefon do'konlari uchun yaratilgan premium veb-saytlar namunalari</p>
         </div>
         <div class="portfolio-grid">
-            <div class="portfolio-card reveal reveal-delay-1">
+            <a href="/shop/" target="_blank" rel="noopener" class="portfolio-card reveal reveal-delay-1" style="display:block;color:inherit;text-decoration:none">
                 <div class="portfolio-mockup">
                     <div class="mock-phone"></div>
-                    <div class="mock-label">iPhone Store</div>
+                    <div class="mock-label">MobilShop</div>
                 </div>
                 <div class="portfolio-overlay">
-                    <h3>iPhone Premium Store</h3>
-                    <p>Landing page — Apple mahsulotlari do'koni</p>
-                    <div class="view-btn">Ko'rish →</div>
+                    <h3>MobilShop — Telefon Do'koni</h3>
+                    <p>To'liq ishlaydigan demo: katalog, savatcha, buyurtma va admin panel</p>
+                    <div class="view-btn">Demoni ko'rish →</div>
                 </div>
-            </div>
+            </a>
             <div class="portfolio-card reveal reveal-delay-2">
                 <div class="portfolio-mockup">
                     <div class="mock-phone"></div>
