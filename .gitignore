@@ -1,3 +1,18 @@
 /shop-config.php
+# Admin-uploaded product images are random-hex named and excluded from git;
+# curated seed/demo images (slug-named) are committed explicitly below.
 /public/shop/assets/uploads/*
 !/public/shop/assets/uploads/.gitkeep
+!/public/shop/assets/uploads/placeholder.svg
+!/public/shop/assets/uploads/iphone-15-pro-128gb.jpg
+!/public/shop/assets/uploads/iphone-14-256gb.jpg
+!/public/shop/assets/uploads/samsung-galaxy-s24-ultra.jpg
+!/public/shop/assets/uploads/samsung-galaxy-a55.jpg
+!/public/shop/assets/uploads/xiaomi-14t.jpg
+!/public/shop/assets/uploads/redmi-note-13-pro.jpg
+!/public/shop/assets/uploads/realme-12-pro.jpg
+!/public/shop/assets/uploads/ipad-10th-gen.jpg
+!/public/shop/assets/uploads/xiaomi-pad-6.jpg
+!/public/shop/assets/uploads/airpods-pro-2.jpg
+!/public/shop/assets/uploads/samsung-galaxy-buds-2.jpg
+!/public/shop/assets/uploads/anker-20w-zaryadlovchi.jpg
