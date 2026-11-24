@@ -799,6 +799,7 @@ select{appearance:none}
         </p>
         <div class="hero-buttons" id="heroBtns">
             <a href="#contact" class="btn-primary"><span>Sayt Buyurtma Qilish</span></a>
+            <a href="/shop/" target="_blank" rel="noopener" class="btn-secondary">Demo ko'rish</a>
             <a href="#contact" class="btn-secondary">Bog'lanish</a>
         </div>
     </div>
