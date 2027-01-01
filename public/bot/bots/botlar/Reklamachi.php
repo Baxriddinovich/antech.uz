@@ -118,7 +118,7 @@ function sms($id,$text,$m){
 return bot('sendMessage',[
 'chat_id'=>$id,
 'text'=>"<b>$text</b>",
-"parse_mode"=>HTML,
+"parse_mode"=>"HTML",
 "reply_markup"=>$m,
 ]);
 }
@@ -801,7 +801,7 @@ foreach($us as $as){
 $ok=bot('sendMessage',[
 'chat_id'=>$as,
 'text'=>$text,
-'parse_mode'=>HTML,
+'parse_mode'=>"HTML",
 ]);
 if($ok->ok=="1") {
 $y=get("user/true.txt");
@@ -1128,8 +1128,8 @@ sms($cid,"Kanalingizda reklama chegirmasini tanlang yoki kiriting:",json_encode(
 ]));
 put("user/$cid.step","new_4");
 $f=json_decode(get("user/$cid-order.json"),1);
-$s['toifa']=$f[toifa];
-$s['link']=$f[link];
+$s['toifa']=$f['toifa'];
+$s['link']=$f['link'];
 $s['narx']=$text;
 $s['chegirma']=null;
 $s['top']=null;
@@ -1150,8 +1150,8 @@ edit($chat_id,$message_id,"Kanalingizda reklama chegirmasini tanlang yoki kiriti
 ]));
 put("user/$chat_id.step","new_4");
 $f=json_decode(get("user/$chat_id-order.json"),1);
-$s['toifa']=$f[toifa];
-$s['link']=$f[link];
+$s['toifa']=$f['toifa'];
+$s['link']=$f['link'];
 $s['narx']=$narx;
 $s['chegirma']=null;
 $s['top']=null;
@@ -1173,9 +1173,9 @@ sms($cid,"Reklama postining yuqori qism (TOP) da boʻlishi kafolatlangan soatlar
 ]));
 put("user/$cid.step","new_5");
 $f=json_decode(get("user/$cid-order.json"),1);
-$s['toifa']=$f[toifa];
-$s['link']=$f[link];
-$s['narx']=$f[narx];
+$s['toifa']=$f['toifa'];
+$s['link']=$f['link'];
+$s['narx']=$f['narx'];
 $s['chegirma']=$text;
 $s['top']=null;
 $s['lenta']=null;
@@ -1192,9 +1192,9 @@ edit($chat_id,$message_id,"Reklama postining yuqori qism (TOP) da boʻlishi kafo
 ]));
 put("user/$chat_id.step","new_5");
 $f=json_decode(get("user/$chat_id-order.json"),1);
-$s['toifa']=$f[toifa];
-$s['link']=$f[link];
-$s['narx']=$f[narx];
+$s['toifa']=$f['toifa'];
+$s['link']=$f['link'];
+$s['narx']=$f['narx'];
 $s['chegirma']=$fo;
 $s['top']=null;
 $s['lenta']=null;
@@ -1214,10 +1214,10 @@ sms($cid,"Reklama posti tasmadan (kanaldan) necha soatdan keyin olib tashlanishi
 ]));
 put("user/$cid.step","new_5_1");
 $f=json_decode(get("user/$cid-order.json"),1);
-$s['toifa']=$f[toifa];
-$s['link']=$f[link];
+$s['toifa']=$f['toifa'];
+$s['link']=$f['link'];
 $s['narx']=$f['narx'];
-$s['chegirma']=$f[chegirma];
+$s['chegirma']=$f['chegirma'];
 $s['top']=$text;
 $s['lenta']=null;
 $s['PR']=null;
@@ -1232,9 +1232,9 @@ edit($chat_id,$message_id,"Reklama postining yuqori qism (KANAL) da boʻlishi ka
 ]));
 put("user/$chat_id.step","new_5_1");
 $f=json_decode(get("user/$chat_id-order.json"),1);
-$s['toifa']=$f[toifa];
-$s['link']=$f[link];
-$s['narx']=$f[narx];
+$s['toifa']=$f['toifa'];
+$s['link']=$f['link'];
+$s['narx']=$f['narx'];
 $s['chegirma']=$f['chegirma'];
 $s['top']=$fo;
 $s['lenta']=null;
@@ -1255,11 +1255,11 @@ sms($cid,"Kanalingiz bilan o'zaro PR mumkinmi? (Reklamani shu kabi kanallarning 
 ]));
 put("user/$cid.step","new_5_2");
 $f=json_decode(get("user/$cid-order.json"),1);
-$s['toifa']=$f[toifa];
-$s['link']=$f[link];
+$s['toifa']=$f['toifa'];
+$s['link']=$f['link'];
 $s['narx']=$f['narx'];
-$s['chegirma']=$f[chegirma];
-$s['top']=$f[top];
+$s['chegirma']=$f['chegirma'];
+$s['top']=$f['top'];
 $s['lenta']=$text;
 $s['PR']=null;
 put("user/$cid-order.json",json_encode($s,JSON_PRETTY_PRINT));
@@ -1273,11 +1273,11 @@ edit($chat_id,$message_id,"Kanalingiz bilan o'zaro PR mumkinmi? (Reklamani shu k
 ]));
 put("user/$chat_id.step","new_5_2");
 $f=json_decode(get("user/$chat_id-order.json"),1);
-$s['toifa']=$f[toifa];
-$s['link']=$f[link];
-$s['narx']=$f[narx];
+$s['toifa']=$f['toifa'];
+$s['link']=$f['link'];
+$s['narx']=$f['narx'];
 $s['chegirma']=$f['chegirma'];
-$s['top']=$f[top];
+$s['top']=$f['top'];
 $s['lenta']=$fo;
 $s['PR']=null;
 put("user/$chat_id-order.json",json_encode($s,JSON_PRETTY_PRINT));
@@ -1288,42 +1288,42 @@ if(($cstep=="new_5_2" and $data)){
 $fo=explode("=",$data)[1];
 put("user/$chat_id.step","new_5_3");
 $f=json_decode(get("user/$chat_id-order.json"),1);
-$s['toifa']=$f[toifa];
-$s['link']=$f[link];
-$s['narx']=$f[narx];
+$s['toifa']=$f['toifa'];
+$s['link']=$f['link'];
+$s['narx']=$f['narx'];
 $s['chegirma']=$f['chegirma'];
-$s['top']=$f[top];
-$s['lenta']=$f[lenta];
+$s['top']=$f['top'];
+$s['lenta']=$f['lenta'];
 $s['PR']=$fo;
 put("user/$chat_id-order.json",json_encode($s,JSON_PRETTY_PRINT));
 $fi=json_decode(get("user/$chat_id-order.json"),1);
 $cou=bot('getChatMembersCount',[
-'chat_id'=>$fi[link],
+'chat_id'=>$fi['link'],
 ])->result;
-if($fi[chegirma]=="Chegirma yoq"){
+if($fi['chegirma']=="Chegirma yoq"){
 }else{
 $ft="%";
 }
-if($fi[lenta]=="Doimiy"){
+if($fi['lenta']=="Doimiy"){
 }else{
 $ls="soat";
 }
-if($fi[top]=="Bir soatdan kamroq"){
+if($fi['top']=="Bir soatdan kamroq"){
 }else{
 $ts="soat";
 }
 $cheg=$fi['narx']/100*$fi['chegirma'];
-$cheg=$fi[narx]-$cheg;
+$cheg=$fi['narx']-$cheg;
 sms($chat_id,"
-📢 Kanal: ".$fi[link]."
-🔘 Toifa: ".$fi[toifa]."
+📢 Kanal: ".$fi['link']."
+🔘 Toifa: ".$fi['toifa']."
 📈 Foydalanuvchilar: $cou
-💳 Reklama narxi: ".number($fi[narx])." ₽
-⬇️ Chegirma: ".$fi[chegirma]." $ft
+💳 Reklama narxi: ".number($fi['narx'])." ₽
+⬇️ Chegirma: ".$fi['chegirma']." $ft
 💵 Chegirmadagi narxi: ".number($cheg)." ₽
-🔝 TOP dagi turish muddati: ".$fi[top]." $ts
-🔛 Lentada turish muddati: ".$fi[lenta]." $ls
-🤝 O'zaro PR: ".$fi[PR]."
+🔝 TOP dagi turish muddati: ".$fi['top']." $ts
+🔛 Lentada turish muddati: ".$fi['lenta']." $ls
+🤝 O'zaro PR: ".$fi['PR']."
 ✅ Admin: Sizning user",null);
 
 sms($chat_id,"📃 Malumotlar to'g'ri bolsa e'lon $elon kanaliga yuboriladi.",json_encode([
@@ -1339,17 +1339,17 @@ $fo=explode("=",$data)[1];
 if($fo=="SEND"){
 $fi=json_decode(get("user/$chat_id-order.json"),1);
 $cou=bot('getChatMembersCount',[
-'chat_id'=>$fi[link],
+'chat_id'=>$fi['link'],
 ])->result;
-if($fi[chegirma]=="Chegirma yoq"){
+if($fi['chegirma']=="Chegirma yoq"){
 }else{
 $f="%";
 }
-if($fi[lenta]=="Doimiy"){
+if($fi['lenta']=="Doimiy"){
 }else{
 $ls="soat";
 }
-if($fi[top]=="Bir soatdan kamroq"){
+if($fi['top']=="Bir soatdan kamroq"){
 }else{
 $ts="soat";
 }
@@ -1359,20 +1359,20 @@ $me=$menu;
 $me=$menu2;
 }
 $cheg=$fi['narx']/100*$fi['chegirma'];
-$cheg=$fi[narx]-$cheg;
+$cheg=$fi['narx']-$cheg;
 sms($elon,"
-📢 Kanal: ".$fi[link]."
-🔘 Toifa: ".$fi[toifa]."
+📢 Kanal: ".$fi['link']."
+🔘 Toifa: ".$fi['toifa']."
 📈 Foydalanuvchilar: $cou
-💳 Reklama narxi: ".number($fi[narx])." ₽
-⬇️ Chegirma: ".$fi[chegirma]." $f
+💳 Reklama narxi: ".number($fi['narx'])." ₽
+⬇️ Chegirma: ".$fi['chegirma']." $f
 💵 Chegirmadagi narxi: ".number($cheg)." ₽
-🔝 TOP dagi turish muddati: ".$fi[top]." $ts
-🔛 Lentada turish muddati: ".$fi[lenta]." $ls
-🤝 O'zaro PR: ".$fi[PR]."
+🔝 TOP dagi turish muddati: ".$fi['top']." $ts
+🔛 Lentada turish muddati: ".$fi['lenta']." $ls
+🤝 O'zaro PR: ".$fi['PR']."
 ✅ Admin: @$user_name",json_encode([
 'inline_keyboard'=>[
-[['text'=>"📢 Kanalni ko‘rish",'url'=>"https://".str_replace("@","t.me/",$fi[link])]],
+[['text'=>"📢 Kanalni ko‘rish",'url'=>"https://".str_replace("@","t.me/",$fi['link'])]],
 [['text'=>"💬 Aloqa",'url'=>"tg://user?id=$chat_id"]],
 [['text'=>"➕ Kanalingizni qo‘shing",'url'=>"t.me/$botuser"]],
 ]
@@ -1403,7 +1403,7 @@ Doʻstingiz sizni taklif qila olmaydi!",null);
 }else{
 put("data/".$cid.".id",$refid);
 if(joinchat($cid)==1 and joinR($refid,$cid)==1 and joinchat($refid)==1) {
-$refname=bot('getChat',[chat_id=>$refid])->result->first_name;
+$refname=bot('getChat',['chat_id'=>$refid])->result->first_name;
 sms($cid,"🔔 Sizni: $refname taklif etdi",null);
 addstat($refid);
 $id = "$cid\n";
@@ -1415,7 +1415,7 @@ $pul=get("user/$refd.pul");
 $pul=$pul+$ref;
 put("user/".$refd.".pul",$pul);
 sms($refd,"+$ref $valyuta",null);
-put("data/$cid",0);
+put("data/$cid.id",0);
 }
 }
 }

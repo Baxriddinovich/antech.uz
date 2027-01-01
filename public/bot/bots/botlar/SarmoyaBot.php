@@ -1224,6 +1224,20 @@ $pay2 = json_encode([
 ]);
 }
 
+$turi = file_get_contents("sozlamalar/number/turi.txt");
+$more = explode("\n",$turi);
+$soni = substr_count($turi,"\n");
+$keys=[];
+for ($for = 1; $for <= $soni; $for++) {
+$title=str_replace("\n","",$more[$for]);
+$keys[]=["text"=>"$title","callback_data"=>"pay-$title"];
+$keysboard2 = array_chunk($keys, 2);
+$keysboard2[] = [['text'=>"◀️ Orqaga",'callback_data'=>"orqaga12"]];
+$pay = json_encode([
+'inline_keyboard'=>$keysboard2,
+]);
+}
+
 if($text == "💵 Yechish tizimi" and in_array($cid,$admin)){
 if($yechturi == null){
 bot('SendMessage',[
@@ -2217,7 +2231,7 @@ file_put_contents("sozlamalar/invest/$ccid/invest.kun",json_encode($d));
 date_default_timezone_set('Asia/Tashkent'); 
 $t=date("d"); 
 $glob=glob("sozlamalar/invest/*/invest.txt"); 
-foreach($glob as $globa){ 
+foreach($glob as $globa){
 $ids = str_replace(["sozlamalar/invest/","/invest.txt"], ["",""], $globa); 
 $files = json_decode(file_get_contents("sozlamalar/invest/$ids/invest.kun")); 
 echo $files->kun; 
@@ -2231,9 +2245,9 @@ $pulber=file_get_contents("sozlamalar/invest/$ids/invest.txt");
 $pul = file_get_contents("foydalanuvchi/hisob/$ids.txt");
 $m = $pul + $pulber;
 file_put_contents("foydalanuvchi/hisob/$ids.txt",$m);
-$inchiq=file_get_contents("foydalanuvchi/invest/$fid.inchiq");
+$inchiq=file_get_contents("foydalanuvchi/invest/$ids.inchiq");
 $plus=$inchiq+$pulber;
-file_put_contents("foydalanuvchi/invest/$fid.ininchiq","$plus");
+file_put_contents("foydalanuvchi/invest/$ids.inchiq","$plus");
 bot('sendMessage',[ 
 'chat_id'=>$ids, 
 'text'=>"<b>🪪 Sarmoyangiz muvaffaqiyatli tugatildi!</b>
@@ -2270,20 +2284,6 @@ bot('sendMessage',[
 ]])
 ]);
 unlink("foydalanuvchi/zayafka.$cid");
-}
-
-$turi = file_get_contents("sozlamalar/number/turi.txt");
-$more = explode("\n",$turi);
-$soni = substr_count($turi,"\n");
-$keys=[];
-for ($for = 1; $for <= $soni; $for++) {
-$title=str_replace("\n","",$more[$for]);
-$keys[]=["text"=>"$title","callback_data"=>"pay-$title"];
-$keysboard2 = array_chunk($keys, 2);
-$keysboard2[] = [['text'=>"◀️ Orqaga",'callback_data'=>"orqaga12"]];
-$pay = json_encode([
-'inline_keyboard'=>$keysboard2,
-]);
 }
 
 if($data == "yechish"){
@@ -2945,7 +2945,7 @@ if($tx=="$tugma4" and joinchat($fid)=="true"){
 if($ads==null){
 $ad="@$botname";
 }else{
-$ad=="$ads";
+$ad="$ads";
 }
 bot('sendMessage',[
 'chat_id'=>$cid,

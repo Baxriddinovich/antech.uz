@@ -4076,7 +4076,6 @@ bot('sendMessage',[
 [['text'=>"Javob yozish",'callback_data'=>"yozish=$cid"]],
 ]])
 ]);
-}
 bot('sendMessage',[
 'chat_id'=>$cid,
 'text'=>"<b>✅ Murojaatingiz yuborildi.</b>
@@ -4086,7 +4085,7 @@ bot('sendMessage',[
 'reply_markup'=>$menyu,
 ]);
 unlink("step/$cid.txt");
-}
+}}
 
 if(mb_stripos($data,"yozish=")!==false){
 $odam=explode("=",$data)[1];

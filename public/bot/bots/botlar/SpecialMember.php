@@ -1419,7 +1419,7 @@ bot('sendMessage',[
 'chat_id'=>$cid2,
 'text'=>"<b>⚠️ Buyurtma qabul qilinmadi!</b>",
 'parse_mode'=>"html",
-',reply_markup'=>$menyu,
+'reply_markup'=>$menyu,
 ]);
 unlink("step/$cid2.url");
 unlink("step/$cid2.son");
@@ -1444,8 +1444,8 @@ file_put_contents("buyurtma/$pls/miqdor.txt","$miqdor");
 file_put_contents("buyurtma/$pls/soni.txt","$son");
 file_put_contents("buyurtma/$pls/api.txt","$api");
 file_put_contents("buyurtma/$pls/sayt.txt","$sayt");
-$fy = file_get_contents("buyurtma/$ccid.txt");
-file_put_contents("buyurtma/$ccid.txt","$fy\n$pls");
+$fy = file_get_contents("buyurtma/$cid2.txt");
+file_put_contents("buyurtma/$cid2.txt","$fy\n$pls");
 bot('sendMessage',[
 'chat_id'=>$cid2,
 'text'=>"<b>✅ Buyurtma qabul qilindi!

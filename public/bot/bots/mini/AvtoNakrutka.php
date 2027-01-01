@@ -1337,7 +1337,7 @@ bot('deleteMessage',[
 'chat_id'=>$cid2,
 'message_id'=>$update->callback_query->message->message_id,
 ]);
-file_put_contents("step/by.$cid2");
+file_put_contents("step/by.$cid2","");
 $nak = file_get_contents("step/by.$cid2");
 if(stripos($nak,"$callfrid") !== false){
 bot('sendMessage',[
@@ -1356,7 +1356,7 @@ bot('sendMessage',[
 'chat_id'=>$cid2,
 'text'=>"<b>⚠️ Buyurtma qabul qilinmadi!</b>",
 'parse_mode'=>"html",
-',reply_markup'=>$menyu,
+'reply_markup'=>$menyu,
 ]);
 unlink("step/$cid2.url");
 unlink("step/$cid2.son");
@@ -1379,8 +1379,8 @@ file_put_contents("buyurtma/$pls/order.txt","$order");
 file_put_contents("buyurtma/$pls/egasi.txt","$cid2");
 file_put_contents("buyurtma/$pls/soni.txt","$son");
 file_put_contents("buyurtma/$pls/miqdor.txt","$miqdor");
-$fy = file_get_contents("buyurtma/$ccid.txt");
-file_put_contents("buyurtma/$ccid.txt","$fy\n$pls");
+$fy = file_get_contents("buyurtma/$cid2.txt");
+file_put_contents("buyurtma/$cid2.txt","$fy\n$pls");
 $bolim = file_get_contents("step/$cid2.bol");
 $ich = file_get_contents("step/$cid2.ich");
 $xiz = file_get_contents("step/$cid2.xiz");
@@ -3329,7 +3329,7 @@ $text",
 
 if(mb_stripos($data, "editXts-")!==false){
 $xiz = explode("-",$data)[1];
-$ichki = file_put_contents("step/$cid2.ich");
+$ichki = file_get_contents("step/$cid2.ich");
 $bolim = file_get_contents("step/$cid2.bol");
 bot('deleteMessage',[
 'chat_id'=>$cid2,

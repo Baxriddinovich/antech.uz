@@ -62,12 +62,12 @@ a{color:#888}.e{color:#f87171}
 <script>
 const $=i=>document.getElementById(i);let last='';
 async function ask(prev){
-  $('b').disabled=$('x').disabled=true;$('o').hidden=false;$('n').textContent='';$('o').textContent="O'ylayapti... (1-2 daqiqa)";
+  $('b').disabled=$('x').disabled=true;$('o').hidden=true;$('n').textContent='';
   const f=new FormData();f.append('action','ask');f.append('csrf','<?= $_SESSION['csrf'] ?>');
-  f.append('prompt',$('p').value);f.append('lang',$('l').value);
+  const M={full:"Faqat yechim kodini ber, tushuntirish va g'oyasiz.\n\n"};const T="Vaqt limitidan (TLE) oshmasligi uchun masalaning cheklovlariga mos eng optimal algoritmni tanla. ";const R=T+($('l').value==='py'?"Python: sys kutubxonasini UMUMAN ishlatma (import sys yo'q), kiritish uchun faqat input(), chiqarish uchun print(). Kodni imkon qadar juda sodda yoz. Tez ishlashi uchun ma'lumotni bir marta o'qib, oddiy usullar bilan ishla.\n\n":$('l').value==='cpp'?"Kirish/chiqish uchun faqat cin va cout ishlat; scanf, printf, puts, gets, getchar ni ISHLATMA. Kiritishni tekshirma: if(cin>>a), while(cin>>a) kabi tekshiruvlarsiz, oddiy cin>>a yoz (testlar to'g'ri deb hisobla). Kodni imkon qadar juda sodda yoz. Kodning boshiga ios_base::sync_with_stdio(false); cin.tie(0); qo'sh.\n\n":'');f.append('prompt',R+M.full+$('p').value);f.append('lang',$('l').value);
   if(prev){f.append('prev',prev);f.append('verdict',$('v').value);}
-  try{const r=await fetch('/bek/',{method:'POST',body:f});const j=await r.json();last=j.answer;$('o').textContent=last;$('n').textContent=j.note||'';$('w').hidden=false;cp();}
-  catch(e){$('o').textContent='Xato: '+e}
+  try{const r=await fetch('/bek/',{method:'POST',body:f});const j=await r.json();last=j.answer;$('o').hidden=false;$('o').textContent=last;$('n').textContent=j.note||'';$('w').hidden=false;cp();}
+  catch(e){$('o').hidden=false;$('o').textContent='Xato: '+e}
   $('b').disabled=$('x').disabled=false;
 }
 $('b').onclick=()=>{$('w').hidden=true;$('v').value='';ask('')};

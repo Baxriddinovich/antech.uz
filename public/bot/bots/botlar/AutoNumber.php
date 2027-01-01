@@ -40,7 +40,7 @@ if($uns == true){
 bot('sendMessage',[
 'chat_id'=>$id,
 'text'=>"<b>⚠️ Botdan to'liq foydalanish uchun quyidagi kanallarimizga obuna bo'ling!</b>",
-'parse_mode'=>html,
+'parse_mode'=>'html',
 'reply_markup'=>json_encode($array),
 ]);
 exit();
@@ -64,7 +64,7 @@ function sms($id,$text,$m){
 return bot('sendMessage',[
 'chat_id'=>$id,
 'text'=>"<b>$text</b>",
-"parse_mode"=>HTML,
+"parse_mode"=>"HTML",
 "reply_markup"=>$m,
 ]);
 }
@@ -224,9 +224,9 @@ bot('answerCallbackQuery',[
 
 $ass=json_encode([
 'inline_keyboard'=>[
-[['text'=>"🔑 API sozlamalari",'callback_data'=>kalit_s],['text'=>"🔗 Taklif narxi",'callback_data'=>taklif],],
+[['text'=>"🔑 API sozlamalari",'callback_data'=>'kalit_s'],['text'=>"🔗 Taklif narxi",'callback_data'=>'taklif'],],
 [['text'=>"📢 Kanal sozlamalari",'callback_data'=>"majburiy"]],
-[['text'=>"💵 Kursni o‘rnatish",'callback_data'=>kurs],['text'=>"⚖️ Foizni o‘rnatish",'callback_data'=>foiz]],
+[['text'=>"💵 Kursni o‘rnatish",'callback_data'=>'kurs'],['text'=>"⚖️ Foizni o‘rnatish",'callback_data'=>'foiz']],
 [['text'=>"🗄️ Boshqarish",'callback_data'=>"boshqaruv"]],
 ]]);
 
@@ -333,7 +333,7 @@ Ulangan sayt:</b>
 <b>API hisob:</b> Mavjud emas!
 ➖➖➖➖➖➖➖➖➖➖➖",json_encode([
 'inline_keyboard'=>[
-[['text'=>"$tugma",'callback_data'=>kalit]],
+[['text'=>"$tugma",'callback_data'=>'kalit']],
 [['text'=>"🗄️ Boshqarish",'callback_data'=>"boshqaruv"]],
 ]]));
 }else{
@@ -351,7 +351,7 @@ Ulangan sayt:</b>
 <b>API hisob:</b> $hisob
 ➖➖➖➖➖➖➖➖➖➖➖",json_encode([
 'inline_keyboard'=>[
-[['text'=>"$tugma",'callback_data'=>kalit]],
+[['text'=>"$tugma",'callback_data'=>'kalit']],
 [['text'=>"🗄️ Boshqarish",'callback_data'=>"boshqaruv"]],
 ]]));
 }}
@@ -363,7 +363,7 @@ edit($fromid,$mesid,"
 Quyidagi sozlamalardan birini tanlang:",json_encode([
 'inline_keyboard'=>[
 [['text'=>"⚙️ Asosiy sozlamalar",'callback_data'=>"panel=asosiy"]],
-[['text'=>"🇺🇿 Rubl kursi",'callback_data'=>rKurs],['text'=>"📊 Statistika",'callback_data'=>"panel=stat"]],
+[['text'=>"🇺🇿 Rubl kursi",'callback_data'=>'rKurs'],['text'=>"📊 Statistika",'callback_data'=>"panel=stat"]],
 [['text'=>"🔎 Foydalanuvchini boshqarish",'callback_data'=>"panel=control"]],
 [['text'=>"📨 Xabarnoma",'callback_data'=>"panel=send"],['text'=>"◀️ Orqaga",'callback_data'=>"menu=home"]],
 ]]));
@@ -461,7 +461,7 @@ file_put_contents("step/$fromid.txt","sendPost");
 edit($fromid,$mesid,"<b>⚙ Asosiy sozlamalar bo'limiga xush kelibsiz!</b>
 
 <i>Nimani o'zgartiramiz?</i>",$ass);
-}elseif($res == control){
+}elseif($res == 'control'){
 edit($fromid,$mesid,"<b>Kerakli foydalanuvchining ID raqamini kiriting:</b>",$panel);
 file_put_contents("step/$fromid.txt",'iD');
 }}

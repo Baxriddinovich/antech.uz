@@ -1,22 +1,7 @@
 <?php
-define('API_KEY',"7849992670:AAEfL2izj3x57CcIZNKZCd6MNHs7_EdlDo0");
+define('API_KEY',"9198802347:AAEK5rYoZ6C0NlrJlLr-IPyNQkHrc-8Rj9M");  
 
-$builder24 = "5764455157";
-$admins=file_get_contents("statistika/admins.txt");
-$admin = explode("\n", $admins);
-array_push($admin,$builder24);
-$xostfile = "RiseBuilder";
-
-define("DB_SERVER", "localhost"); // Tegilmaydi
-define("DB_USERNAME", "rakhmatillo_mysql"); // Mysql baza nomi
-define("DB_PASSWORD", "Rahmatillouzb"); // Mysql baza paroli
-define("DB_NAME", "rakhmatillo_mysql"); // Mysql baza nomi
-
-$connect = mysqli_connect(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME);
-mysqli_set_charset($connect, "utf8mb4");
-if($connect){
-    echo "Ulandi.";
-}
+$admin = "8697727409";
 
 function bot($method,$datas=[]){
 $url = "https://api.telegram.org/bot".API_KEY."/".$method;
@@ -30,25 +15,6 @@ var_dump(curl_error($ch));
 }else{
 return json_decode($res);
 }}
-
-function deleteFolder($path){
-if(is_dir($path) === true){
-$files = array_diff(scandir($path), array('.', '..'));
-foreach ($files as $file)
-deleteFolder(realpath($path) . '/' . $file);
-return rmdir($path);
-}else if (is_file($path) === true)
-return unlink($path);
-return false;
-}
-
-function get($h){
-return file_get_contents($h);
-}
-
-function put($h,$r){
-file_put_contents($h,$r);
-}
 
 function hisob(){
 $text = "🏆 TOP10 = Hisoblar\n\n";
@@ -69,7 +35,7 @@ $reversed = array_reverse($rev);
 for($i=0;$i<10;$i+=1){
 $order = $i+1;
 $id = $daten["$reversed[$i]"];
-$text.= "<b>{$order}</b>. <a href='tg://user?id={$id}'>{$id}</a> - "."<code>".$reversed[$i]."</code>"." <b>$pul</b>"."\n";
+$text.= "<b>{$order}</b>. <a href='tg://user?id={$id}'>{$id}</a> - "."<code>".$reversed[$i]."</code>"." <b>so'm</b>"."\n";
 }
 return $text;
 }
@@ -98,13 +64,21 @@ $text2.= "<b>{$order2}</b>. <a href='tg://user?id={$id2}'>{$id2}</a> - "."<code>
 return $text2;
 }
 
+function deleteFolder($path){
+if(is_dir($path) === true){
+$files = array_diff(scandir($path), array('.', '..'));
+foreach ($files as $file)
+deleteFolder(realpath($path) . '/' . $file);
+return rmdir($path);
+}else if (is_file($path) === true)
+return unlink($path);
+return false;
+}
+
 function joinchat($id){
 global $mid;
 $array = array("inline_keyboard");
 $kanallar=file_get_contents("sozlamalar/kanal/ch.txt");
-if($kanallar == null){
-return true;
-}else{
 $ex = explode("\n",$kanallar);
 for($i=0;$i<=count($ex) -1;$i++){
 $first_line = $ex[$i];
@@ -118,26 +92,26 @@ $ret = bot("getChatMember",[
 $stat = $ret->result->status;
 if((($stat=="creator" or $stat=="administrator" or $stat=="member"))){
 $array['inline_keyboard']["$i"][0]['text'] = "✅ ". $ism;
-$array['inline_keyboard']["$i"][0]['url'] = "https://t.me/$url";
+$array['inline_keyboard']["$i"][0]['url'] = "https://t.me/Kanal";
 }else{
 $array['inline_keyboard']["$i"][0]['text'] = "❌ ". $ism;
-$array['inline_keyboard']["$i"][0]['url'] = "https://t.me/$url";
+$array['inline_keyboard']["$i"][0]['url'] = "https://t.me/Kanal";
 $uns = true;
 }}
-$array['inline_keyboard']["$i"][0]['text'] = "🔄 Tekshirish";
-$array['inline_keyboard']["$i"][0]['callback_data'] = "check";
+
 if($uns == true){
-bot('sendMessage',[
-'chat_id'=>$id,
-'text'=>"<b>⚠️ Botdan to'liq foydalanish uchun quyidagi kanallarimizga obuna bo'ling!</b>",
-'parse_mode'=>'html',
-'disable_web_page_preview'=>true,
-'reply_markup'=>json_encode($array),
+bot("sendMessage",[
+"chat_id"=>$id,
+"text"=>"<b>⚠️ Botdan foydalanish uchun quyidagi kanalimizga azo bo'ling va /start  bosing!</b>",
+"parse_mode"=>"html",
+"reply_to_message_id"=>$mid,
+"disable_web_page_preview"=>true,
+"reply_markup"=>json_encode($array),
 ]);
 return false;
 }else{
 return true;
-}}}
+}}
 
 $update = json_decode(file_get_contents('php://input'));
 $message = $update->message;
@@ -160,115 +134,108 @@ $callcid=$update->callback_query->message->chat->id;
 $doc = $update->message->document;
 $doc_id = $doc->file_id;
 $cqid = $update->callback_query->id;
-$botdel = $update->my_chat_member->new_chat_member; 
-$botdelid = $update->my_chat_member->from->id;
-$status= $botdel->status;
 $callfrid = $update->callback_query->from->id;
 $botname = bot('getme',['bot'])->result->username;
 #-----------------------------
 mkdir("foydalanuvchi");
+mkdir("foydalanuvchi/sarmoya/$fid");
+mkdir("foydalanuvchi/bot/$fid");
+mkdir("foydalanuvchi/sarhisob");
+mkdir("foydalanuvchi/sarmoya");
 mkdir("foydalanuvchi/referal");
 mkdir("foydalanuvchi/hisob");
+mkdir("sozlamalar/hamyon");
 mkdir("sozlamalar/kanal");
 mkdir("sozlamalar/tugma");
-mkdir("sozlamalar/matn");
 mkdir("sozlamalar/bot");
 mkdir("sozlamalar/pul");
 mkdir("statistika");
 mkdir("sozlamalar");
-mkdir("hamyon");
+mkdir("otkazma");
 mkdir("botlar");
 mkdir("step");
+mkdir("baza");
 mkdir("ban");
 #-----------------------------
 
-if(!file_exists("foydalanuvchi/hisob/$fid.karta")){
-file_put_contents("foydalanuvchi/hisob/$fid.karta","0");
+if(!file_exists("foydalanuvchi/hisob/$fid.1.txt")){
+file_put_contents("foydalanuvchi/hisob/$fid.1.txt","0");
+}
+if(!file_exists("foydalanuvchi/hisob/$fid.1txt")){
+file_put_contents("foydalanuvchi/hisob/$fid.1txt","0");
 }
 if(!file_exists("foydalanuvchi/hisob/$fid.txt")){
 file_put_contents("foydalanuvchi/hisob/$fid.txt","0");
 }
+if(!file_exists("foydalanuvchi/sarhisob/$fid.kiritgan")){
+file_put_contents("foydalanuvchi/sarhisob/$fid.kiritgan","0");
+}
+if(!file_exists("foydalanuvchi/sarhisob/$fid.chiqargan")){
+file_put_contents("foydalanuvchi/sarhisob/$fid.chiqargan","0");
+}
 if(!file_exists("foydalanuvchi/referal/$fid.txt")){
 file_put_contents("foydalanuvchi/referal/$fid.txt","0");
+}
+if(!file_exists("foydalanuvchi/sarmoya/$fid/sarson.txt")){  
+file_put_contents("foydalanuvchi/sarmoya/$fid/sarson.txt","0");
 }
 if(!file_exists("sozlamalar/pul/referal.txt")){
 file_put_contents("sozlamalar/pul/referal.txt","100");
 }
-if(!file_exists("sozlamalar/pul/kunlik.narx")){
-file_put_contents("sozlamalar/pul/kunlik.narx","100");
-}
-if(!file_exists("sozlamalar/pul/karta.narx")){
-file_put_contents("sozlamalar/pul/karta.narx","10000");
-}
-if(!file_exists("sozlamalar/pul/bonus.kun")){
-file_put_contents("sozlamalar/pul/bonus.kun","7");
-}
 if(!file_exists("sozlamalar/pul/valyuta.txt")){
 file_put_contents("sozlamalar/pul/valyuta.txt","so'm");
 }
-if(!file_exists("sozlamalar/bot/bot.holati")){
-file_put_contents("sozlamalar/bot/bot.holati","on");
-}
-if(!file_exists("sozlamalar/bot/limit.txt")){
-file_put_contents("sozlamalar/bot/limit.txt","30");
-
-}
-if(file_get_contents("statistika/admins.txt")){
-}else{
-if(file_put_contents("statistika/admins.txt","$builder24"));
-}
 if(!file_exists("sozlamalar/tugma/tugma1.txt")){
-file_put_contents("sozlamalar/tugma/tugma1.txt","🖥 Botlarni boshqarish");
+file_put_contents("sozlamalar/tugma/tugma1.txt","🤖 Botlarni boshqarish");
 }
 if(!file_exists("sozlamalar/tugma/tugma2.txt")){
-file_put_contents("sozlamalar/tugma/tugma2.txt","💳 Hisobim");
+file_put_contents("sozlamalar/tugma/tugma2.txt","🗄 Kabinet");
 }
 if(!file_exists("sozlamalar/tugma/tugma3.txt")){
-file_put_contents("sozlamalar/tugma/tugma3.txt","🏦 Pul ishlash");
+file_put_contents("sozlamalar/tugma/tugma3.txt","💵 Pul ishlash");
 }
 if(!file_exists("sozlamalar/tugma/tugma4.txt")){
-file_put_contents("sozlamalar/tugma/tugma4.txt","🛒 Bot do'koni");
+file_put_contents("sozlamalar/tugma/tugma4.txt","☎️ Murojaat");
 }
 if(!file_exists("sozlamalar/tugma/tugma5.txt")){
-file_put_contents("sozlamalar/tugma/tugma5.txt","☎️ Murojaat");
+file_put_contents("sozlamalar/tugma/tugma5.txt","🛒 Bot do'koni");
 }
 if(!file_exists("sozlamalar/tugma/tugma6.txt")){
-file_put_contents("sozlamalar/tugma/tugma6.txt","🔗 Taklifnoma");
+file_put_contents("sozlamalar/tugma/tugma6.txt","💎 Investitsiya");
 }
 if(!file_exists("sozlamalar/tugma/tugma7.txt")){
-file_put_contents("sozlamalar/tugma/tugma7.txt","🎫 Promokod");
+file_put_contents("sozlamalar/tugma/tugma7.txt","🔗 Taklifnoma");
 }
 if(!file_exists("sozlamalar/kanal/ch.txt")){
-file_put_contents("sozlamalar/kanal/ch.txt","");
+file_put_contents("sozlamalar/kanal/ch.txt","@Kanal");
 }
-if(!file_exists("sozlamalar/matn/start.txt")){
-file_put_contents("sozlamalar/matn/start.txt","<b>🖥 Asosiy menyudasiz</b>");
+if(!file_exists("otkazma/$fid.idraqam")){  
+file_put_contents("otkazma/$fid.idraqam","");
 }
-if(!file_exists("sozlamalar/kanal/promo.txt")){
-file_put_contents("sozlamalar/kanal/promo.txt","");
+if(!file_exists("otkazma/$fid.pulraqam")){  
+file_put_contents("otkazma/$fid.pulraqam","");
 }
 if(!file_exists("statistika/hammabot.txt")){  
-file_put_contents("statistika/hammabot.txt","");
+file_put_contents("statistika/hammabot.txt","0");
 }
-if(!file_exists("statistika/bugunodam.txt")){  
-file_put_contents("statistika/bugunodam.txt","");
-}
-if(!file_exists("statistika/payments.txt")){  
-file_put_contents("statistika/payments.txt","");
+if(!file_exists("statistika/aktivbot.txt")){  
+file_put_contents("statistika/aktivbot.txt","0");
 }
 if(file_get_contents("statistika/obunachi.txt")){
 } else{
-file_put_contents("statistika/obunachi.txt", "");
+file_put_contents("statistika/obunachi.txt", "0");
 }
-if(file_get_contents("statistika/chiqdi.txt")){
-} else{
-file_put_contents("statistika/chiqdi.txt","");
+if(!file_exists("baza/all.num")){  
+file_put_contents("baza/all.num","0");
 }
 
-$karta=file_get_contents("foydalanuvchi/hisob/$fid.karta");
+$kiritgan=file_get_contents("foydalanuvchi/hisob/$fid.1.txt");
+$odam=file_get_contents("foydalanuvchi/referal/$fid.txt");
+$odamcha = file_get_contents("foydalanuvchi/referal/$fid.db");
 $asosiy=file_get_contents("foydalanuvchi/hisob/$fid.txt");
+$sar=file_get_contents("foydalanuvchi/hisob/$fid.1txt");
+$sarson = file_get_contents("foydalanuvchi/sarmoya/$fid/sarson.txt");
 $pul = file_get_contents("sozlamalar/pul/valyuta.txt");
-$bkun = file_get_contents("sozlamalar/pul/bonus.kun");
 $taklifpul = file_get_contents("sozlamalar/pul/referal.txt");
 $tugma1 = file_get_contents("sozlamalar/tugma/tugma1.txt");
 $tugma2 = file_get_contents("sozlamalar/tugma/tugma2.txt");
@@ -277,40 +244,68 @@ $tugma4 = file_get_contents("sozlamalar/tugma/tugma4.txt");
 $tugma5 = file_get_contents("sozlamalar/tugma/tugma5.txt");
 $tugma6 = file_get_contents("sozlamalar/tugma/tugma6.txt");
 $tugma7 = file_get_contents("sozlamalar/tugma/tugma7.txt");
-$start = file_get_contents("sozlamalar/matn/start.txt");
-$promo=file_get_contents("sozlamalar/kanal/promo.txt");
 $kanallar=file_get_contents("sozlamalar/kanal/ch.txt");
 #-----------------------------------#
 $kategoriya = file_get_contents("sozlamalar/bot/kategoriya.txt");
 $royxat = file_get_contents("sozlamalar/bot/$kategoriya/royxat.txt");
 $type = file_get_contents("sozlamalar/bot/$kategoriya/$royxat/turi.txt");
+$narx = file_get_contents("sozlamalar/bot/$kategoriya/$royxat/narx.txt");
 $tavsif = file_get_contents("sozlamalar/bot/$kategoriya/$royxat/tavsif.txt");
 #-----------------------------------#
-$kategoriya2 = file_get_contents("hamyon/kategoriya.txt");
-$raqam = file_get_contents("hamyon/$kategoriya2/raqam.txt");
+$kategoriya2 = file_get_contents("sozlamalar/hamyon/kategoriya.txt");
+$raqam = file_get_contents("sozlamalar/hamyon/$kategoriya2/raqam.txt");
 #-----------------------------------#
 
 $saved = file_get_contents("step/odam.txt");
+$num = file_get_contents("baza/all.num");
 $ban = file_get_contents("ban/$fid.txt");
-$post = file_get_contents("step/mid.txt");
 $statistika = file_get_contents("statistika/obunachi.txt");
-$statchiqdi = file_get_contents("statistika/chiqdi.txt");
+$aktivbot=file_get_contents("statistika/aktivbot.txt");
 $hammabot=file_get_contents("statistika/hammabot.txt");
-$bugunodam=file_get_contents("statistika/bugunodam.txt");
-$kunnarx=file_get_contents("sozlamalar/pul/kunlik.narx");
-$botholat=file_get_contents("sozlamalar/bot/bot.holat");
-$botlimit=file_get_contents("sozlamalar/bot/limit.txt");
-$kartanarx=file_get_contents("sozlamalar/pul/karta.narx");
-$soat=date("H:i",strtotime("0 hour"));
+$soat=date("H:i",strtotime("2 hour"));
+$referalsum = file_get_contents("foydalanuvchi/hisob/$fid.txt");
+$referalid = file_get_contents("foydalanuvchi/referal/$fid.referal");
+$referalcid = file_get_contents("foydalanuvchi/referal/$ccid.referal");
 $userstep=file_get_contents("step/$fid.txt");
+$userstep1=file_get_contents("step/$fid.txt1");
 
-if($tx){
-$kun = mysqli_fetch_assoc(mysqli_query($connect,"SELECT*FROM kunlik WHERE useri = '$botname'"))['kun'];
-	if(($kun == "0") or (mb_stripos($kun, "-")!==false)){
-	exit();
+if(mb_stripos($text,"/start $cid")){
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"",
+'parse_mode'=>'html',
+]);
 }else{
-}
-}
+$idref = "foydalanuvchi/referal/$ex.db";
+$idref2 = file_get_contents($idref);
+$id = "$cid\n";
+$handle = fopen($idref, 'a+');
+fwrite($handle, $id);
+fclose($handle);
+if(mb_stripos($idref2,$cid) !== false ){
+}else{
+$pub=explode(" ",$text);
+$ex=$pub[1];
+$pulim = file_get_contents("foydalanuvchi/hisob/$ex.txt");
+$a=$pulim+$taklifpul;
+file_put_contents("foydalanuvchi/hisob/$ex.txt","$a");
+$odam = file_get_contents("foydalanuvchi/referal/$ex.txt");
+$b=$odam+1;
+file_put_contents("foydalanuvchi/referal/$ex.txt","$b");
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"",
+'parse_mode'=>'html',
+'reply_markup'=>$main_menu,
+]);
+bot('SendMessage',[
+'chat_id'=>$ex,
+'text'=>"<b>📳 Sizda yangi <a href='tg://user?id=$cid'>taklif</a> mavjud!</b>
+
+<i>Hisobingizga $taklifpul $pul qo'shildi!</i>",
+'parse_mode'=>'html',
+]);
+}}
 
 if($tx){
 if($ban == "ban"){
@@ -329,591 +324,190 @@ $main_menu = json_encode([
 'resize_keyboard'=>true,
 'keyboard'=>[
 [['text'=>"$tugma1"]],
-[['text'=>"$tugma3"],['text'=>"$tugma2"]],
-[['text'=>"$tugma4"],['text'=>"$tugma5"]],
+[['text'=>"$tugma2"],['text'=>"$tugma3"]],
+[['text'=>"$tugma5"],['text'=>"$tugma4"]],
 ]]);
 
 $main_menuad = json_encode([
 'resize_keyboard'=>true,
 'keyboard'=>[
 [['text'=>"$tugma1"]],
-[['text'=>"$tugma3"],['text'=>"$tugma2"]],
-[['text'=>"$tugma4"],['text'=>"$tugma5"]],
+[['text'=>"$tugma2"],['text'=>"$tugma3"]],
+[['text'=>"$tugma5"],['text'=>"$tugma4"]],
 [['text'=>"🗄 Boshqaruv"]],
 ]]);
-
-if(in_array($cid,$admin)){
-$menyu = $main_menuad;
-}
-if(in_array($cid,$admin)){
-}else{
-$menyu = $main_menu;
-}
-
-if(in_array($ccid,$admin)){
-$menyus = $main_menuad;
-}
-if(in_array($ccid,$admin)){
-}else{
-$menyus = $main_menu;
-}
-
-if($tx=="/start"){
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"$start",
-'parse_mode'=>"html",
-'reply_markup'=>$menyu,
-]);
-unlink("step/$cid.txt");
-}
-
-if(mb_stripos($text,"/start")!==false){
-$refid = explode(" ",$text);
-$refid = $refid[1];
-if(strlen($refid)>0 and $refid>0){
-if($refid == $cid){
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"$start",
-'parse_mode'=>'html',
-'reply_markup'=>$menyu,
-]);
-}else{
-$statistika = file_get_contents("statistika/obunachi.txt");
-if(mb_stripos($statistika,"$cid")!==false){
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"$start",
-'parse_mode'=>'html',
-'reply_markup'=>$menyu,
-]);
-}else{
-bot('SendMessage',[
-'chat_id'=>$refid,
-'text'=>"<b>📳 Sizda yangi taklif mavjud!</b>",
-'parse_mode'=>'html',
-]);
-file_put_contents("step/$cid.id","$refid");
-file_put_contents("step/$cid.cid","$refid");
-$joinkey = joinchat($cid);
-if($joinkey != null){
-$pulim = file_get_contents("foydalanuvchi/hisob/$refid.txt");
-$a = $pulim + $taklifpul;
-file_put_contents("foydalanuvchi/hisob/$refid.txt","$a");
-$odam = file_get_contents("foydalanuvchi/referal/$refid.txt");
-$b = $odam + 1;
-file_put_contents("foydalanuvchi/referal/$refid.txt","$b");
-bot('SendMessage',[
-'chat_id'=>$refid,
-'text'=>"💵 Hisobingizga $taklifpul $pul qo'shildi!",
-'parse_mode'=>'html',
-]);
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"$start",
-'parse_mode'=>'html',
-'reply_markup'=>$menyu,
-]);
-unlink("step/$cid.id");
-unlink("step/$cid.cid");
-}}}}}
-
-if($data == "check"){
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-if(joinchat($ccid)==true){
-$refid = file_get_contents("step/$ccid.id");
-$cid3 = file_get_contents("step/$ccid.cid");
-if($refid !=$cid3){
-bot('SendMessage',[
-'chat_id'=>$ccid,
-'text'=>"$start",
-'parse_mode'=>'html',
-'reply_markup'=>$menyus,
-]);
-}else{
-$pulim = file_get_contents("foydalanuvchi/hisob/$cid3.txt");
-$a = $pulim + $taklifpul;
-file_put_contents("foydalanuvchi/hisob/$cid3.txt","$a");
-$odam = file_get_contents("foydalanuvchi/referal/$cid3.txt");
-$b = $odam + 1;
-file_put_contents("foydalanuvchi/referal/$cid3.txt","$b");
-bot('SendMessage',[
-'chat_id'=>$ccid,
-'text'=>"$start",
-'parse_mode'=>'html',
-'reply_markup'=>$menyus,
-]);
-bot('SendMessage',[
-'chat_id'=>$cid3,
-'text'=>"💵 Hisobingizga $taklifpul $pul qo'shildi!",
-'parse_mode'=>'html',
-]);
-unlink("step/$ccid.id");
-unlink("step/$ccid.cid");
-}}}
 
 $admin1_menu = json_encode([
 'resize_keyboard'=>true,
 'keyboard'=>[
-[['text'=>"⚙ Asosiy sozlamalar"]],
-[['text'=>"📢 Kanallar"],['text'=>"📊 Statistika"]],
-[['text'=>"⬆️ Avto yangilash"]],
-[['text'=>"🎛 Tugmalar"],['text'=>"📑 Matnlar"]],
-[['text'=>"📳 Bot holati"],['text'=>"🏆 Reyting"]],
-[['text'=>"🤖 Konstruktor sozlamalar"]],
+[['text'=>"📊 Statistika"]],
+[['text'=>"📢 Kanallar"],['text'=>"🤖 Botlar"]],
+[['text'=>"🔎 Foydalanuvchini boshqarish"]],
+[['text'=>"🎛 Tugmalar"],['text'=>"💳 Hamyonlar"]],
 [['text'=>"📨 Xabarnoma"],['text'=>"◀️ Orqaga"]],
 ]]);
 
-if($tx == "⚙ Asosiy sozlamalar" and in_array($cid,$admin)){
+if($data == "boshqaruv" and $ccid == $admin){
+bot('deleteMessage',[
+'chat_id'=>$admin,
+'message_id'=>$cmid,
+]);
 bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>⚙ Asosiy sozlamalar bo'limiga xush kelibsiz!</b>
-
-<i>Nimani o'zgartiramiz?</i>",
+'chat_id'=>$admin,
+'text'=>"<b>🗄 Boshqaruv paneliga xush kelibsiz!</b>",
 'parse_mode'=>"html",
-'reply_markup'=>json_encode([
+'reply_markup'=>$admin1_menu,
+]);
+unlink("step/odam.txt");
+}
+
+$orqaga1 = json_encode([
 'resize_keyboard'=>true,
 'keyboard'=>[
-[['text'=>"*⃣ Birlamchi sozlamalar"]],
-[['text'=>"👤 Adminlar"],['text'=>"🎟 Promokod"]],
-[['text'=>"🔎 Foydalanuvchini boshqarish"]],
-[['text'=>"💳 Hamyonlar"],['text'=>"⏱ To'lov holati"]],
-[['text'=>"🗄 Boshqaruv"]],
-]])
+[['text'=>"🗄 Boshqaruv"]]
+]
 ]);
-}
-
-if($tx == "⏱ To'lov holati" and in_array($cid,$admin)){
-$kun = mysqli_fetch_assoc(mysqli_query($connect,"SELECT*FROM kunlik WHERE useri = '$botname'"))['kun'];
-$times = "$sana — $soat";
-$b_time = explode(" — ",$times)[1];
-$s_time = explode(":",$b_time)[0]*60;
-$m_time = explode(":",$b_time)[1];
-$minutes = $s_time + $m_time;
-$minus = 24*60;
-$qoldi = ($minus - $minutes)*60;
-$hours = str_pad(floor($qoldi / (60*60)), 2, '0', STR_PAD_LEFT);
-$minutes = str_pad(floor(($qoldi - $hours*60*60)/60), 2, '0', STR_PAD_LEFT);
+if($tx == "🗄 Boshqaruv" and $cid == $admin){
 bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>🤖 @$botname holati: $kun kun
-
-<i>To'lov qilishni unutmang aks holda botingiz o'chiriladi!</i></b>",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"RiseBuilderBot",'url'=>"t.me/RiseBuilderBot"]],
-]])
-]);
-}
-
-if($tx=="⬆️ Avto yangilash"){
-if(in_array($cid,$admin)){
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"⬆️ <b>Avto yangilash uchun bot turini tanlang:</b>
-
-1. KonstruktorBot   | 2. SpecialSMM Lite 
-3. SpecialMember  | 4. AvtoNakrutka 
-5. Obunachi Lite     | 6. ObunachiBot  
-7. AutoNumber       | 8. GramAPIBot  
-9. NamozVAQT       | 10. SarmoyaBot  
-11. Reklamachi       | 12. PulBot Lite
-13. VideoDown       | 14. TurfaBot",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"1",'callback_data'=>"buemas"],['text'=>"2",'callback_data'=>"avto=SpecialSMM Lite"],['text'=>"3",'callback_data'=>"avto=SpecialMember"],['text'=>"4",'callback_data'=>"avto=AvtoNakrutka"],['text'=>"5",'callback_data'=>"avto=Obunachi Lite"]],
-[['text'=>"6",'callback_data'=>"avto=ObunachiBot"],['text'=>"7",'callback_data'=>"avto=AutoNumber"],['text'=>"8",'callback_data'=>"avto=GramAPIBot"],['text'=>"9",'callback_data'=>"avto=NamozVAQT"],['text'=>"10",'callback_data'=>"avto=SarmoyaBot"]],
-[['text'=>"11",'callback_data'=>"avto=Reklamachi"],['text'=>"12",'callback_data'=>"avto=PulBot Lite"],['text'=>"13",'callback_data'=>"avto=VideoDown"],['text'=>"14",'callback_data'=>"avto=TurfaBot"]],
-]])
-]);
-}}
-
-if($data == "buemas"){
-bot('answerCallbackQuery',[
-'callback_query_id'=>$callid,
-'text'=>"🤷🏻‍♂ KonstruktorBot - avto yangilashni iloji yo'q!",
-'show_alert'=>true,
-]);
-}
-
-if(mb_stripos($data, "avto=")!==false){
-$ex = explode("=",$data);
-$boturi = $ex[1];
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$builder24,
-'text'=>"<b>Avto yangilash boshlandi!</b>",
+'chat_id'=>$admin,
+'text'=>"<b>🗄 Boshqaruv paneliga xush kelibsiz!</b>",
 'parse_mode'=>"html",
-'reply_markup'=>$admin1_menu,
-]);
-$idtopish = glob("foydalanuvchi/*/bots.txt");
-foreach($idtopish as $idtopildi){
-$ids = str_replace(["foydalanuvchi/","/bots.txt"], ["",""], $idtopildi);
-$botopish = glob("foydalanuvchi/$ids/*/kunlik.tolov");
-foreach($botopish as $botopildi){
-$exp = str_replace(["foydalanuvchi/$ids/","/kunlik.tolov"], ["",""], $botopildi);
-$bots=file_get_contents("foydalanuvchi/$ids/bots.txt");
-if($bots){
-$tokeni = file_get_contents("foydalanuvchi/$ids/$exp/token.txt");
-$turi = file_get_contents("foydalanuvchi/$ids/$exp/turi.txt");
-if($turi=="$boturi"){
-$kod =file_get_contents("botlar/$boturi.php");
-$kod = str_replace("LITE_TOKEN", "$tokeni", $kod);
-$kod = str_replace("LITE_ID", "$ids", $kod);
-file_put_contents("foydalanuvchi/$ids/$exp/$boturi.php","$kod");
-$get = json_decode(file_get_contents("https://api.telegram.org/bot$tx/setwebhook?url=https://".$_SERVER['SERVER_NAME']."/$xostfile/foydalanuvchi/$builder24/$botname/foydalanuvchi/$ids/$exp/$boturi.php"))->result;
-if($get){
-}}}else{
-deleteFolder("foydalanuvchi/$ids");
-}}}
-bot('sendMessage',[
-'chat_id'=>$builder24,
-'text'=>"<b>✅ $boturi - botlar yangilandi!</b>",
-'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu
 ]);
 unlink("step/$cid.txt");
+unlink("miqdor.txt");
+unlink("fbsh.txt");
 }
 
-if($tx == "🏆 Reyting" and in_array($cid,$admin)){
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>🏆 Reyting bo'yicha ma'lumotni ko'rish uchun tanlang</b>",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"🏆 Hisob bo'yicha",'callback_data'=>"hisob"]],
-[['text'=>"🏆 Referal bo'yicha",'callback_data'=>"dostlar"]],
-]])
-]);
-}
-
-if($data=="reyting"){
+$oddiy_xabar = file_get_contents("oddiy.txt");
+if($data == "oddiy_xabar" and $ccid==$admin){
+$lichka=file_get_contents("statistika/obunachi.txt");
+$lich=substr_count($lichka,"\n");
 bot('deleteMessage',[
-'chat_id'=>$ccid,
+'chat_id'=>$admin,
 'message_id'=>$cmid,
 ]);
 bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>🏆 Reyting bo'yicha ma'lumotni ko'rish uchun tanlang</b>",
+'chat_id'=>$admin,
+'text'=>"<b>$lich ta foydalanuvchiga yuboriladigan xabar matnini yuboring:</b>",
 'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"🏆 Hisob bo'yicha",'callback_data'=>"hisob"]],
-[['text'=>"🏆 Referal bo'yicha",'callback_data'=>"dostlar"]],
-]])
-]);
-}
-
-if($data=="hisob" ){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-$hisoblar = hisob();
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"$hisoblar",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"◀️ Orqaga",'callback_data'=>"reyting"]],
-]])
-]);
-}
-
-if($data=="dostlar"){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-$dostlar = dostlar();
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"$dostlar",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"◀️ Orqaga",'callback_data'=>"reyting"]],
-]])
-]);
-}
-
-if($tx == "📳 Bot holati" and in_array($cid,$admin)){
-if($botholat=="off"){
-$holat="O'chirilgan";
-$holats="Yoqish";
-}else{
-$holat="Yoqilgan";
-$holats="O'chirish";
-}
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>📳 Hozirgi holati:</b> $holat
-
-Ushbu funksiya bot yaratishni o'chirib yoqish uchun qo'shilgan!",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"$holats",'callback_data'=>"holat"]],
-]])
-]);
-}
-
-if($data=="holat"){
-if($botholat == "off"){
-unlink("sozlamalar/bot/bot.holat");
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>Bot yaratish yoqildi!</b>",
-'parse_mode'=>"html",
-'reply_markup'=>$admin1_menu,
-]);
-}else{
-file_put_contents("sozlamalar/bot/bot.holat",'off');
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>Bot yaratish o'chirildi!</b>",
-'parse_mode'=>"html",
-]);
-}}
-
-if($text == "👤 Adminlar"){
-if(in_array($cid,$admin)){
-if($cid == $builder24){
-bot('SendMessage',[
-'chat_id'=>$builder24,
-'text'=>"<b>Quyidagilardan birini tanlang:</b>",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"📑 Ro'yxatni ko'rish",'callback_data'=>"list"]],
-[['text'=>"➕ Qo'shish",'callback_data'=>"add"],['text'=>"🗑 O'chirish",'callback_data'=>"remove"]],
-]])
-]);
-}else{
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Quyidagilardan birini tanlang:</b>",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"📑 Ro'yxatni ko'rish",'callback_data'=>"list"]],
-]])
-]);
-}}}
-
-if($data == "admins"){
-if($ccid == $builder24){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);	
-bot('SendMessage',[
-'chat_id'=>$builder24,
-'text'=>"<b>Quyidagilardan birini tanlang:</b>",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"📑 Ro'yxatni ko'rish",'callback_data'=>"list"]],
-[['text'=>"➕ Qo'shish",'callback_data'=>"add"],['text'=>"🗑 O'chirish",'callback_data'=>"remove"]],
-]])
-]);
-}else{
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);	
-bot('SendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>Quyidagilardan birini tanlang:</b>",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"📑 Ro'yxatni ko'rish",'callback_data'=>"list"]],
-]])
-]);
-}}
-
-if($data == "list"){
-$admins=file_get_contents("statistika/admins.txt");
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"<b>📑 Botdagi adminlar ro'yxati:</b>
-
-$admins",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"◀️ Orqaga",'callback_data'=>"admins"]],
-]])
-]);
-}
-
-if($data == "add"){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('SendMessage',[
-'chat_id'=>$builder24,
-'text'=>"*Kerakli ID raqamni kiriting:*",
-'parse_mode'=>'MarkDown',
 'reply_markup'=>json_encode([
 'resize_keyboard'=>true,
 'keyboard'=>[
 [['text'=>"🗄 Boshqaruv"]],
 ]])
 ]);
-file_put_contents("step/$ccid.txt",'add-admin');
+file_put_contents("oddiy.txt","oddiy");
 }
-
-if($userstep=="add-admin" and $cid == $builder24){
-if($tx=="🗄 Boshqarish"){
-unlink("step/$cid.step");
+if($oddiy_xabar=="oddiy" and $cid==$admin){
+if($tx=="🗄 Boshqaruv"){
+unlink("oddiy.txt");
 }else{
-if(is_numeric($text)=="true"){
-if($text != $builder24){
-file_put_contents("statistika/admins.txt","$admins\n$text");
-bot('SendMessage',[
-'chat_id'=>$builder24,
-'text'=>"✅ *$text* admin qilib tayinlandi!",
-'parse_mode'=>'MarkDown',
+$lichka=file_get_contents("statistika/obunachi.txt");
+$lich=substr_count($lichka,"\n");
+bot('sendmessage',[
+'chat_id'=>$admin,
+'text'=>"<b>$lich ta foydalanuvchiga xabar yuborish boshlandi!</b>",
+'parse_mode'=>"html",
 'reply_markup'=>$admin1_menu,
 ]);
-unlink("step/$cid.txt");
-bot('SendMessage',[
-'chat_id'=>$text,
-'text'=>"<b>Admin qilib tayinlandingiz!</b>",
-'parse_mode'=>'html',
-'reply_markup'=>$main_menuad,
+$lich = file_get_contents("statistika/obunachi.txt");
+$lichka = explode("\n",$lich);
+foreach($lichka as $lichkalar){
+$usr=bot("sendMessage",[
+'chat_id'=>$lichkalar,
+'text'=>$text,
+'parse_mode'=>'HTML'
 ]);
-}else{
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Kerakli ID raqamni kiriting:</b>",
-'parse_mode'=>'html',
-]);
-}}else{
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Kerakli ID raqamni kiriting:</b>",
-'parse_mode'=>'html',
-]);
+unlink("oddiy.txt");
 }}}
+if($usr){
+$lichka=file_get_contents("statistika/obunachi.txt");
+$lich=substr_count($lichka,"\n");
+bot("sendmessage",[
+'chat_id'=>$admin,
+'text'=>"<b>$lich ta foydalanuvchiga muvaffaqiyatli yuborildi</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$admin1_menu,
+]);
+unlink("oddiy.txt");
+}
 
-if($data == "remove"){
+$forward_xabar = file_get_contents("forward.txt");
+if($data =="forward_xabar" and $ccid==$admin){
+$lichka=file_get_contents("statistika/obunachi.txt");
+$lich=substr_count($lichka,"\n");
 bot('deleteMessage',[
-'chat_id'=>$ccid,
+'chat_id'=>$admin,
 'message_id'=>$cmid,
 ]);
-bot('SendMessage',[
-'chat_id'=>$builder24,
-'text'=>"<b>Kerakli ID raqamni kiriting:</b>",
-'parse_mode'=>'html',
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>$lich ta foydalanuvchiga yuboriladigan xabarni forward shaklida yuboring:</b>",
+'parse_mode'=>"html",
 'reply_markup'=>json_encode([
 'resize_keyboard'=>true,
 'keyboard'=>[
 [['text'=>"🗄 Boshqaruv"]],
 ]])
 ]);
-file_put_contents("step/$ccid.txt",'remove-admin');
+file_put_contents("forward.txt","forward");
 }
-
-if($userstep == "remove-admin" and $cid == $builder24){
-if($tx=="🗄 Boshqarish"){
-unlink("step/$cid.step");
+if($forward_xabar=="forward" and $cid==$admin){
+if($tx=="🗄 Boshqaruv"){
+unlink("forward.txt");
 }else{
-if(is_numeric($text)=="true"){
-if($text != $builder24){
-$files=file_get_contents("statistika/admins.txt");
-$file = str_replace("\n".$text."","",$files);
-file_put_contents("statistika/admins.txt",$file);
-bot('SendMessage',[
-'chat_id'=>$builder24,
-'text'=>"✅ *$text* adminlikdan olindi!",
-'parse_mode'=>'MarkDown',
+$lichka=file_get_contents("statistika/obunachi.txt");
+$lich=substr_count($lichka,"\n");
+bot('sendmessage',[
+'chat_id'=>$admin,
+'text'=>"<b>$lich ta foydalanuvchiga xabar yuborish boshlandi!</b>",
+'parse_mode'=>"html",
 'reply_markup'=>$admin1_menu,
 ]);
-unlink("step/$cid.txt");
-bot('SendMessage',[
-'chat_id'=>$text,
-'text'=>"<b>Adminlikdan olindingiz!</b>",
-'parse_mode'=>'html',
-'reply_markup'=>$main_menu,
+$lich = file_get_contents("statistika/obunachi.txt");
+$lichka = explode("\n",$lich);
+foreach($lichka as $lichkalar){
+$fors=bot("forwardMessage",[
+'from_chat_id'=>$cid,
+'chat_id'=>$lichkalar,
+'message_id'=>$mid,
 ]);
-}else{
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Kerakli ID raqamni kiriting:</b>",
-'parse_mode'=>'html',
-]);
-}}else{
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Kerakli ID raqamni kiriting:</b>",
-'parse_mode'=>'html',
-]);
+unlink("forward.txt");
 }}}
+if($fors){
+$lichka=file_get_contents("statistika/obunachi.txt");
+$lich=substr_count($lichka,"\n");
+bot("sendmessage",[
+'chat_id'=>$admin,
+'text'=>"<b>$lich ta foydalanuvchiga muvaffaqiyatli yuborildi</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$admin1_menu,
+]);
+unlink("forward.txt");
+}
 
-if($tx=="*⃣ Birlamchi sozlamalar" and in_array($cid,$admin)){
+if($tx=="📨 Xabarnoma" and $cid==$admin){
 bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>*⃣ Birlamchi sozlamalar bo'limi:
-
-1. Valyuta nomi:</b> $pul
-<b>2. Karta narxi:</b> $kartanarx $pul
-<b>3. Taklif narxi:</b> $taklifpul $pul
-<b>4. Kunlik to'lov narxi:</b> $kunnarx $pul
-<b>5. Bonus beriladigan to'lov kun:</b> $bkun kun",
+'chat_id'=>$admin,
+'text'=>"<b>📨 Yuboriladigan xabar turini tanlang:</b>",
 'parse_mode'=>"html",
-'reply_markup'=>json_encode([
+'reply_markup'=> json_encode([
 'inline_keyboard'=>[
-[['text'=>"1",'callback_data'=>"valyuta_nomi"],['text'=>"2",'callback_data'=>"karta_narxi"],['text'=>"3",'callback_data'=>"taklif_narxi"]],
-[['text'=>"4",'callback_data'=>"tolov_narxi"],['text'=>"5",'callback_data'=>"bonus_kun"]],
+[['text'=>"Oddiy xabar",'callback_data'=>"oddiy_xabar"]],
+[['text'=>"Forward xabar",'callback_data'=>"forward_xabar"]],
 ]])
 ]);
 }
 
-if($tx=="🤖 Konstruktor sozlamalar" and in_array($cid,$admin)){
+if($tx == "🤖 Botlar" and $cid == $admin){
 bot('sendMessage',[
 'chat_id'=>$cid,
-'text'=>"🤖 <b>Konstruktor sozlamalar bo'limidasiz:</b>
-
-Nimani o'zgartiramiz?",
+'text'=>"🤖 <b>Botlarni sozlash bo'limidasiz:</b>",
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"📂 Bo'limlarni sozlash",'callback_data'=>"kategoriya"]],
+[['text'=>"📂 Kategoriyalar",'callback_data'=>"kategoriya"]],
 [['text'=>"🤖 Botlarni sozlash",'callback_data'=>"BotSet"]],
 ]])
 ]);
@@ -926,13 +520,11 @@ bot('deleteMessage',[
 ]);
 bot('sendMessage',[
 'chat_id'=>$ccid,
-'text'=>"🤖 <b>Konstruktor sozlamalar bo'limidasiz:</b>
-
-Nimani o'zgartiramiz?",
+'text'=>"🤖 <b>Botlarni sozlash bo'limidasiz:</b>",
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"📂 Bo'limlarni sozlash",'callback_data'=>"kategoriya"]],
+[['text'=>"📂 Kategoriyalar",'callback_data'=>"kategoriya"]],
 [['text'=>"🤖 Botlarni sozlash",'callback_data'=>"BotSet"]],
 ]])
 ]);
@@ -942,14 +534,12 @@ if($data == "kategoriya"){
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"📂 <b>Bo'limlarni sozlash bo'limidasiz:</b>
-
-Quyidagilardan foydalaning!",
+'text'=>"📂 <b>Quyidagilardan birini tanlang:</b>",
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"➕ Bo'lim qo'shish",'callback_data'=>"AdKat"]],
-[['text'=>"📄 Ro'yxatlar",'callback_data'=>"listKat"]],
+[['text'=>"➕ Kategoriya qo'shish",'callback_data'=>"AdKat"]],
+[['text'=>"📄 Kategoriyalar ro'yxati",'callback_data'=>"listKat"]],
 [['text'=>"◀️ Orqaga",'callback_data'=>"bbosh"]]
 ]])
 ]);
@@ -959,14 +549,12 @@ if($data == "BotSet"){
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"🤖 <b>Botlarni sozlash bo'limidasiz:</b>
-
-Quyidagilardan foydalaning!",
+'text'=>"🤖 <b>Quyidagilardan birini tanlang:</b>",
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
 [['text'=>"➕ Bot qo'shish",'callback_data'=>"AdBot"]],
-[['text'=>"📄 Ro'yxatlar",'callback_data'=>"listBot"]],
+[['text'=>"📄 Botlar ro'yxati",'callback_data'=>"listBot"]],
 [['text'=>"◀️ Orqaga",'callback_data'=>"bbosh"]]
 ]])
 ]);
@@ -978,11 +566,9 @@ $soni = substr_count($kategoriya,"\n");
 $keys=[];
 for ($for = 1; $for <= $soni; $for++) {
 $title=str_replace("\n","",$more[$for]);
-$botlar = file_get_contents("sozlamalar/bot/".$more[$for]."/royxat.txt");
-$ta = substr_count($botlar,"\n");
-$keys[]=["text"=>"$title ($ta)","callback_data"=>"setKat-$title"];
+$keys[]=["text"=>"$title - sozlash","callback_data"=>"setKat-$title"];
 $keysboard2 = array_chunk($keys, 1);
-$keysboard2[] = [['text'=>"◀️ Orqaga",'callback_data'=>"kategoriya"]];
+$keysboard2[] = [['text'=>"◀️ Orqaga",'callback_data'=>"bbosh"]];
 $key = json_encode([
 'inline_keyboard'=>$keysboard2,
 ]);
@@ -991,14 +577,14 @@ if($kategoriya != null){
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"📁 <b>Quyidagi bo'limlardan birini tanlang:</b>",
+'text'=>"<b>📋 Kategoriyalar ro'yxati:</b>",
 'parse_mode'=>'html',
 'reply_markup'=>$key,
 ]);
 }else{
 bot('answerCallbackQuery',[
 'callback_query_id'=>$callid,
-'text'=>"🤷🏻‍♂ Bo'limlar qo'shilmagan!",
+'text'=>"😔 Kategoriyalar mavjud emas!",
 'show_alert'=>true,
 ]);
 }}
@@ -1006,85 +592,34 @@ bot('answerCallbackQuery',[
 if(mb_stripos($data, "setKat-")!==false){
 $ex = explode("-",$data);
 $kat = $ex[1];
-$botlar = file_get_contents("sozlamalar/bot/$kat/royxat.txt");
-$ta = substr_count($botlar,"\n");
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"<b>➡️ Bo'limning ma'lumotlari:</b> 
-
-<b>Joriy nomi:</b> $kat
-<b>Qo'shilgan botlar:</b> $ta ta
-
-@$botname | Konstruktor",
+'text'=>"📁 <b>Kategoriya nomi:</b> $kat",
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"✏ Nomni o'zgartirish",'callback_data'=>"tahrir-$kat"]],
-[['text'=>"🗑 O'chirish",'callback_data'=>"delKat-$kat"],['text'=>"◀️ Orqaga",'callback_data'=>"listKat"]]
+[['text'=>"🗑 O'chirish",'callback_data'=>"delKat-$kat"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"listKat"]]
 ]])
 ]);
 }
-
-if(mb_stripos($data, "tahrir-")!==false){
-$kat = explode("-",$data)[1];
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"📜 <b>Holat:</b> $kat
-
-Yangi qiymatni yuboring:",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$ccid.txt","tahrir-$kat");
-}
-
-if(mb_stripos($userstep, "tahrir-")!==false){
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-if(isset($text)){
-$kat = explode("-",$userstep)[1];
-$a = str_replace($kat,$text,$kategoriya);
-file_put_contents("sozlamalar/bot/kategoriya.txt",$a);
-rename("sozlamalar/bot/$kat","sozlamalar/bot/$text");
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
-'parse_mode'=>'html',
-'reply_markup'=>$admin1_menu,
-]);
-unlink("step/$cid.txt");
-}else{
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>⚠️ Faqat harflardan foydalaning!</b>",
-'parse_mode'=>'html',
-]);
-}}}
 
 if(mb_stripos($data, "delKat-")!==false){
 $ex = explode("-",$data);
 $kat = $ex[1];
 $k = str_replace("\n".$kat."","",$kategoriya);
 file_put_contents("sozlamalar/bot/kategoriya.txt",$k);
-bot('deleteMessage',[
+bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>$kat - nomli bo'lim o'chirildi!</b>",
+'text'=>"<b>O'chirish yakunlandi!</b>",
 'parse_mode'=>'html',
-'reply_markup'=>$admin1_menu
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"◀️ Orqaga",'callback_data'=>"kategoriya"]]
+]
+])
 ]);
 deleteFolder("sozlamalar/bot/$kat");
 }
@@ -1096,11 +631,9 @@ $soni = substr_count($kategoriya,"\n");
 $keys=[];
 for ($for = 1; $for <= $soni; $for++) {
 $title=str_replace("\n","",$more[$for]);
-$botlar = file_get_contents("sozlamalar/bot/".$more[$for]."/royxat.txt");
-$ta = substr_count($botlar,"\n");
-$keys[]=["text"=>"$title ($ta)->","callback_data"=>"setBot-$title"];
+$keys[]=["text"=>"$title ⏩","callback_data"=>"setBot-$title"];
 $keysboard2 = array_chunk($keys, 1);
-$keysboard2[] = [['text'=>"◀️ Orqaga",'callback_data'=>"BotSet"]];
+$keysboard2[] = [['text'=>"◀️ Orqaga",'callback_data'=>"bbosh"]];
 $key = json_encode([
 'inline_keyboard'=>$keysboard2,
 ]);
@@ -1109,14 +642,14 @@ if($kategoriya != null){
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"⬇️ <b>Quyidagi bo'limlardan birini tanlang:</b>",
+'text'=>"<b>📋 Kategoriyalardan birini tanlang:</b>",
 'parse_mode'=>'html',
 'reply_markup'=>$key,
 ]);
 }else{
 bot('answerCallbackQuery',[
 'callback_query_id'=>$callid,
-'text'=>"🤷🏻‍♂ Bo'limlar qo'shilmagan!",
+'text'=>"😔 Kategoriyalar mavjud emas!",
 'show_alert'=>true,
 ]);
 }}
@@ -1125,16 +658,15 @@ if(mb_stripos($data, "setBot-")!==false){
 $ex = explode("-",$data);
 $kat = $ex[1];
 $royxat = file_get_contents("sozlamalar/bot/$kat/royxat.txt");
-$ids = explode("\n",$royxat);
+$kategoriya = file_get_contents("sozlamalar/bot/kategoriya.txt");
+$more = explode("\n",$royxat);
 $soni = substr_count($royxat,"\n");
-foreach($ids as  $id){
-$key = [];
-$text = "";
+$keys=[];
 for ($for = 1; $for <= $soni; $for++) {
-$key[]=["text"=>"🤖 $ids[$for]","callback_data"=>"bset-".$ids[$for]."-".$kat];
-}
-$keysboard2 = array_chunk($key, 1);
-$keysboard2[] = [['text'=>"◀️ Orqaga",'callback_data'=>"listBot"]];
+$title=str_replace("\n","",$more[$for]);
+$keys[]=["text"=>"⚙ $title","callback_data"=>"bset-$title-$kat"];
+$keysboard2 = array_chunk($keys, 2);
+$keysboard2[] = [['text'=>"◀️ Orqaga",'callback_data'=>"bbosh"]];
 $key = json_encode([
 'inline_keyboard'=>$keysboard2,
 ]);
@@ -1143,14 +675,14 @@ if($royxat != null){
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"️🤖 <b>Quyidagi botlardan birini tanlang:</b>",
+'text'=>"📋 <b>Botlar ro'yxati:</b>",
 'parse_mode'=>'html',
 'reply_markup'=>$key,
 ]);
 }else{
 bot('answerCallbackQuery',[
 'callback_query_id'=>$callid,
-'text'=>"🤷🏻‍♂ Botlar qo'shilmagan!",
+'text'=>"📂 Botlar mavjud emas!",
 'show_alert'=>true,
 ]);
 }}
@@ -1159,80 +691,27 @@ if(mb_stripos($data, "bset-")!==false){
 $ex = explode("-",$data);
 $roy = $ex[1];
 $kat = $ex[2];
+$narx = file_get_contents("sozlamalar/bot/$kat/$roy/narx.txt");
 $tavsif = file_get_contents("sozlamalar/bot/$kat/$roy/tavsif.txt");
 $type = file_get_contents("sozlamalar/bot/$kat/$roy/turi.txt");
-$narx = file_get_contents("sozlamalar/bot/$kat/$roy/narx.txt");
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
 'text'=>"<b>🤖 $type</b>
 
-<b>💬 Interfeys tili:</b> O'zbekcha
-<b>💵 Bot ochish narxi:</b> $narx $pul 
-<b>📆 Kunlik to'lov narxi:</b> $kunnarx $pul
+<b>💬 Bot tili:</b> O'zbekcha
+<b>💵 Narxi:</b> $narx $pul
+<b>🗓 Kunlik to'lov:</b> 200 $pul
 
-🎁 Bonus sifatida <b>$bkun kunlik</b> to'lov bepul taqdim etiladi!
-
-<b>*️⃣ Qo'shimcha ma'lumot:</b> $tavsif
-
-@$botname | Konstruktor",
+📋 <b>Qo'shimcha ma'lumot:</b> <i>$tavsif</i>",
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"✏ Tavsifni o'zgartirish",'callback_data'=>"editBot-tavsif-$kat-$roy"]],
-[['text'=>"✏ Narxini o'zgartirish",'callback_data'=>"editBot-narx-$kat-$roy"]],
-[['text'=>"🗑 O'chirish",'callback_data'=>"delBot-$kat-$roy-$type"],['text'=>"◀️ Orqaga",'callback_data'=>"setBot-$kat"]]
+[['text'=>"🗑 O'chirish",'callback_data'=>"delBot-$kat-$roy-$type"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"listBot"]]
 ]])
 ]);
 }
-
-if(mb_stripos($data, "editBot-")!==false){
-$ex = explode("-",$data)[1];
-$kat = explode("-",$data)[2];
-$roy = explode("-",$data)[3];
-$holat = file_get_contents("sozlamalar/bot/$kat/$roy/$ex.txt");
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"📜 <b>Holat:</b> $holat
-
-Yangi qiymatni yuboring:",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$ccid.txt","editBot-$ex-$kat-$roy");
-}
-
-if(mb_stripos($userstep, "editBot-")!==false){
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-if(isset($text)){
-$ex = explode("-",$userstep)[1];
-$kat = explode("-",$userstep)[2];
-$roy = explode("-",$userstep)[3];
-file_put_contents("sozlamalar/bot/$kat/$roy/$ex.txt",$text);
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
-'parse_mode'=>'html',
-'reply_markup'=>$admin1_menu,
-]);
-unlink("step/$cid.txt");
-}else{
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>⚠️ Faqat harflardan foydalaning!</b>",
-'parse_mode'=>'html',
-]);
-}}}
 
 if(mb_stripos($data, "delBot-")!==false){
 $ex = explode("-",$data);
@@ -1242,23 +721,24 @@ $type = $ex[3];
 $royxat = file_get_contents("sozlamalar/bot/$kat/royxat.txt");
 $k = str_replace("\n".$roy."","",$royxat);
 file_put_contents("sozlamalar/bot/$kat/royxat.txt",$k);
-bot('deleteMessage',[
+bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>$roy - olib tashlandi!</b>",
+'text'=>"<b>O'chirish yakunlandi!</b>",
 'parse_mode'=>'html',
-'reply_markup'=>$admin1_menu
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"◀️ Orqaga",'callback_data'=>"listBot"]]
+]])
 ]);
 deleteFolder("sozlamalar/bot/$kat/$roy");
+unlink("sozlamalar/bot/$type.php");
 }
 
 if($data == "AdKat"){
 bot('sendMessage',[
 'chat_id'=>$ccid,
-'text'=>"<b>📝 Yangi bo'lim nomini yuboring:</b>",
+'text'=>"<b>📝 Yangi kategoriya nomini yuboring:</b>",
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'resize_keyboard'=>true,
@@ -1267,30 +747,25 @@ bot('sendMessage',[
 ]])
 ]);
 file_put_contents("step/$ccid.txt",'AdKat');
+exit();
 }
 
 if($userstep == "AdKat"){
 if($tx=="🗄 Boshqaruv"){
 unlink("step/$cid.txt");
 }else{
+if($cid == $admin){
+if(isset($text)){
 $kategoriya = file_get_contents("sozlamalar/bot/kategoriya.txt");
-if(mb_stripos($kategoriya,"$text")!==false){
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>$text - nomli bo'lim mavjud!</b>
-
-Boshqa nom yuboring:",
-'parse_mode'=>'html',
-]);
-}else{
 file_put_contents("sozlamalar/bot/kategoriya.txt","$kategoriya\n$text");
 mkdir("sozlamalar/bot/$text");
 bot('SendMessage',[
 'chat_id'=>$cid,
-'text'=>"<b>$text - bo'lim qo'shildi!</b>",
+'text'=>"$text <b>nomli kategoriya qo'shildi</b>",
 'parse_mode'=>'html',
 'reply_markup'=>$admin1_menu,
 ]);
+}
 unlink("step/$cid.txt");
 }}}
 
@@ -1301,950 +776,73 @@ $soni = substr_count($kategoriya,"\n");
 $keys=[];
 for ($for = 1; $for <= $soni; $for++) {
 $title=str_replace("\n","",$more[$for]);
-$botlar = file_get_contents("sozlamalar/bot/".$more[$for]."/royxat.txt");
-$ta = substr_count($botlar,"\n");
-$keys[]=["text"=>"$title ($ta)->","callback_data"=>"tanlabot=$title"];
+$keys[]=["text"=>"$title","callback_data"=>"addb-$title"];
 $keysboard2 = array_chunk($keys, 1);
-$keysboard2[] = [['text'=>"◀️ Orqaga",'callback_data'=>"BotSet"]];
+$keysboard2[] = [['text'=>"◀️ Orqaga",'callback_data'=>"bbosh"]];
 $AdBot = json_encode([
 'inline_keyboard'=>$keysboard2,
 ]);
 }
+
 if($kategoriya != null){
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"⬇️ <b>Quyidagi bo'limlardan birini tanlang:</b>",
+'text'=>"<b>📋 Qaysi kategoriyaga qo'shamiz?</b>",
 'parse_mode'=>'html',
 'reply_markup'=>$AdBot,
 ]);
 }else{
 bot('answerCallbackQuery',[
 'callback_query_id'=>$callid,
-'text'=>"🤷🏻‍♂ Bo'limlar qo'shilmagan!",
+'text'=>"😔 Kategoriyalar mavjud emas!",
 'show_alert'=>true,
 ]);
 }}
 
-if(mb_stripos($data, "tanlabot=")!==false){
-$ex = explode("=",$data);
+if(mb_stripos($data, "addb-")!==false){
+$ex = explode("-",$data);
 $kat = $ex[1];
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"❓ <b>Qaysi botni qo'shmoqchisiz?</b> 
- 
-1. KonstruktorBot   | 2. SpecialSMM Lite 
-3. SpecialMember  | 4. AvtoNakrutka 
-5. Obunachi Lite     | 6. ObunachiBot  
-7. AutoNumber       | 8. GramAPIBot  
-9. NamozVAQT       | 10. SarmoyaBot  
-11. Reklamachi       | 12. PulBot Lite
-13. VideoDown       | 14. TurfaBot",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"1",'callback_data'=>"addb=KonstruktorBot=$kat"],['text'=>"2",'callback_data'=>"addb=SpecialSMM Lite=$kat"],['text'=>"3",'callback_data'=>"addb=SpecialMember=$kat"],['text'=>"4",'callback_data'=>"addb=AvtoNakrutka=$kat"],['text'=>"5",'callback_data'=>"addb=Obunachi Lite=$kat"]],
-[['text'=>"6",'callback_data'=>"addb=ObunachiBot=$kat"],['text'=>"7",'callback_data'=>"addb=AutoNumber=$kat"],['text'=>"8",'callback_data'=>"addb=GramAPIBot=$kat"],['text'=>"9",'callback_data'=>"addb=NamozVAQT=$kat"],['text'=>"10",'callback_data'=>"addb=SarmoyaBot=$kat"]],
-[['text'=>"11",'callback_data'=>"addb=Reklamachi=$kat"],['text'=>"12",'callback_data'=>"addb=PulBot Lite=$kat"],['text'=>"13",'callback_data'=>"addb=VideoDown=$kat"],['text'=>"14",'callback_data'=>"addb=TurfaBot=$kat"]],
-[['text'=>"◀️ Orqaga",'callback_data'=>"AdBot"]],
-]])
-]);
-}
-
-if(mb_stripos($data, "addb=")!==false){
-$ex = explode("=",$data);
-$turi = $ex[1];
-$kat = $ex[2];
-$ichida=file_get_contents("sozlamalar/bot/$kat/royxat.txt",);
-if(mb_stripos($ichida,"$turi")!==false){
-bot('answerCallbackQuery',[
-'callback_query_id'=>$callid,
-'text'=>"⚠️ ️[$kat] bo'limida ".$turi." turidagi bot mavjud!",
-'show_alert'=>true,
-]);
-}else{
 bot('deleteMessage',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
 ]);
 bot('sendMessage',[
 'chat_id'=>$ccid,
-'text'=>"<b>✅ $turi tanlandi</b>
+'text'=>"<b>✅ Kategoriya tanlandi</b>
+
+📝 Bot turini yuboring: 
+<i>Stikersiz yuboring!</i>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqaruv"]],
+]])
+]);
+file_put_contents("step/$ccid.txt","turi-$kat");
+exit();
+}
+
+if(mb_stripos($userstep, "turi-")!==false){
+$ex = explode("-",$userstep);
+$kat = $ex[1];
+if($tx=="🗄 Boshqaruv"){
+unlink("step/$cid.txt");
+}else{
+if(isset($text)){
+$royxat = file_get_contents("sozlamalar/bot/$kat/royxat.txt");
+file_put_contents("sozlamalar/bot/$kat/royxat.txt","$royxat\n$text");
+mkdir("sozlamalar/bot/$kat/$text");
+file_put_contents("sozlamalar/bot/$kat/$text/turi.txt",$text);
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"$text <b>nomi qabul qilindi.</b>
 
 📝 Bot uchun narx yuboring:",
 'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
 ]);
-file_put_contents("step/$ccid.txt","botpul-$kat-$turi");
-}}
-
-if(mb_stripos($userstep, "botpul-")!==false){
-$ex = explode("-",$userstep);
-$kat = $ex[1];
-$roy = $ex[2];
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-if(isset($text)){
-mkdir("sozlamalar/bot/$kat/$roy");
-file_put_contents("sozlamalar/bot/$kat/$roy/turi.txt",$roy);
-file_put_contents("sozlamalar/bot/$kat/$roy/narx.txt",$text);
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>✅ $text - narxi qabul qilindi</b>
-
-📝 Bot uchun tavsif yuboring:",
-'parse_mode'=>'html',
-]);
-file_put_contents("step/$cid.txt","malumot-$kat-$roy");
-}}}
-
-if(mb_stripos($userstep, "malumot-")!==false){
-$ex = explode("-",$userstep);
-$kat = $ex[1];
-$roy = $ex[2];
-if($tx=="🗄 Boshqaruv"){
-deleteFolder("sozlamalar/bot/$kat/$roy");
-unlink("step/$cid.txt");
-}else{
-if(isset($text)){
-file_put_contents("sozlamalar/bot/$kat/$roy/tavsif.txt",$text);
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>✅ $kat</b> bo'limiga -> <b>$roy</b> qo'shildi!" ,
-'parse_mode'=>'html',
-'reply_markup'=>$admin1_menu,
-]);
-$bolim = file_get_contents("sozlamalar/bot/$kat/royxat.txt");
-file_put_contents("sozlamalar/bot/$kat/royxat.txt","$bolim\n$roy");
-unlink("step/$cid.txt");
-}}}
-
-if($tx == "🗄 Boshqaruv" and in_array($cid,$admin)){
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>🗄 Boshqaruv paneliga xush kelibsiz!</b>",
-'parse_mode'=>"html",
-'reply_markup'=>$admin1_menu
-]);
-unlink("step/$cid.txt");
-}
-
-if($data == "oddiy_xabar" and in_array($ccid,$admin)){
-$odam=substr_count($statistika,"\n");
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>$odam ta foydalanuvchiga yuboriladigan xabar matnini yuboring:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$ccid.txt","oddiy");
-}
-if($userstep=="oddiy"){
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-$odam=substr_count($statistika,"\n");
-bot('sendmessage',[
-'chat_id'=>$cid,
-'text'=>"<b>$odam ta foydalanuvchiga xabar yuborish boshlandi!</b>",
-'parse_mode'=>"html",
-'reply_markup'=>$admin1_menu,
-]);
-$odam = explode("\n",$statistika);
-foreach($odam as $odamlar){
-$usr=bot("sendMessage",[
-'chat_id'=>$odamlar,
-'text'=>"<b>$text</b>",
-'parse_mode'=>'html'
-]);
-unlink("step/$cid.txt");
-}}}
-if($usr){
-$odam=substr_count($statistika,"\n");
-bot("sendmessage",[
-'chat_id'=>$cid,
-'text'=>"<b>$odam ta foydalanuvchiga muvaffaqiyatli yuborildi</b>",
-'parse_mode'=>'html',
-'reply_markup'=>$admin1_menu,
-]);
-unlink("step/$cid.txt");
-}
-
-if($data =="forward_xabar" and in_array($ccid,$admin)){
-$odam=substr_count($statistika,"\n");
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>$odam ta foydalanuvchiga yuboriladigan xabarni forward shaklida yuboring:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$ccid.txt","forward");
-}
-if($userstep=="forward"){
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-$odam=substr_count($statistika,"\n");
-bot('sendmessage',[
-'chat_id'=>$cid,
-'text'=>"<b>$odam ta foydalanuvchiga xabar yuborish boshlandi!</b>",
-'parse_mode'=>"html",
-'reply_markup'=>$admin1_menu,
-]);
-$odam = explode("\n",$statistika);
-foreach($odam as $odamlar){
-$fors=bot("forwardMessage",[
-'from_chat_id'=>$cid,
-'chat_id'=>$odamlar,
-'message_id'=>$mid,
-]);
-unlink("step/$cid.txt");
-}}}
-if($fors){
-$odam=substr_count($statistika,"\n");
-bot("sendmessage",[
-'chat_id'=>$cid,
-'text'=>"<b>$odam ta foydalanuvchiga muvaffaqiyatli yuborildi</b>",
-'parse_mode'=>'html',
-'reply_markup'=>$admin1_menu,
-]);
-unlink("step/$cid.txt");
-}
-
-if($data =="obuna_xabar" and in_array($ccid,$admin)){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>Kerakli foydalanuvchi ID raqamini yuboring:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$ccid.txt","odamtop");
-}
-
-if($userstep=="odamtop"){
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-if(mb_stripos($statistika,"$text")!==false){
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Foydalanuvchi topildi, yuboriladigan xabarni kiriting:</b>",
-'parse_mode'=>"html",
-]);
-file_put_contents("step/$ccid.txt","yubor=$text");
-}else{
-bot('sendmessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Ushbu foydalanuvchi botdan foydalanmaydi!</b>",
-'parse_mode'=>"html",
-]);
-}}}
-
-if(mb_stripos($userstep, "yubor=")!==false){
-$ex = explode("=",$userstep);
-$odam = $ex[1];
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-bot('sendmessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Xabar yuborildi!</b>",
-'parse_mode'=>"html",
-'reply_markup'=>$admin1_menu,
-]);
-unlink("step/$cid.txt");
-bot('sendmessage',[
-'chat_id'=>$odam,
-'text'=>"<b>Adminstrator:</b> $text",
-'parse_mode'=>"html",
-]);
-}}
-
-if($tx=="📨 Xabarnoma" and in_array($cid,$admin)){
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>📨 Yuboriladigan xabar turini tanlang:</b>",
-'parse_mode'=>"html",
-'reply_markup'=> json_encode([
-'inline_keyboard'=>[
-[['text'=>"Oddiy xabar",'callback_data'=>"oddiy_xabar"],['text'=>"Forward xabar",'callback_data'=>"forward_xabar"]],
-[['text'=>"Foydalanuvchiga xabar",'callback_data'=>"obuna_xabar"]],
-]])
-]);
-}
-
-if($data=="taklif_narxi" ){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>📝 Yangi qiymatni yuboring:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$ccid.txt","taklif");
-}
-if($userstep == "taklif"){
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-file_put_contents("sozlamalar/pul/referal.txt","$tx");
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
-'parse_mode'=>"html",
-'reply_markup'=>$admin1_menu
-]);
-unlink("step/$cid.txt");
-}}
-
-if($data=="bonus_kun" ){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>📝 Yangi qiymatni yuboring:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$ccid.txt","bkun");
-}
-if($userstep == "bkun"){
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-file_put_contents("sozlamalar/pul/bonus.kun","$tx");
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
-'parse_mode'=>"html",
-'reply_markup'=>$admin1_menu
-]);
-unlink("step/$cid.txt");
-}}
-
-if($data=="tolov_narxi"){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>📝 Yangi qiymatni yuboring:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$ccid.txt","kunlik");
-}
-if($userstep == "kunlik"){
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-file_put_contents("sozlamalar/pul/kunlik.narx","$tx");
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
-'parse_mode'=>"html",
-'reply_markup'=>$admin1_menu
-]);
-unlink("step/$cid.txt");
-}}
-
-if($data=="valyuta_nomi"){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>📝 Yangi qiymatni yuboring:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$ccid.txt","valyuta");
-}
-if($userstep == "valyuta"){
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-file_put_contents("sozlamalar/pul/valyuta.txt","$tx");
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
-'parse_mode'=>"html",
-'reply_markup'=>$admin1_menu
-]);
-unlink("step/$cid.txt");
-}}
-
-if($data=="karta_narxi"){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>📝 Yangi qiymatni yuboring:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$ccid.txt","karta");
-}
-if($userstep == "karta"){
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-file_put_contents("sozlamalar/pul/karta.narx","$tx");
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
-'parse_mode'=>"html",
-'reply_markup'=>$admin1_menu
-]);
-unlink("step/$cid.txt");
-}}
-
-if($tx=="🔎 Foydalanuvchini boshqarish" and in_array($cid,$admin)){
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Kerakli foydalanuvchining ID raqamini yuboring:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$cid.txt","idraqam");
-}
-
-if($userstep=="idraqam"){
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-if(file_exists("foydalanuvchi/hisob/$tx.txt")){
-file_put_contents("step/odam.txt",$tx);
-$asos = file_get_contents("foydalanuvchi/hisob/$tx.txt");
-$odam = file_get_contents("foydalanuvchi/referal/$tx.txt");
-$ban = file_get_contents("ban/$text.txt");
-if($ban == null){
-$bans = "🔔 Banlash";
-}
-if($ban == "ban"){
-$bans = "🔕 Bandan olish";
-}
-bot("sendMessage",[
-"chat_id"=>$cid,
-"text"=>"<b>✅ Foydalanuvchi topildi:</b> <a href='tg://user?id=$tx'>$tx</a>
-
-<b>Asosiy balans:</b> $asos $pul
-<b>Takliflari:</b> $odam ta",
-'parse_mode'=>"html",
-"reply_markup"=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"$bans",'callback_data'=>"ban"]],
-[['text'=>"➕ Pul qo'shish",'callback_data'=>"qoshish"],['text'=>"➖ Pul ayirish",'callback_data'=>"ayirish"]],
-]])
-]); 
-unlink("step/$cid.txt");
-}else{
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Ushbu foydalanuvchi botdan foydalanmaydi!</b>
-
-<i>Qayta yuboring:</i>",
-'parse_mode'=>'html',
-]);
-}}}
-
-if($data=="ban"){
-$ban = file_get_contents("ban/$saved.txt");
-if($builder24 != $saved){
-if($ban == "ban"){
-unlink("ban/$saved.txt");
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>Foydalanuvchi bandan olindi!</b>",
-'parse_mode'=>"html",
-'reply_markup'=>$admin1_menu,
-]);
-bot('sendMessage',[
-'chat_id'=>$saved,
-'text'=>"<b>Admin tomonidan bandan olindingiz!</b>",
-'parse_mode'=>"html",
-]);
-}else{
-file_put_contents("ban/$saved.txt",'ban');
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>Foydalanuvchi banlandi!</b>",
-'parse_mode'=>"html",
-]);
-bot('sendMessage',[
-'chat_id'=>$saved,
-'text'=>"<b>Admin tomonidan ban oldingiz!</b>",
-'parse_mode'=>"html",
-]);
-}}else{
-bot('answerCallbackQuery',[
-'callback_query_id'=>$callid,
-'text'=>"Asosiy adminni bloklash mumkin emas!",
-'show_alert'=>true,
-]);
-}}
-
-if($data == "qoshish"){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'parse_mode'=>"html",
-'text'=>"<a href='tg://user?id=$saved'>$saved</a> <b>ning hisobiga qancha pul qo'shmoqchisiz?</b>",
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$ccid.txt","qoshish");
-}
-
-if($userstep == "qoshish"){
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-bot('sendMessage',[
-'chat_id'=>$saved,
-'text'=>"<b>Adminlar tomonidan hisobingiz $tx $pul to'ldirildi</b>",
-'parse_mode'=>"html",
-]);
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Foydalanuvchi hisobiga $tx $pul qo'shildi</b>",
-'parse_mode'=>"html",
-'reply_markup'=>$admin1_menu,
-]);
-$get = file_get_contents("foydalanuvchi/hisob/$saved.txt");
-$get += $tx;
-file_put_contents("foydalanuvchi/hisob/$saved.txt", $get);
-$gets = file_get_contents("foydalanuvchi/hisob/$saved.1.txt");
-$gets += $tx;
-file_put_contents("foydalanuvchi/hisob/$saved.1.txt", $gets);
-unlink("step/$cid.txt");
-}}
-
-if($data == "ayirish"){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'parse_mode'=>"html",
-'text'=>"<a href='tg://user?id=$saved'>$saved</a> <b>ning hisobidan qancha pul ayirmoqchisiz?</b>",
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$ccid.txt","ayirish");
-}
-
-if($userstep == "ayirish"){
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-unlink("step/odam.txt");
-}else{
-bot('sendMessage',[
-'chat_id'=>$saved,
-'text'=>"<b>Adminlar tomonidan hisobingizdan $tx $pul olib tashlandi</b>",
-'parse_mode'=>"html",
-]);
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Foydalanuvchi hisobidan $tx $pul olib tashlandi</b>",
-'parse_mode'=>"html",
-'reply_markup'=>$admin1_menu,
-]);
-$get = file_get_contents("foydalanuvchi/hisob/$saved.txt");
-$get -= $tx;
-file_put_contents("foydalanuvchi/hisob/$saved.txt", $get);
-unlink("step/$cid.txt");
-unlink("step/odam.txt");
-}}
-
-if($tx=="💳 Hamyonlar" and in_array($cid,$admin)){
-$kategoriya = file_get_contents("hamyon/kategoriya.txt");
-$more = explode("\n",$kategoriya);
-$soni = substr_count($kategoriya,"\n");
-$keys=[];
-for ($for = 1; $for <= $soni; $for++) {
-$title=str_replace("\n","",$more[$for]);
-$keys[]=["text"=>"$title - o'chirish","callback_data"=>"delete-$title"];
-$keysboard2 = array_chunk($keys, 1);
-$keysboard2[] = [['text'=>"🆕 Yangi hamyon qo'shish",'callback_data'=>"hamyon"]];
-$key = json_encode([
-'inline_keyboard'=>$keysboard2,
-]);
-}
-if($kategoriya != null){
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>💳 Hamyonlar bo'limi - birini tanlang:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>$key,
-]);
-}else{
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>💳 Hamyonlar bo'limi - birini tanlang:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"🆕 Yangi hamyon qo'shish",'callback_data'=>"hamyon"]],
-]])
-]);
-}}
-
-if(mb_stripos($data, "delete-")!==false){
-$ex = explode("-",$data);
-$kat = $ex[1];
-$royxat = file_get_contents("hamyon/kategoriya.txt");
-$k = str_replace("\n".$kat."","",$royxat);
-file_put_contents("hamyon/kategoriya.txt",$k);
-deleteFolder("hamyon/$kat");
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('SendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>$kat - nomli to'lov tizimi o'chirildi</b>",
-'parse_mode'=>'html',
-]);
-}
-
-if($data== "hamyon"){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('SendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>Yangi to'lov tizimi nomini yuboring:
-
-Masalan:</b> Click",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$ccid.txt","kartaraqam");
-}
-
-if($userstep=="kartaraqam"){
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-if(isset($text)){
-mkdir("hamyon/$text");
-$kategoriya2 = file_get_contents("hamyon/kategoriya.txt");
-file_put_contents("hamyon/kategoriya.txt","$kategoriya2\n$text");
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Ushbu to'lov tizimidagi hamyoningiz raqamini yuboring:</b>",
-'parse_mode'=>'html',
-]);
-file_put_contents("step/$cid.txt","user=$text");
-}else{
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Yangi to'lov tizimi nomini yuboring:
-
-Masalan:</b> Click",
-'parse_mode'=>'html',
-]);
-}}}
-
-if(mb_stripos($userstep, "user=")!==false){
-$ex = explode("=",$userstep);
-$kat = $ex[1];
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-unlink("hamyon/$kat");
-}else{
-file_put_contents("hamyon/$kat/raqam.txt",$text);
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>$kat - nomli to'lov tizimi qo'shildi</b>",
-'parse_mode'=>'html',
-'reply_markup'=>$admin1_menu,
-]);
-unlink("step/$cid.txt");
-}}
-
-if($data == "paymetizim"){
-$bonusbor = file_get_contents("hamyon/holat.txt");
-$havola = file_get_contents("hamyon/havola.txt");
-if($bonusbor){
-$status="Yoqilgan";
-$status2="❌ O'chirish";
-}else{
-$status="O'chirilgan";
-$status2="✅ Yoqish";
-}
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('SendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>Hozirgi holat:
-
-Karta havolasi:</b> $havola
-<b>Holati:</b> $status",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"↗️ Havolani yuborish",'callback_data'=>"kmiqdor"]],
-[['text'=>"$status2",'callback_data'=>"kstatus"]],
-]])
-]);
-}
-
-
-if($data == "kmiqdor"){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('SendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>Payme ilovasidan kartangizni havolasini olib yuboring:</b>",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$ccid.txt",'kmiqdor');
-}
-
-if($userstep == "kmiqdor"){
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-if(in_array($cid,$admin)){
-$togirla = str_replace(["https://payme.uz/"],["$tx"],file_get_contents("hamyon/havola.txt"));
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
-'parse_mode'=>'html',
-'reply_markup'=>$admin1_menu,
-]);
-unlink("step/$cid.txt");
-}}}
-
-if($data == "kstatus"){
-$bonusbor = file_get_contents("hamyon/holat.txt");
-if($bonusbor){
-$status="Yoqilgan";
-}else{
-$status="O'chirilgan";
-}
-if($status == "Yoqilgan"){
-unlink("bonus/bonnom.txt");
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"◀️ Orqaga",'callback_data'=>"kbonus"]],
-]])
-]);
-}else{
-file_put_contents("hamyon/holati.txt","📳 Payme (Avto to'lov)");
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"◀️ Orqaga",'callback_data'=>"kbonus"]],
-]])
-]);
-}}
-
-if($tx=="🎛 Tugmalar" and in_array($cid,$admin)){
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>🎛 Tugma sozlash bo'limidasiz tanlang:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"🖥 Asosiy menyudagi tugmalar",'callback_data'=>"asosiy_tugma"]],
-[['text'=>"💵 Pul ishlash bo'limi tugmalari",'callback_data'=>"pulishlash_tugma"]],
-[['text'=>"⚠️ O'z holiga qaytarish",'callback_data'=>"reset_tugma"]],
-]])
-]);
-}
-
-if($data=="tugma_sozlash"){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>🎛 Tugma sozlash bo'limidasiz tanlang:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"🖥 Asosiy menyudagi tugmalar",'callback_data'=>"asosiy_tugma"]],
-[['text'=>"💵 Pul ishlash bo'limi tugmalari",'callback_data'=>"pulishlash_tugma"]],
-[['text'=>"⚠️ O'z holiga qaytarish",'callback_data'=>"reset_tugma"]],
-]])
-]);
-}
-
-if($data=="asosiy_tugma"){
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"<b>Quyidagilardan birini tanlang:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"$tugma1",'callback_data'=>"tugmath-tugma1"]],
-[['text'=>"$tugma3",'callback_data'=>"tugmath-tugma3"],['text'=>"$tugma2",'callback_data'=>"tugmath-tugma2"]],
-[['text'=>"$tugma4",'callback_data'=>"tugmath-tugma4"],['text'=>"$tugma5",'callback_data'=>"tugmath-tugma5"]],
-[['text'=>"◀️ Orqaga",'callback_data'=>"tugma_sozlash"]],
-]])
-]);
-}
-
-if($data=="pulishlash_tugma"){
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"<b>Quyidagilardan birini tanlang:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"$tugma6",'callback_data'=>"tugmath-tugma6"]],
-[['text'=>"$tugma7",'callback_data'=>"tugmath-tugma7"]],
-[['text'=>"◀️ Orqaga",'callback_data'=>"tugma_sozlash"]],
-]])
-]);
-}
-
-if(mb_stripos($data, "tugmath-")!==false){
-$ex = explode("-",$data)[1];
-$holat = file_get_contents("sozlamalar/tugma/$ex.txt");
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>Hozirgi holat:</b> $holat
-
-<i>Yangi qiymatni yuboring:</i>",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$ccid.txt","tugmath-$ex");
-}
-
-if(mb_stripos($userstep, "tugmath-")!==false){
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-if(isset($text)){
-$ex = explode("-",$userstep)[1];
-file_put_contents("sozlamalar/tugma/$ex.txt",$text);
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Muvaffaqiyatli o'zgartirildi.</b>",
-'parse_mode'=>'html',
-'reply_markup'=>$admin1_menu,
-]);
-unlink("step/$cid.txt");
+file_put_contents("step/$cid.txt","narxi-$kat-$text-$text");
 }else{
 bot('SendMessage',[
 'chat_id'=>$cid,
@@ -2253,42 +851,109 @@ bot('SendMessage',[
 ]);
 }}}
 
-if($data=="reset_tugma" ){
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>"html",
-]);
-sleep(0.7);
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>Tugma nomlari o'z holiga qaytarildi!</b>",
-'parse_mode'=>"html",
-]);
-deleteFolder("sozlamalar/tugma/");
-}
-
-if($tx=="📑 Matnlar" and in_array($cid,$admin)){
-bot('sendMessage',[
+if(mb_stripos($userstep, "narxi-")!==false){
+$ex = explode("-",$userstep);
+$kat = $ex[1];
+$roy = $ex[2];
+$type = $ex[3];
+if($tx=="🗄 Boshqaruv"){
+unlink("step/$cid.txt");
+unlink("sozlamalar/bot/$kat/$roy");
+$royxat = file_get_contents("sozlamalar/bot/$kat/royxat.txt");
+$k = str_replace("\n".$roy."","",$royxat);
+file_put_contents("sozlamalar/bot/$kat/royxat.txt",$k);
+}else{
+if(is_numeric($text)==true){
+file_put_contents("sozlamalar/bot/$kat/$roy/narx.txt",$text);
+bot('SendMessage',[
 'chat_id'=>$cid,
-'text'=>"<b>📑 Matnlar sozlash bo'limidasiz tanlang:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"📄 Boshlang'ich matn",'callback_data'=>"boshlangich"]],
-]])
-]);
-}
+'text'=>"<b>$text </b>$pul narxi qabul qilindi
 
-if($data=="boshlangich" and in_array($ccid,$admin)){
+📝 Bot haqida malumot yuboring:",
+'parse_mode'=>'html',
+]);
+file_put_contents("step/$cid.txt","tavsif-$kat-$roy-$type");
+}else{
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>⚠️ Faqat raqamlardan foydalaning!</b>",
+'parse_mode'=>'html',
+]);
+}}}
+
+if(mb_stripos($userstep, "tavsif-")!==false){
+$ex = explode("-",$userstep);
+$kat = $ex[1];
+$roy = $ex[2];
+$type = $ex[3];
+if($tx=="🗄 Boshqaruv"){
+unlink("step/$cid.txt");
+unlink("sozlamalar/bot/$kat/$roy");
+$royxat = file_get_contents("sozlamalar/bot/$kat/royxat.txt");
+$k = str_replace("\n".$roy."","",$royxat);
+file_put_contents("sozlamalar/bot/$kat/royxat.txt",$k);
+}else{
+if(isset($text)){
+file_put_contents("sozlamalar/bot/$kat/$roy/tavsif.txt",$text);
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Qabul qilindi</b>
+
+🗂 Bot kodini yuboring: $type.php bo'lishi kerak!",
+'parse_mode'=>'html',
+]);
+file_put_contents("step/$cid.txt","script-$kat-$roy-$type");
+}else{
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>⚠️ Faqat harflardan foydalaning!</b>",
+'parse_mode'=>'html',
+]);
+}}}
+
+if(mb_stripos($userstep, "script-")!==false){
+$ex = explode("-",$userstep);
+$kat = $ex[1];
+$roy = $ex[2];
+$type = $ex[3];
+if($tx=="🗄 Boshqaruv"){
+unlink("step/$cid.txt");
+unlink("sozlamalar/bot/$kat/$roy");
+$royxat = file_get_contents("sozlamalar/bot/$kat/royxat.txt");
+$k = str_replace("\n".$roy."","",$royxat);
+file_put_contents("sozlamalar/bot/$kat/royxat.txt",$k);
+}else{
+if(isset($doc)){
+$url = json_decode(file_get_contents('https://api.telegram.org/bot'.API_KEY.'/getFile?file_id='.$doc_id),true);
+$path=$url['result']['file_path'];
+$file = 'https://api.telegram.org/file/bot'.API_KEY.'/'.$path;
+$ok = file_put_contents("botlar/$type.php",file_get_contents($file));
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>✅ Yangi bot qo'shildi</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$admin1_menu,
+]);
+unlink("step/$cid.txt");
+}else{
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Qabul qilindi</b>
+
+🗂 Bot kodini yuboring: $type.php bo'lishi kerak!",
+'parse_mode'=>'html',
+]);
+}}}
+
+$taklif=file_get_contents("taklif.txt");
+if($data=="taklif_narxi" and $ccid==$admin){
 bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>Yangi xabarni yuboring:</b>",
+'chat_id'=>$admin,
+'message_id'=>$cmid,
+]);
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>📝 Yangi qiymatni yuboring:</b>",
 'parse_mode'=>"html",
 'reply_markup'=>json_encode([
 'resize_keyboard'=>true,
@@ -2296,356 +961,915 @@ bot('sendMessage',[
 [['text'=>"🗄 Boshqaruv"]],
 ]])
 ]);
-file_put_contents("step/$ccid.txt","matn1");
+file_put_contents("taklif.txt","taklif");
 }
-if($userstep == "matn1"){
+if($taklif == "taklif" and $cid==$admin){
 if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
+unlink("taklif.txt");
 }else{
-file_put_contents("sozlamalar/matn/start.txt","$tx");
+file_put_contents("sozlamalar/pul/referal.txt","$tx");
 bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Muvaffaqiyatli o'zgartirildi.</b>",
+'chat_id'=>$admin,
+'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
 'parse_mode'=>"html",
-'reply_markup'=>$admin1_menu,
+'reply_markup'=>$admin1_menu
 ]);
-unlink("step/$cid.txt");
+unlink("taklif.txt");
 }}
 
-$admin6_menu = json_encode([
-'inline_keyboard'=>[
-[['text'=>"🔐 Majburiy obuna",'callback_data'=>"majburiy_obuna"]],
-[['text'=>"🎫 Promokod kanal",'callback_data'=>"promokodkanal"]],
-]]);
+$valyuta=file_get_contents("valyuta.txt");
+if($data=="valyuta_nomi" and $ccid == $admin){
+bot('sendMessage',[
+'chat_id'=>$admin,
+'message_id'=>$cmid,
+]);
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>📝 Yangi qiymatni yuboring:</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqaruv"]],
+]])
+]);
+file_put_contents("valyuta.txt","valyuta");
+}
+if($valyuta == "valyuta" and $cid==$admin){
+if($tx=="🗄 Boshqaruv"){
+unlink("valyuta.txt");
+}else{
+file_put_contents("sozlamalar/pul/valyuta.txt","$tx");
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu
+]);
+unlink("valyuta.txt");
+}}
 
-if($data=="kanalsoz" and in_array($ccid,$admin)){
+$fbsh = file_get_contents("fbsh.txt");
+if($tx=="🔎 Foydalanuvchini boshqarish" and $cid == $admin){
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Kerakli foydalanuvchining ID raqamini yuboring:</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqaruv"]],
+]])
+]);
+file_put_contents("fbsh.txt","idraqam");
+}
+
+if($fbsh=="idraqam" and $cid==$admin){
+if($tx=="🗄 Boshqaruv"){
+unlink("fbsh.txt");
+}else{
+if(file_exists("ban/$tx.txt")){
+if(file_exists("foydalanuvchi/hisob/$tx.txt")){
+file_put_contents("step/odam.txt",$tx);
+$asos = file_get_contents("foydalanuvchi/hisob/$tx.txt");
+$tpul = file_get_contents("foydalanuvchi/hisob/$tx.1txt");
+$kirit=file_get_contents("foydalanuvchi/hisob/$tx.1.txt");
+$odam = file_get_contents("foydalanuvchi/referal/$tx.txt");
+bot("sendMessage",[
+"chat_id"=>$admin,
+"text"=>"<b>✅ Foydalanuvchi topildi:</b> <a href='tg://user?id=$tx'>$tx</a>
+
+<b>Asosiy balans:</b> $asos $pul
+<b>Sarmoya balans:</b> $tpul $pul
+<b>Takliflari:</b> $odam ta
+
+<b>Kiritgan pullari:</b> $kirit $pul",
+'parse_mode'=>"html",
+"reply_markup"=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🔕 Bandan olish",'callback_data'=>"unban"]],
+[['text'=>"➕ Pul qo'shish",'callback_data'=>"val_qoshish"],['text'=>"➖ Pul ayirish",'callback_data'=>"val_ayirish"]],
+[['text'=>"📊 Sarmoya qo'shish",'callback_data'=>"tolov_qoshish"],['text'=>"📊 Sarmoya ayirish",'callback_data'=>"tolov_ayirish"]],
+]])
+]); 
+unlink("fbsh.txt");
+}else{
+bot('SendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Ushbu foydalanuvchi botdan foydalanmaydi!</b>
+
+<i>Qayta yuboring:</i>",
+'parse_mode'=>'html',
+]);
+}}else{
+if(file_exists("foydalanuvchi/hisob/$tx.txt")){
+file_put_contents("step/odam.txt",$tx);
+$asos = file_get_contents("foydalanuvchi/hisob/$tx.txt");
+$tpul = file_get_contents("foydalanuvchi/hisob/$tx.1txt");
+$kirit=file_get_contents("foydalanuvchi/hisob/$tx.1.txt");
+$odam = file_get_contents("foydalanuvchi/referal/$tx.txt");
+bot("sendMessage",[
+"chat_id"=>$admin,
+"text"=>"<b>✅ Foydalanuvchi topildi:</b> <a href='tg://user?id=$tx'>$tx</a>
+
+<b>Asosiy balans:</b> $asos $pul
+<b>Sarmoya balans:</b> $tpul $pul
+<b>Takliflari:</b> $odam ta
+
+<b>Kiritgan pullari:</b> $kirit $pul",
+'parse_mode'=>"html",
+"reply_markup"=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🔔 Banlash",'callback_data'=>"ban"]],
+[['text'=>"➕ Pul qo'shish",'callback_data'=>"val_qoshish"],['text'=>"➖ Pul ayirish",'callback_data'=>"val_ayirish"]],
+[['text'=>"📊 Sarmoya qo'shish",'callback_data'=>"tolov_qoshish"],['text'=>"📊 Sarmoya ayirish",'callback_data'=>"tolov_ayirish"]],
+]])
+]);
+unlink("fbsh.txt");
+}else{
+bot('SendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Ushbu foydalanuvchi botdan foydalanmaydi!</b>
+
+<i>Qayta yuboring:</i>",
+'parse_mode'=>'html',
+]);
+}}}}
+
+if($data=="ban"){
+file_put_contents("ban/$saved.txt","ban");
 bot('deleteMessage',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
 ]);
 bot('sendMessage',[
 'chat_id'=>$ccid,
+'text'=>"<a href='tg://user?id=$saved'>$saved</a> <b>banlandi</b>",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu,
+]);
+bot('sendMessage',[
+'chat_id'=>$saved,
+'text'=>"<b>Admin tomonidan bloklandingiz!</b>",
+'parse_mode'=>"html",
+]);
+unlink("step/odam.txt");
+}
+
+if($data=="unban"){
+unlink("ban/$saved.txt");
+bot('deleteMessage',[
+'chat_id'=>$ccid,
+'message_id'=>$cmid,
+]);
+bot('sendMessage',[
+'chat_id'=>$ccid,
+'text'=>"<a href='tg://user?id=$saved'>$saved</a> <b>banlandan olindi</b>",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu,
+]);
+bot('sendMessage',[
+'chat_id'=>$saved,
+'text'=>"<b>Admin tomonidan blokdan olindingiz!</b>",
+'parse_mode'=>"html",
+]);
+unlink("step/odam.txt");
+}
+
+$valqosh = file_get_contents("valqosh.txt");
+if($data == "val_qoshish" and $ccid==$admin){
+file_put_contents("valqosh.txt","valqosh");
+bot('deleteMessage',[
+'chat_id'=>$admin,
+'message_id'=>$cmid,
+]);
+bot('sendMessage',[
+'chat_id'=>$admin,
+'parse_mode'=>"html",
+'text'=>"<a href='tg://user?id=$saved'>$saved</a> <b>ning hisobiga qancha pul qo'shmoqchisiz?</b>",
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqaruv"]],
+]])
+]);
+}
+
+if($valqosh == "valqosh" and $cid==$admin){
+if($tx=="🗄 Boshqaruv"){
+unlink("valqosh.txt");
+unlink("step/odam.txt");
+}else{
+bot('sendMessage',[
+'chat_id'=>$saved,
+'text'=>"<b>Adminlar tomonidan hisobingiz $tx $pul to'ldirildi</b>",
+'parse_mode'=>"html",
+]);
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Foydalanuvchi hisobiga $tx $pul qo'shildi</b>",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu,
+]);
+$currency=file_get_contents("foydalanuvchi/hisob/$saved.1.txt");
+$get = file_get_contents("foydalanuvchi/hisob/$saved.txt");
+$get += $tx;
+$currency += $tx;
+file_put_contents("foydalanuvchi/hisob/$saved.1.txt",$currency);
+file_put_contents("foydalanuvchi/hisob/$saved.txt", $get);
+unlink("valqosh.txt");
+unlink("step/odam.txt");
+}}
+
+$valayir = file_get_contents("valayir.txt");
+if($data == "val_ayirish" and $ccid==$admin){
+file_put_contents("valayir.txt","valayir");
+bot('deleteMessage',[
+'chat_id'=>$admin,
+'message_id'=>$cmid,
+]);
+bot('sendMessage',[
+'chat_id'=>$admin,
+'parse_mode'=>"html",
+'text'=>"<a href='tg://user?id=$saved'>$saved</a> <b>ning hisobidan qancha pul ayirmoqchisiz?</b>",
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqaruv"]],
+]])
+]);
+}
+
+if($valayir == "valayir" and $cid==$admin){
+if($tx=="🗄 Boshqaruv"){
+unlink("valayir.txt");
+unlink("step/odam.txt");
+}else{
+bot('sendMessage',[
+'chat_id'=>$saved,
+'text'=>"<b>Adminlar tomonidan hisobingizdan $tx $pul olib tashlandi</b>",
+'parse_mode'=>"html",
+]);
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Foydalanuvchi hisobidan $tx $pul olib tashlandi</b>",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu,
+]);
+$currency=file_get_contents("foydalanuvchi/hisob/$saved.1.txt");
+$get = file_get_contents("foydalanuvchi/hisob/$saved.txt");
+$get -= $tx;
+$currency -= $tx;
+file_put_contents("foydalanuvchi/hisob/$saved.1.txt",$currency);
+file_put_contents("foydalanuvchi/hisob/$saved.txt", $get);
+unlink("valayir.txt");
+unlink("step/odam.txt");
+}}
+
+$tolqosh = file_get_contents("tvalqosh.txt");
+if($data=="tolov_qoshish" and $ccid==$admin){
+file_put_contents("tvalqosh.txt","tvalqosh");
+bot('deleteMessage',[
+'chat_id'=>$admin,
+'message_id'=>$cmid,
+]);
+bot('sendMessage',[
+'chat_id'=>$admin,
+'parse_mode'=>"html",
+'text'=>"<a href='tg://user?id=$saved'>$saved</a> <b>ning sarmoya hisobiga qancha pul qo'shmoqchisiz?</b>",
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqaruv"]],
+]])
+]);
+}
+
+if($tolqosh == "tvalqosh" and $cid==$admin){
+if($tx=="🗄 Boshqaruv"){
+unlink("tvalqosh.txt");
+unlink("step/odam.txt");
+}else{
+bot('sendMessage',[
+'chat_id'=>$saved,
+'text'=>"<b>Adminlar tomonidan sarmoya hisobingiz $tx $pul to'ldirildi</b>",
+'parse_mode'=>"html",
+]);
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Foydalanuvchi sarmoya hisobiga $tx $pul qo'shildi!</b>",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu,
+]);
+$currency=file_get_contents("foydalanuvchi/hisob/$saved.1.txt");
+$currency += $tx;
+file_put_contents("foydalanuvchi/hisob/$saved.1.txt",$currency);
+$buyurtmab=file_get_contents("foydalanuvchi/hisob/$saved.1txt");
+$buyurtmab+= $tx;
+file_put_contents("foydalanuvchi/hisob/$saved.1txt", $buyurtmab);
+unlink("tvalqosh.txt");
+unlink("step/odam.txt");
+}}
+
+$tolayir = file_get_contents("tvalayir.txt");
+if($data=="tolov_ayirish" and $ccid==$admin){
+file_put_contents("tvalayir.txt","tvalayir");
+bot('deleteMessage',[
+'chat_id'=>$admin,
+'message_id'=>$cmid,
+]);
+bot('sendMessage',[
+'chat_id'=>$admin,
+'parse_mode'=>"html",
+'text'=>"<a href='tg://user?id=$saved'>$saved</a> <b>ning sarmoya hisobidan qancha pul ayirmoqchisiz?</b>",
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqaruv"]],
+]])
+]);
+}
+
+if($tolayir == "tvalayir" and $cid==$admin){
+if($tx=="🗄 Boshqaruv"){
+unlink("tvalayir.txt");
+unlink("step/odam.txt");
+}else{
+bot('sendMessage',[
+'chat_id'=>$saved,
+'text'=>"<b>Adminlar tomonidan sarmoya hisobingizdan $tx $pul olib tashlandi</b>",
+'parse_mode'=>"html",
+]);
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Foydalanuvchi sarmoya hisobidan $tx $pul olib tashlandi!</b>",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu,
+]);
+$currency=file_get_contents("foydalanuvchi/hisob/$saved.1.txt");
+$currency -= $tx;
+file_put_contents("foydalanuvchi/hisob/$saved.1.txt",$currency);
+$buyurtmab=file_get_contents("foydalanuvchi/hisob/$saved.1txt");
+$buyurtmab-= $tx;
+file_put_contents("foydalanuvchi/hisob/$saved.1txt", $buyurtmab);
+unlink("tvalayir.txt");
+unlink("step/odam.txt");
+}}
+
+if($tx=="💳 Hamyonlar" and $cid==$admin){
+$kategoriya = file_get_contents("sozlamalar/hamyon/kategoriya.txt");
+$more = explode("\n",$kategoriya);
+$soni = substr_count($kategoriya,"\n");
+$keys=[];
+for ($for = 1; $for <= $soni; $for++) {
+$title=str_replace("\n","",$more[$for]);
+$keys[]=["text"=>"$title- ni o'chirish","callback_data"=>"delete-$title"];
+$keysboard2 = array_chunk($keys, 1);
+$keysboard2[] = [['text'=>"➕ Yangi to'lov tizimi qo'shish",'callback_data'=>"yangi_tolov"]];
+$keysboard2[] = [['text'=>"🔗 Taklif narxi",'callback_data'=>"taklif_narxi"],['text'=>"💶 Valyuta nomi",'callback_data'=>"valyuta_nomi"]];
+$key = json_encode([
+'inline_keyboard'=>$keysboard2,
+]);
+}
+if($kategoriya != null){
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Quyidagilardan birini tanlang:</b>",
+'parse_mode'=>"html",
+'reply_markup'=>$key,
+]);
+}else{
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Quyidagilardan birini tanlang:</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"➕ Yangi to'lov tizimi qo'shish",'callback_data'=>"yangi_tolov"]],
+[['text'=>"🔗 Taklif narxi",'callback_data'=>"taklif_narxi"],['text'=>"💶 Valyuta nomi",'callback_data'=>"valyuta_nomi"]],
+]])
+]);
+}}
+
+if(mb_stripos($data, "delete-")!==false){
+$ex = explode("-",$data);
+$kat = $ex[1];
+$royxat = file_get_contents("sozlamalar/hamyon/kategoriya.txt");
+$k = str_replace("\n".$kat."","",$royxat);
+file_put_contents("sozlamalar/hamyon/kategoriya.txt",$k);
+deleteFolder("sozlamalar/hamyon/$kat");
+bot('deleteMessage',[
+'chat_id'=>$ccid,
+'message_id'=>$cmid,
+]);
+bot('SendMessage',[
+'chat_id'=>$ccid,
+'text'=>"<b>To'lov tizimi o'chirildi!</b>",
+'parse_mode'=>'html',
+]);
+}
+
+if($data== "yangi_tolov"){
+bot('deleteMessage',[
+'chat_id'=>$ccid,
+'message_id'=>$cmid,
+]);
+bot('SendMessage',[
+'chat_id'=>$ccid,
+'text'=>"<b>Yangi to'lov tizimi nomini yuboring:
+
+Masalan:</b> Click",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqaruv"]],
+]])
+]);
+file_put_contents("step/$ccid.txt","tolov");
+}
+
+if($userstep=="tolov"){
+if($tx=="🗄 Boshqaruv"){
+unlink("step/$cid.txt");
+}else{
+if(isset($text)){
+$kategoriya2 = file_get_contents("sozlamalar/hamyon/kategoriya.txt");
+file_put_contents("sozlamalar/hamyon/kategoriya.txt","$kategoriya2\n$text");
+mkdir("sozlamalar/hamyon/$text");
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Ushbu to'lov tizimidagi hamyoningiz raqamini yuboring:</b>",
+'parse_mode'=>'html',
+]);
+file_put_contents("step/$cid.txt","raqam-$text");
+}else{
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Yangi to'lov tizimi nomini yuboring:
+
+Masalan:</b> Click",
+'parse_mode'=>'html',
+]);
+}}}
+
+if(mb_stripos($userstep, "raqam-")!==false){
+$ex = explode("-",$userstep);
+$kat = $ex[1];
+if($tx=="🗄 Boshqaruv"){
+unlink("step/$cid.txt");
+unlink("sozlamalar/hamyon/$kat");
+}else{
+if(is_numeric($text)){
+file_put_contents("sozlamalar/hamyon/$kat/raqam.txt",$text);
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Yangi to'lov tizimi qo'shildi!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$admin1_menu,
+]);
+unlink("step/$cid.txt");
+}else{
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Ushbu to'lov tizimidagi hamyoningiz raqamini yuboring:</b>",
+'parse_mode'=>'html',
+]);
+}}}
+
+if($tx=="🎛 Tugmalar" and $cid==$admin){
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>🎛 Tugma sozlash bo'limidasiz tanlang:</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🖥 Asosiy menyudagi tugmalar",'callback_data'=>"asosiy_tugma"]],
+[['text'=>"💵 Pul ishlash bo'limi tugmalari",'callback_data'=>"pulishlash_tugma"]],
+[['text'=>"⚠️ O'z holiga qaytarish",'callback_data'=>"reset_tugma"]],
+]])
+]);
+}
+
+if($data=="tugma_sozlash" and $ccid==$admin){
+bot('deleteMessage',[
+'chat_id'=>$admin,
+'message_id'=>$cmid,
+]);
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>🎛 Tugma sozlash bo'limidasiz tanlang:</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🖥 Asosiy menyudagi tugmalar",'callback_data'=>"asosiy_tugma"]],
+[['text'=>"💵 Pul ishlash bo'limi tugmalari",'callback_data'=>"pulishlash_tugma"]],
+[['text'=>"⚠️ O'z holiga qaytarish",'callback_data'=>"reset_tugma"]],
+]])
+]);
+}
+
+if($data=="asosiy_tugma" and $ccid==$admin){
+bot('editMessageText',[
+'chat_id'=>$admin,
+'message_id'=>$cmid,
+'text'=>"<b>Quyidagilardan birini tanlang:</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"$tugma1",'callback_data'=>"tg1"]],
+[['text'=>"$tugma2",'callback_data'=>"tg2"],['text'=>"$tugma3",'callback_data'=>"tg3"]],
+[['text'=>"$tugma5",'callback_data'=>"tg5"],['text'=>"$tugma4",'callback_data'=>"tg4"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"tugma_sozlash"]],
+]])
+]);
+}
+
+$tugma=file_get_contents("tugma.txt");
+if($data=="tg1" and $ccid == $admin){
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Tugma uchun yangi nom yuboring:</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqaruv"]],
+]])
+]);
+file_put_contents("tugma.txt","tg1");
+}
+if($tugma == "tg1" and $cid==$admin){
+if($tx=="🗄 Boshqaruv"){
+unlink("tugma.txt");
+}else{
+file_put_contents("sozlamalar/tugma/tugma1.txt","$tx");
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Qabul qilindi!</b>
+
+<i>Tugma nomi</i> <b>$tx</b> <i>ga o'zgartirildi</i>",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu,
+]);
+unlink("tugma.txt");
+}}
+
+$tugma=file_get_contents("tugma.txt");
+if($data=="tg2" and $ccid == $admin){
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Tugma uchun yangi nom yuboring:</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqaruv"]],
+]])
+]);
+file_put_contents("tugma.txt","tg2");
+}
+if($tugma == "tg2" and $cid==$admin){
+if($tx=="🗄 Boshqaruv"){
+unlink("tugma.txt");
+}else{
+file_put_contents("sozlamalar/tugma/tugma2.txt","$tx");
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Qabul qilindi!</b>
+
+<i>Tugma nomi</i> <b>$tx</b> <i>ga o'zgartirildi</i>",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu,
+]);
+unlink("tugma.txt");
+}}
+
+$tugma=file_get_contents("tugma.txt");
+if($data=="tg3" and $ccid == $admin){
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Tugma uchun yangi nom yuboring:</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqaruv"]],
+]])
+]);
+file_put_contents("tugma.txt","tg3");
+}
+if($tugma == "tg3" and $cid==$admin){
+if($tx=="🗄 Boshqaruv"){
+unlink("tugma.txt");
+}else{
+file_put_contents("sozlamalar/tugma/tugma3.txt","$tx");
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Qabul qilindi!</b>
+
+<i>Tugma nomi</i> <b>$tx</b> <i>ga o'zgartirildi</i>",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu,
+]);
+unlink("tugma.txt");
+}}
+
+$tugma=file_get_contents("tugma.txt");
+if($data=="tg4" and $ccid == $admin){
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Tugma uchun yangi nom yuboring:</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqaruv"]],
+]])
+]);
+file_put_contents("tugma.txt","tg4");
+}
+if($tugma == "tg4" and $cid==$admin){
+if($tx=="🗄 Boshqaruv"){
+unlink("tugma.txt");
+}else{
+file_put_contents("sozlamalar/tugma/tugma4.txt","$tx");
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Qabul qilindi!</b>
+
+<i>Tugma nomi</i> <b>$tx</b> <i>ga o'zgartirildi</i>",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu,
+]);
+unlink("tugma.txt");
+}}
+
+$tugma=file_get_contents("tugma.txt");
+if($data=="tg5" and $ccid == $admin){
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Tugma uchun yangi nom yuboring:</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqaruv"]],
+]])
+]);
+file_put_contents("tugma.txt","tg5");
+}
+if($tugma == "tg5" and $cid==$admin){
+if($tx=="🗄 Boshqaruv"){
+unlink("tugma.txt");
+}else{
+file_put_contents("sozlamalar/tugma/tugma5.txt","$tx");
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Qabul qilindi!</b>
+
+<i>Tugma nomi</i> <b>$tx</b> <i>ga o'zgartirildi</i>",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu,
+]);
+unlink("tugma.txt");
+}}
+
+if($data=="pulishlash_tugma" and $ccid==$admin){
+bot('editMessageText',[
+'chat_id'=>$admin,
+'message_id'=>$cmid,
+'text'=>"<b>Quyidagilardan birini tanlang:</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"$tugma7",'callback_data'=>"pultg2"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"tugma_sozlash"]],
+]])
+]);
+}
+
+$tugma=file_get_contents("tugma.txt");
+if($data=="pultg1" and $ccid == $admin){
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Tugma uchun yangi nom yuboring:</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqaruv"]],
+]])
+]);
+file_put_contents("tugma.txt","pultg1");
+}
+if($tugma == "pultg1" and $cid==$admin){
+if($tx=="🗄 Boshqaruv"){
+unlink("tugma.txt");
+}else{
+file_put_contents("sozlamalar/tugma/tugma6.txt","$tx");
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Qabul qilindi!</b>
+
+<i>Tugma nomi</i> <b>$tx</b> <i>ga o'zgartirildi</i>",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu,
+]);
+unlink("tugma.txt");
+}}
+
+$tugma=file_get_contents("tugma.txt");
+if($data=="pultg2" and $ccid == $admin){
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Tugma uchun yangi nom yuboring:</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqaruv"]],
+]])
+]);
+file_put_contents("tugma.txt","pultg2");
+}
+if($tugma == "pultg2" and $cid==$admin){
+if($tx=="🗄 Boshqaruv"){
+unlink("tugma.txt");
+}else{
+file_put_contents("sozlamalar/tugma/tugma7.txt","$tx");
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Qabul qilindi!</b>
+
+<i>Tugma nomi</i> <b>$tx</b> <i>ga o'zgartirildi</i>",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu,
+]);
+unlink("tugma.txt");
+}}
+
+if($data=="reset_tugma" and $ccid==$admin){
+bot('editMessageText',[
+'chat_id'=>$admin,
+'message_id'=>$cmid,
+'text'=>"<b>Tugma nomlari o'chirilmoqda...</b>",
+'parse_mode'=>"html",
+]);
+sleep(2);
+bot('deleteMessage',[
+'chat_id'=>$admin,
+'message_id'=>$cmid,
+]);
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>Tugma nomlari o'chirilib, o'z holiga qaytarildi!</b>",
+'parse_mode'=>"html",
+]);
+unlink("sozlamalar/tugma/tugma1.txt");
+unlink("sozlamalar/tugma/tugma2.txt");
+unlink("sozlamalar/tugma/tugma3.txt");
+unlink("sozlamalar/tugma/tugma4.txt");
+unlink("sozlamalar/tugma/tugma5.txt");
+unlink("sozlamalar/tugma/tugma6.txt");
+unlink("sozlamalar/tugma/tugma7.txt");
+}
+
+$admin6_menu = json_encode([
+'inline_keyboard'=>[
+[['text'=>"🔐 Majburiy obuna",'callback_data'=>"majburiy_obuna"]],
+]]);
+
+if($data=="kanalsoz" and $ccid==$admin){
+bot('deleteMessage',[
+'chat_id'=>$admin,
+'message_id'=>$cmid,
+]);
+bot('sendMessage',[
+'chat_id'=>$admin,
 'text'=>"<b>Quyidagilardan birini tanlang:</b>",
 'parse_mode'=>"html",
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
 [['text'=>"🔐 Majburiy obuna",'callback_data'=>"majburiy_obuna"]],
-[['text'=>"🎫 Promokod kanal",'callback_data'=>"promokodkanal"]],
 ]])
 ]);
+unlink("step/$ccid.txt");
 }
 
-if($data=="promokodkanal"){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>📢 Kerakli kanalni manzilini yuboring:</b>
-
-Namuna: @Jizzaxli_coder",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$ccid.txt","promo");
-}
-if($userstep == "promo"){
-if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-if(stripos($text,"@")!==false){
-$get = bot('getChat',['chat_id'=>$text]);
-$types = $get->result->type;
-$ch_name = $get->result->title;
-$ch_user = $get->result->username;
-file_put_contents("sozlamalar/kanal/promo.txt","$ch_user");
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Muvaffaqiyatli saqlandi!</b>",
-'parse_mode'=>'html',
-'reply_markup'=>$admin1_menu,
-]);
-unlink("step/$cid.txt");
-}else{
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>⚠️ Kanal manzili kiritishda xatolik:</b>
-
-Masalan: @Jizzaxli_coder",
-'parse_mode'=>'html',
-]);
-}}}
-
-if($text == "🎟 Promokod" and in_array($cid,$admin)){
-if($promo != null){
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Promokod uchun nom yuboring:</b>",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$cid.txt",'code');
-}else{
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Promokod kanali ulanmagan!</b>",
-'parse_mode'=>"html",
-]);
-}}
-
-if($userstep == "code"){
-if($text == "🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-}else{
-file_put_contents("code.txt","$text");
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Qabul qilindi.</b>
-
-<i>Endi esa, promokod qiymatini yuboring:</i>",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqaruv"]],
-]])
-]);
-file_put_contents("step/$cid.txt",'codeqiymat');
-}}
-
-if($userstep == "codeqiymat"){
-if($text == "🗄 Boshqaruv"){
-unlink("step/$cid.txt");
-unlink("code.txt");
-}else{
-file_put_contents("codemiq.txt","$text");
-unlink("step/$cid.txt");
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Promokod @$promo kanaliga yuborildi!</b>",
-'parse_mode'=>'html',
-'reply_markup'=>$admin1_menu,
-]);
-$prmo=file_get_contents("code.txt");
-$prmiq=file_get_contents("codemiq.txt");
-$msg = bot('SendMessage',[
-'chat_id'=>"@".$promo."",
-'text'=>"<b>💡 Yangi Promokod!</b>
-
-<b>🎫 Promokod:</b> <code>$prmo</code>
-<b>💵 Promokod qiymati:</b> $prmiq $pul",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"▶️ Botga kirish",'url'=>"https://t.me/$botname"]],
-]])
-])->result->message_id;
-file_put_contents("step/mid.txt",$msg);
-}}
-
-if($tx == "/stat"){
-$odam=substr_count($statistika,"\n");
-$kick=substr_count($statchiqdi,"\n");
-$hammasi=substr_count($hammabot,"\n");
-$umumiy = $odam - $kick;
-$qolgan = $botlimit - $hammasi;
+if($tx == "📊 Statistika" and $cid == $admin){
+$lichka=file_get_contents("statistika/obunachi.txt");
+$lich=substr_count($lichka,"\n");
 $load = sys_getloadavg();
 bot('sendMessage',[
-'chat_id'=>$cid,
+'chat_id'=>$admin,
 'text'=>"<b>💡 O'rtacha yuklanish:</b> <code>$load[0]</code>
 
-◾️ <b>Umumiy obunachi:</b> $odam ta
-▫️ <b>Tark etganlar:</b> $kick ta
-▫️ <b>Faol obunachi:</b> $umumiy ta
-
-◾️ <b>Bot uchun limit:</b> $botlimit ta
-▫️ <b>Qolgan limit:</b> $qolgan ta
-▫️ <b>Ishlayotgan botlar:</b> $hammasi ta",
-'parse_mode'=>"html",
-]);
-}
-
-if($tx == "📊 Statistika" and in_array($cid,$admin)){
-$odam=substr_count($statistika,"\n");
-$kick=substr_count($statchiqdi,"\n");
-$hammasi=substr_count($hammabot,"\n");
-$umumiy = $odam - $kick;
-$qolgan = $botlimit - $hammasi;
-$load = sys_getloadavg();
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>💡 O'rtacha yuklanish:</b> <code>$load[0]</code>
-
-◾️ <b>Umumiy obunachi:</b> $odam ta
-▫️ <b>Tark etganlar:</b> $kick ta
-▫️ <b>Faol obunachi:</b> $umumiy ta
-
-◾️ <b>Bot uchun limit:</b> $botlimit ta
-▫️ <b>Qolgan limit:</b> $qolgan ta
-▫️ <b>Ishlayotgan botlar:</b> $hammasi ta",
+📈 <b>Aktiv botlar: $aktivbot ta</b>
+📊 <b>Yaratilgan botlar: $hammabot ta</b>
+👥 <b>Foydalanuvchilar: $lich ta</b>",
 'parse_mode'=>"html",
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"➕ Limitni oshirish",'callback_data'=>"limitlar"]],
 [['text'=>"🔁 Yangilash",'callback_data'=>"stats"]],
+[['text'=>"📊 Hisoblar",'callback_data'=>"hisob"],['text'=>"📊 Do'stlar",'callback_data'=>"dostlar"]],
 ]])
 ]);
 }
 
-if($data=="stats"){
-$odam=substr_count($statistika,"\n");
-$kick=substr_count($statchiqdi,"\n");
-$hammasi=substr_count($hammabot,"\n");
-$umumiy = $odam - $kick;
-$qolgan = $botlimit - $hammasi;
+if($data=="hisob" and $ccid == $admin){
+bot('deleteMessage',[
+'chat_id'=>$admin,
+'message_id'=>$cmid,
+]);
+$hisoblar = hisob();
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"$hisoblar",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"◀️ Orqaga",'callback_data'=>"stats"]],
+]])
+]);
+}
+
+if($data=="dostlar" and $ccid == $admin){
+bot('deleteMessage',[
+'chat_id'=>$admin,
+'message_id'=>$cmid,
+]);
+$dostlar = dostlar();
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"$dostlar",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"◀️ Orqaga",'callback_data'=>"stats"]],
+]])
+]);
+}
+
+if($data=="stats" and $ccid == $admin){
+$lichka=file_get_contents("statistika/obunachi.txt");
+$lich=substr_count($lichka,"\n");
 $load = sys_getloadavg();
 bot('deleteMessage',[
-'chat_id'=>$ccid,
+'chat_id'=>$admin,
 'message_id'=>$cmid,
 ]);
 bot('sendMessage',[
-'chat_id'=>$ccid,
+'chat_id'=>$admin,
 'text'=>"<b>💡 O'rtacha yuklanish:</b> <code>$load[0]</code>
 
-◾️ <b>Umumiy obunachi:</b> $odam ta
-▫️ <b>Tark etganlar:</b> $kick ta
-▫️ <b>Faol obunachi:</b> $umumiy ta
-
-◾️ <b>Bot uchun limit:</b> $botlimit ta
-▫️ <b>Qolgan limit:</b> $qolgan ta
-▫️ <b>Ishlayotgan botlar:</b> $hammasi ta",
+📈 <b>Aktiv botlar: $aktivbot ta</b>
+📊 <b>Yaratilgan botlar: $hammabot ta</b>
+👥 <b>Foydalanuvchilar: $lich ta</b>",
 'parse_mode'=>"html",
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"➕ Limitni oshirish",'callback_data'=>"limitlar"]],
 [['text'=>"🔁 Yangilash",'callback_data'=>"stats"]],
+[['text'=>"📊 Hisoblar",'callback_data'=>"hisob"],['text'=>"📊 Do'stlar",'callback_data'=>"dostlar"]],
 ]])
 ]);
 }
 
-if($data=="limitlar"){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
+if($tx=="📢 Kanallar" and $cid==$admin){
 bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>📚 Botdagi hozirgi limit:</b> $botlimit ta
-
-Botdagi limitni +50 oshirmoqchimisz, unda (<b>🆙 Oshirish</b>) tugmasini bosing!",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"🆙 Oshirish",'callback_data'=>"limitup"]],
-]])
-]);
-}
-
-if($data == "limitup"){
-$amount = 7000;
-$card = "63cfdf62f9b3d2b5a812ca00";
-$description = "@$botname";
-$checkout = json_decode(file_get_contents("https://m2016.myxvest.ru/Api/payme.php?action=create&sum=".$amount."&desc=".urlencode($description)."&card=".$card.""),true);
-$url = $checkout['_pay_url'];
-$check_id = $checkout['_id'];
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>📋 Oshirish narxi: 7.000 so'm</b>
-
-To'lovni bajarish uchun quyidagi tugmalardan foydalaning:",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"🔐 Ilovaga kirish",'url'=>"$url"]],
-[['text'=>"To'lovni tekshirish",'callback_data'=>"checkout=$check_id=$amount"]]
-]])
-]);
-}
-
-if(mb_stripos($data,"checkout=")!==false){
-$check_id = explode("=",$data)[1];
-$amount = explode("=",$data)[2];
-$payments = file_get_contents("statistika/payments.txt");
-if(mb_stripos($payments,$check_id)!==false){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"🤷🏻‍♂ Ushbu to'lovga pul berilgan!",
-'parse_mode'=>"html",
-'reply_markup'=>$admin1_menu,
-]);
-}else{
-$get = json_decode(file_get_contents("https://m2016.myxvest.ru/Api/payme.php?action=info&id=".$check_id.""),true);
-$result = $get['mess'];
-if($result == "successfully"){
-file_put_contents("statistika/payments.txt","\n".$check_id,FILE_APPEND);
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>✅ Muvaffaqiyatli qabul qilindi!</b>
-
-Botingiz limiti +50 ko'paytirildi",
-'parse_mode'=>'html',
-'reply_markup'=>$admin1_menu,
-]);
-$bot = file_get_contents("sozlamalar/bot/limit.txt");
-$plus = $bot + 50;
-file_put_contents("sozlamalar/bot/limit.txt", $plus);
-}else{
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>🤷🏻‍♂ Ushbu toʻlov amalga oshirilmagan!</b>",
-'parse_mode'=>"html",
-'reply_markup'=>$admin1_menu,
-]);
-}}}
-
-if($tx == "📢 Kanallar" and in_array($cid,$admin)){
-bot('sendMessage',[
-'chat_id'=>$cid,
+'chat_id'=>$admin,
 'text'=>"<b>Quyidagilardan birini tanlang:</b>",
 'parse_mode'=>"html",
 'reply_markup'=>$admin6_menu
 ]);
 }
 
-if($data=="majburiy_obuna"){
+if($data=="majburiy_obuna" and $ccid==$admin){
 bot('editMessageText',[
-'chat_id'=>$ccid,
+'chat_id'=>$admin,
 'message_id'=>$cmid,
-'text'=>"<b>Majburiy obunalarni sozlash bo'limidasiz:</b>",
+'text'=>"<b>Majburiy obunalarni sozlash bo'limidasiz:</b>
+
+<i>Avval <b>asosiy kanal</b>ni ulab keyin kanal qo'shing!</i>",
 'parse_mode'=>"html",
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
 [['text'=>"📋 Ro'yxatni ko'rish",'callback_data'=>"majburiy_obuna3"]],
-[['text'=>"➕ Kanal qo'shish",'callback_data'=>"majburiy_obuna1"],['text'=>"🗑 O'chirish",'callback_data'=>"majburiy_obuna2"]],
-[['text'=>"◀️ Orqaga",'callback_data'=>"kanalsoz"]],
+[['text'=>"📢 Asosiy kanal",'callback_data'=>"majburiy_obuna4"],['text'=>"➕ Kanal qo'shish",'callback_data'=>"majburiy_obuna1"]],
+[['text'=>"🗑 O'chirish",'callback_data'=>"majburiy_obuna2"],['text'=>"◀️ Orqaga",'callback_data'=>"kanalsoz"]],
 
 ]])
 ]);
+unlink("step/$cid.txt");
 }
 
-if($data=="majburiy_obuna1"){
+$majburiy = file_get_contents("maj.txt");
+if($data=="majburiy_obuna1" and $ccid == $admin){
 bot('sendMessage',[
-'chat_id'=>$ccid,
+'chat_id'=>$admin,
 'text'=>"<b>📢 Kerakli kanalni manzilini yuboring:</b>
 
-Namuna: @Jizzaxli_coder",
+Namuna: <code>@Jizzaxli_coder</code>",
 'parse_mode'=>"html",
 'reply_markup'=>json_encode([
 'resize_keyboard'=>true,
@@ -2653,54 +1877,99 @@ Namuna: @Jizzaxli_coder",
 [['text'=>"🗄 Boshqaruv"]],
 ]])
 ]);
-file_put_contents("step/$ccid.txt","majburiy1");
+file_put_contents("maj.txt","majburiy1");
 }
-if($userstep=="majburiy1"){
+if($majburiy == "majburiy1" and $cid==$admin){
 if($tx=="🗄 Boshqaruv"){
-unlink("step/$cid.txt");
+unlink("maj.txt");
 }else{
-if(stripos($text,"@")!==false){
-if($kanallar == null){
-file_put_contents("sozlamalar/kanal/ch.txt",$text);
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>$text - kanal qo'shildi</b>",
-'parse_mode'=>'html',
-'reply_markup'=>$admin1_menu,
-]);
-unlink("step/$cid.txt");
-}else{
-file_put_contents("sozlamalar/kanal/ch.txt","$kanallar\n$text");
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>$text - kanal qo'shildi</b>",
-'parse_mode'=>'html',
-'reply_markup'=>$admin1_menu,
-]);
-unlink("step/$cid.txt");
-}}else{
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>⚠️ Kanal manzili kiritishda xatolik:</b>
+if(isset($message)){
+$kanal=file_get_contents("sozlamalar/kanal/ch.txt");
+if(mb_stripos($kanal,$tx)==false){
+file_put_contents("sozlamalar/kanal/ch.txt", "$kanal\n$tx");
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>$tx qabul qilindi!</b>
 
-Masalan: @Jizzaxli_coder",
-'parse_mode'=>'html',
+⚠️ @$botname ni kanalingizga admin qilishni unutmang!",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu,
 ]);
+}}
+unlink("maj.txt");
+}}
+
+$majburiy = file_get_contents("maj.txt");
+if($data=="majburiy_obuna4" and $ccid == $admin){
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>📢 Kerakli kanalni manzilini yuboring:</b>
+
+Namuna: <code>@Jizzaxli_coder</code>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqaruv"]],
+]])
+]);
+file_put_contents("maj.txt","majburiy4");
+}
+if($majburiy == "majburiy4" and $cid==$admin){
+if($tx=="🗄 Boshqaruv"){
+unlink("maj.txt");
+}else{
+deleteFolder("sozlamalar/kanal/ch.txt");
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>$tx qabul qilindi!</b>
+
+⚠️ @$botname ni kanalingizga admin qilishni unutmang!",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu,
+]);
+file_put_contents("sozlamalar/kanal/ch.txt","$text");
+unlink("maj.txt");
+}}
+
+
+$majburiyoc = file_get_contents("majoch.txt");
+if($data=="majburiy_obuna2" and $ccid == $admin){
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>🗑 O'chiriladigan kanal manzilini yuboring:</b>
+
+Namuna: <code>@Jizzaxli_coder</code>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqaruv"]],
+]])
+]);
+file_put_contents("majoch.txt","majoch");
+}
+if($majburiyoc=="majoch" and $cid==$admin){
+if($tx=="🗄 Boshqaruv"){
+unlink("majoch.txt");
+}else{
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>🗑 $tx ni o'chirish yakunlandi</b>",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu,
+]);
+$kanal = file_get_contents("sozlamalar/kanal/ch.txt");
+if(mb_stripos($kanal,$tx)!==false){
+$ochir = str_replace("\n".$tx."","",$kanal);
+file_put_contents("sozlamalar/kanal/ch.txt",$ochir);
+unlink("majoch.txt");
 }}}
 
-if($data=="majburiy_obuna2"){
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>Barcha kanallar o'chirildi</b>",
-'parse_mode'=>"html",
-]);
-deleteFolder("sozlamalar/kanal/ch.txt");
-}
-
-if($data=="majburiy_obuna3"){
+if($data=="majburiy_obuna3" and $ccid==$admin){
 if($kanallar==null){
 bot('editMessageText',[
-'chat_id'=>$ccid,
+'chat_id'=>$admin,
 'message_id'=>$cmid,
 'text'=>"<b>Kanallar ulanmagan!</b>",
 'parse_mode'=>"html",
@@ -2710,15 +1979,15 @@ bot('editMessageText',[
 ]])
 ]);
 }else{
-$soni = substr_count($kanallar,"@");
+$opshi=substr_count($kanallar,"\n");
 bot('editMessageText',[
-'chat_id'=>$ccid,
+'chat_id'=>$admin,
 'message_id'=>$cmid,
 'text'=>"<b>Ulangan kanallar ro'yxati ⤵️</b>
+➖➖➖➖➖➖➖➖
 
-$kanallar
-
-<b>Ulangan kanallar soni:</b> $soni ta",
+<b>Asosiy kanal:</b> <i>$kanallar</i>
+",
 'parse_mode'=>"html",
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
@@ -2727,14 +1996,19 @@ $kanallar
 ]);
 }}
 
-if(isset($callback)){
-$get = file_get_contents("statistika/obunachi.txt");
-if(mb_stripos($get,$callfrid)==false){
-file_put_contents("statistika/obunachi.txt", "$get\n$callfrid");
+if($tx == "/panel"){
+if($cid==$admin){
 bot('sendMessage',[
-'chat_id'=>$builder24,
-'text'=>"<b>🟢 Yangi obunachi qo'shildi</b>",
-'parse_mode'=>"html"
+'chat_id'=>$admin,
+'text'=>"<b>🗄 Boshqaruv paneliga xush kelibsiz!</b>",
+'parse_mode'=>"html",
+'reply_markup'=>$admin1_menu
+]);
+}else{
+bot('sendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>🖥 Asosiy menyudasiz</b>",
+'parse_mode'=>"html",
 ]);
 }}
 
@@ -2743,23 +2017,29 @@ $get = file_get_contents("statistika/obunachi.txt");
 if(mb_stripos($get,$fid)==false){
 file_put_contents("statistika/obunachi.txt", "$get\n$fid");
 bot('sendMessage',[
-'chat_id'=>$builder24,
-'text'=>"<b>🟢 Yangi obunachi qo'shildi</b>",
+'chat_id'=>$admin,
+'text'=>"<b>👤 Yangi aʼzo
+✉️ Lichka:</b> <a href='tg://user?id=$fid'>$name</a>",
 'parse_mode'=>"html"
 ]);
 }}
 
-if($botdel){
-if($status=="kicked"){ 
-$get = file_get_contents("statistika/chiqdi.txt");
-if(mb_stripos($get,$botdelid)==false){
-file_put_contents("statistika/chiqdi.txt", "$get\n$botdelid");
-bot('sendMessage',[
-'chat_id'=>$builder24,
-'text'=>"<b>🔴 Obunachi botni tark etdi</b>",
-'parse_mode'=>"html"
+if($text == "/start"){
+if($cid!= $admin){
+bot('sendmessage',[
+'chat_id'=>$cid,
+'text'=>"<b>🖥 Asosiy menyudasiz</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$main_menu,
 ]);
-}}}
+}else{
+bot('SendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>🖥 Asosiy menyudasiz</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$main_menuad,
+]);
+}}
 
 if($tx=="$tugma1" and joinchat($fid)=="true"){
 bot('sendMessage',[
@@ -2779,56 +2059,17 @@ bot('sendMessage',[
 if($tx=="🗄 Buyurtmalar" and joinchat($fid)=="true"){
 bot('sendMessage',[
 'chat_id'=>$cid,
-'text'=>"<b>🤷🏻‍♂ Buyurtmalar mavjud emas!</b>",
-'parse_mode'=>"html",
-]);
-}
-
-$board2=file_get_contents("foydalanuvchi/$cid/bots.txt");
-$more2 = explode("\n",$board2);
-$soni2 = substr_count($board2,"\n");
-$key2=[];
-for ($for2 = 1; $for2 <= $soni2; $for2++) {
-$key2[]=["text"=>"💵 $more2[$for2]","callback_data"=>"botpay=".$more2[$for2]];
-$key2board2=array_chunk($key2, 2);
-$keyboard2=json_encode([
-'inline_keyboard'=>$key2board2,
-]);
-}
-
-if($tx=="💵 To'lov qilish" and joinchat($fid)=="true"){
-$bot = file_get_contents("foydalanuvchi/$cid/bots.txt");
-if($bot==null){
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>📂 Sizda to'lov uchun bot yo'q</b>",
-'parse_mode'=>'html',
-]);
-}else{
-bot('sendMessage',[
-'chat_id'=>$cid,
 'text'=>"<b>📋 Quyidagilardan birini tanlang:</b>",
 'parse_mode'=>'html',
-'reply_markup'=>$keyboard2,
-]);
-}}
-
-$board=file_get_contents("foydalanuvchi/$ccid/bots.txt");
-$more = explode("\n",$board);
-$soni = substr_count($board,"\n");
-$key=[];
-for ($for = 1; $for <= $soni; $for++) {
-$key[]=["text"=>"💵 $more[$for]","callback_data"=>"botpay=".$more[$for]];
-$keyboard2=array_chunk($key, 2);
-$payboard=json_encode([
-'inline_keyboard'=>$keyboard2,
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[["text"=>"➕ Yangi buyurtma",'url'=>"tg://user?id=$admin"]],
+[['text'=>"📂 Mening buyurtmam",'callback_data'=>"buyurtma_royxat"]],
+]])
 ]);
 }
 
-if(mb_stripos($data,"orqa=")!==false){
-$ex=explode("=",$data)[1];
-$botsss = file_get_contents("foydalanuvchi/$ccid/bots.txt");
-if($botsss){
+if($data=="buyurtmalar" and joinchat($ccid)=="true"){
 bot('deleteMessage',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
@@ -2837,48 +2078,15 @@ bot('sendMessage',[
 'chat_id'=>$ccid,
 'text'=>"<b>📋 Quyidagilardan birini tanlang:</b>",
 'parse_mode'=>'html',
-'reply_markup'=>$payboard,
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[["text"=>"➕ Yangi buyurtma",'url'=>"tg://user?id=$admin"]],
+[['text'=>"📂 Mening buyurtmam",'callback_data'=>"buyurtma_royxat"]],
+]])
 ]);
-}else{
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>📂 Sizda hech qanday bot yo'q</b>",
-'parse_mode'=>'html',
-]);
-}}
-
-if(mb_stripos($data,"botpay=")!==false){
-$ex=explode("=",$data)[1];
-$txolat=json_decode(file_get_contents("foydalanuvchi/$ccid/$ex/kunlik.tolov"));
-$bots = file_get_contents("foydalanuvchi/$ccid/bots.txt");
-$kun = $txolat->kun;
-if($kun=="0"){
-$day="Tugallangan";
-}else{
-$day="$kun kun";
 }
-if($bots==null){
-bot('answerCallbackQuery',[
-'callback_query_id'=>$callid,
-'text'=>"⚠️ [Error $callfrid]️",
-'show_alert'=>true,
-]);
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-}else{
-$kunnarx=file_get_contents("sozlamalar/pul/kunlik.narx");
-$tolov1 = $kunnarx * 1;
-$tolov3 = $kunnarx * 3;
-$tolov7 = $kunnarx * 7;
-$tolov10= $kunnarx * 10;
-$tolov20= $kunnarx * 20;
-$tolov30= $kunnarx * 30;
+
+if($data=="buyurtma_royxat" and joinchat($ccid)=="true"){
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
@@ -2887,182 +2095,218 @@ bot('editMessageText',[
 ]);
 bot('editMessageText',[
 'chat_id'=>$ccid,
-'message_id'=>$cmid,
+'message_id'=>$cmid + 1,
 'text'=>"⏱ <b>Yuklanmoqda...</b>",
 'parse_mode'=>'html',
 ]);
 bot('editmessagetext',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"<b>✅ @$ex tanlandi!</b>
-
-<b>1 kunlik to'lov</b> - $tolov1 $pul
-<b>3 kunlik to'lov</b> - $tolov3 $pul
-<b>7 kunlik to'lov</b> - $tolov7 $pul
-<b>10 kunlik to'lov</b> - $tolov10 $pul
-<b>20 kunlik to'lov</b> - $tolov20 $pul
-<b>30 kunlik to'lov</b> - $tolov30 $pul
-
-<b>🗓 To'lov holati:</b> $day",
+'text'=>"<b>🙁 Buyurtma mavjud emas!</b>",
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"1 kun",'callback_data'=>"dataPay=1=$tolov1=$ex"],['text'=>"3 kun",'callback_data'=>"dataPay=3=$tolov3=$ex"],['text'=>"7 kun",'callback_data'=>"dataPay=7=$tolov7=$ex"]],
-[['text'=>"10 kun",'callback_data'=>"dataPay=10=$tolov10=$ex"],['text'=>"20 kun",'callback_data'=>"dataPay=20=$tolov20=$ex"],['text'=>"30 kun",'callback_data'=>"dataPay=30=$tolov30=$ex"]],
-[["text"=>"◀️ Orqaga","callback_data"=>"orqa=$ex"]],
+[["text"=>"◀️ Orqaga","callback_data"=>"buyurtmalar"]],
 ]])
+]);
+}
+
+$board2=file_get_contents("foydalanuvchi/bot/$cid/bots.txt");
+$more2 = explode("\n",$board2);
+$soni2 = substr_count($board2,"\n");
+$key2=[];
+for ($for2 = 1; $for2 <= $soni2; $for2++) {
+$title2=str_replace("\n","",$more2[$for2]);
+$key2[]=["text"=>"💵 $title2","callback_data"=>"botpay_$title2"];
+$key2board2=array_chunk($key2, 1);
+$keyboard2=json_encode([
+'inline_keyboard'=>$key2board2,
+]);
+}
+
+if($tx=="💵 To'lov qilish" and joinchat($fid)=="true"){
+$botsss = file_get_contents("foydalanuvchi/bot/$cid/bots.txt");
+if($botsss){
+bot('sendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>📋 Quyidagilardan birini tanlang:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$keyboard2,
+]);
+}else{
+bot('sendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>📂 Sizda hech qanday bot yo'q</b>",
+'parse_mode'=>'html',
 ]);
 }}
 
-if(mb_stripos($data,"dataPay=")!==false){
-$bots = file_get_contents("foydalanuvchi/$ccid/bots.txt");
-if($bots==null){
-bot('answerCallbackQuery',[
-'callback_query_id'=>$callid,
-'text'=>"⚠️ [Error $callfrid]️",
-'show_alert'=>true,
-]);
-bot('deleteMessage',[
+if(mb_stripos($data,"orqa_")!==false){
+$ex=explode("orqa_",$data)[1];
+bot('editmessagetext',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
+'text'=>"<b>📋 Quyidagilardan birini tanlang:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"💵 $ex",'callback_data'=>"botpay_$ex"]],
+]])
 ]);
-}else{
+}
+
+if(mb_stripos($data,"botpay_")!==false){
+$ex=explode("botpay_",$data)[1];
+$turi = file_get_contents("foydalanuvchi/bot/$ccid/turi.txt");
+if($turi=="ObunachiBot"){
+bot('editmessagetext',[
+'chat_id'=>$ccid,
+'message_id'=>$cmid,
+'text'=>"<b>🗓 Necha kunlik to'lovni amalga oshirmoqchisiz?</b>
+
+<i>1 kunlik to'lov - 200 $pul
+3 kunlik to'lov - 600 $pul
+7 kunlik to'lov - 1400 $pul
+15 kunlik to'lov - 3000 $pul
+30 kunlik to'lov - 6000 $pul</i>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[["text"=>"🗒 To'lov holati","callback_data"=>"holati"]],
+[['text'=>"1",'callback_data'=>"dataPay=1=200=$ex"],['text'=>"3",'callback_data'=>"dataPay=3=600=$ex"],['text'=>"7",'callback_data'=>"dataPay=7=1400=$ex"],['text'=>"15",'callback_data'=>"dataPay=15=3000=$ex"],['text'=>"30",'callback_data'=>"dataPay=30=6000=$ex"]],
+[["text"=>"◀️ Orqaga","callback_data"=>"botpay_$ex"]],
+]])
+]);
+}
+if($turi=="ViPObunachiBot"){
+bot('editmessagetext',[
+'chat_id'=>$ccid,
+'message_id'=>$cmid,
+'text'=>"<b>🗓 Necha kunlik to'lovni amalga oshirmoqchisiz?</b>
+
+<i>1 kunlik to'lov - 200 $pul
+3 kunlik to'lov - 600 $pul
+7 kunlik to'lov - 1400 $pul
+15 kunlik to'lov - 3000 $pul
+30 kunlik to'lov - 6000 $pul</i>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[["text"=>"🗒 To'lov holati","callback_data"=>"holati"]],
+[['text'=>"1",'callback_data'=>"dataPay=1=200=$ex"],['text'=>"3",'callback_data'=>"dataPay=3=600=$ex"],['text'=>"7",'callback_data'=>"dataPay=7=1400=$ex"],['text'=>"15",'callback_data'=>"dataPay=15=3000=$ex"],['text'=>"30",'callback_data'=>"dataPay=30=6000=$ex"]],
+[["text"=>"◀️ Orqaga","callback_data"=>"orqa_$ex"]],
+]])
+]);
+}}
+if(mb_stripos($data,"dataPay=")!==false){
 $kun=explode("=",$data)[1];
 $narx=explode("=",$data)[2];
 $ex=explode("=",$data)[3];
 $p=file_get_contents("foydalanuvchi/hisob/$ccid.txt");
-if($kun=="1" or $kun=="3" or $kun=="7" or $kun=="15" or $kun=="30"){
-$tolandi = "$kun kunlik";
-}
-$turi = file_get_contents("foydalanuvchi/$ccid/$ex/turi.txt");
-$tokeni = file_get_contents("foydalanuvchi/$ccid/$ex/token.txt");
-$kod = file_get_contents("botlar/$turi.php");
-$kod = str_replace("LITE_TOKEN", "$tokeni", $kod);
-$kod = str_replace("LITE_ID", "$ccid", $kod);
-file_put_contents("foydalanuvchi/$ccid/$ex/$turi.php","$kod");
-file_put_contents("foydalanuvchi/$ccid/$ex/botholat.txt","activ");
-$get = json_decode(file_get_contents("https://api.telegram.org/bot$tokeni/setwebhook?url=https://".$_SERVER['SERVER_NAME']."/$xostfile/foydalanuvchi/$builder24/$botname/foydalanuvchi/$ccid/$ex/$turi.php"))->result;
-if($get){
 if($p>=$narx){
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>✅ Botingiz uchun $tolandi to'lov to'landi!</b>
+'text'=>"<b>✅ Botingiz uchun $kun kunlik to'lov to'landi!</b>
 
 <i>Hisobingizdan $narx $pul olib tashlandi</i>",
 'parse_mode'=>"html",
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[["text"=>"◀️ Orqaga","callback_data"=>"botpay=$ex"]],
+[["text"=>"◀️ Orqaga","callback_data"=>"botpay_$ex"]],
 ]])
 ]);
 file_put_contents("foydalanuvchi/hisob/$ccid.txt",$p-$narx);
 date_default_timezone_set('Asia/Tashkent');
 $t=date("d");
-$files=json_decode(file_get_contents("foydalanuvchi/$ccid/$ex/kunlik.tolov"));
+$files=json_decode(file_get_contents("foydalanuvchi/bot/$ccid/kunlik.tolov"));
 $d['kun']=$files->kun+$kun;
 $d['sana']=$t;
-file_put_contents("foydalanuvchi/$ccid/$ex/kunlik.tolov",json_encode($d));
-unlink("foydalanuvchi/$ccid/$ex/ogohlantirish.txt");
+$d['puli']=$files->puli+$narx;
+file_put_contents("foydalanuvchi/bot/$ccid/kunlik.tolov",json_encode($d));
 }else{
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
+bot("answerCallbackQuery",[
+"callback_query_id"=>$callid,
+"text"=>"😞 Kechirasiz, hisobingizda yetarli mablag' mavjud emas!",
+"show_alert"=>true,
 ]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
+}}
+
+if($data=="holati"){
+$txolat=json_decode(file_get_contents("foydalanuvchi/bot/$ccid/kunlik.tolov"));
+bot("answerCallbackQuery",[
+"callback_query_id"=>$callid,
+"text"=>"⏳ Qolgan kunlar: ".$txolat->kun." kun",
+"show_alert"=>true,
 ]);
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>😞 Kechirasiz, hisobingizda yetarli mablag' mavjud emas.</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[["text"=>"◀️ Orqaga","callback_data"=>"botpay=$ex"]],
-]])
-]);
-}}}}
+}
 
 date_default_timezone_set('Asia/Tashkent'); 
-$idtopish = glob("foydalanuvchi/*/bots.txt");
-foreach($idtopish as $idtopildi){
-$ids = str_replace(["foydalanuvchi/","/bots.txt"], ["",""], $idtopildi);
-$botopish = glob("foydalanuvchi/$ids/*/kunlik.tolov");
-foreach($botopish as $botopildi){
-$exp = str_replace(["foydalanuvchi/$ids/","/kunlik.tolov"], ["",""], $botopildi);
-$files = json_decode(file_get_contents("foydalanuvchi/$ids/$exp/kunlik.tolov"));
-$t=date("d");
-if($files->sana!=$t){
-$d["sana"]=$t;
-$d["kun"]=$files->kun - 1; 
-file_put_contents("foydalanuvchi/$ids/$exp/kunlik.tolov",json_encode($d));
-deleteFolder("statistika/bugunodam.txt");
-}
-if($files->kun==1){
-file_put_contents("foydalanuvchi/$ids/$exp/ogohlantirish.txt");
-$ogh = file_get_contents("foydalanuvchi/$ids/$exp/ogohlantirish.txt");
-if(stripos($ogh,"$ids") !== false){
-}else{
+$t=date("d"); 
+$glob=glob("foydalanuvchi/bot/*/turi.txt"); 
+foreach($glob as $globa){ 
+$ids = str_replace(["foydalanuvchi/bot/","/turi.txt"], ["",""], $globa); 
+$f=file_get_contents("foydalanuvchi/bot/$ids/turi.txt"); 
+$files = json_decode(file_get_contents("foydalanuvchi/bot/$ids/kunlik.tolov")); 
+echo $files->kun; 
+if($f=="ObunachiBot"){ 
+if($files->sana!=$t){ 
+$d["puli"]=$files->puli-200; 
+$d["sana"]=$t; 
+$d["kun"]=$files->kun-1; 
+file_put_contents("foydalanuvchi/bot/$ids/kunlik.tolov",json_encode($d)); 
+} 
+if($files->kun==0 or $files->kun<=0){ 
 bot('sendMessage',[ 
 'chat_id'=>$ids, 
-'text'=>"<b>⚠️ Diqqat ogohlantirish!</b>
-
-@$exp botingiz uchun bugun to'lov qilmasangiz botingiz o'chiriladi!",
-'parse_mode'=>'html',
-]);
-file_put_contents("foydalanuvchi/$ids/$exp/ogohlantirish.txt", "\n".$ids, FILE_APPEND);
-}}
-if($files->kun==0){
-bot('sendMessage',[ 
-'chat_id'=>$ids, 
-'text'=>"@$exp <b>botingiz bazadan o'chirildi!</b>",
-'parse_mode'=>'html',
-]);
-bot('sendMessage',[ 
-'chat_id'=>$builder24, 
-'text'=>"@$exp <b>bot bazadan o'chirildi!</b>",
-'parse_mode'=>'html',
-]);
-deleteFolder("foydalanuvchi/$ids/$exp");
-$minus = file_get_contents("foydalanuvchi/$ids/bots.txt");
-$oladi = str_replace("\n".$exp."","",$minus);
-file_put_contents("foydalanuvchi/$ids/bots.txt", $oladi);
-$minus2 = file_get_contents("statistika/hammabot.txt");
-$oladi2=str_replace("\n".$exp."","",$minus2);
-file_put_contents("statistika/hammabot.txt", $oladi2);
+'text'=>"<b>Sizning botingiz uyqu rejimga o'tkazildi</b>", 
+'parse_mode'=>"html", 
+]); 
+file_get_contents("https://api.telegram.org/bot$t/deletewebhook?url=https://".$_SERVER['SERVER_NAME']."/ORGBuilder/foydalanuvchi/bot/$ids/$f.php");
+if($files->puli>=200){ 
+date_default_timezone_set('Asia/Tashkent'); 
+$t=date("d"); 
+$d['sana']=$t; 
+$f=$files->puli-200; 
+$d['puli']=$f; 
+$d['kun']=$files->kun-1; 
+file_put_contents("foydalanuvchi/bot/$ids/kunlik.tolov",json_encode($d)); 
+}else{ 
+file_get_contents("https://api.telegram.org/bot$t/deletewebhook?url=https://".$_SERVER['SERVER_NAME']."/ORGBuilder/foydalanuvchi/bot/$ids/$f.php");
 }}}
+if($f=="ViPObunachiBot"){ 
+if($files->sana!=$t){ 
+$d["puli"]=$files->puli-200; 
+$d["sana"]=$t; 
+$d["kun"]=$files->kun-1; 
+file_put_contents("foydalanuvchi/bot/$ids/kunlik.tolov",json_encode($d)); 
+} 
+if($files->kun==0 or $files->kun<=0){ 
+bot('sendMessage',[ 
+'chat_id'=>$ids, 
+'text'=>"<b>Sizning botingiz uyqu rejimga o'tkazildi</b>", 
+'parse_mode'=>"html", 
+]); 
+file_get_contents("https://api.telegram.org/bot$t/deletewebhook?url=https://".$_SERVER['SERVER_NAME']."/ORGBuilder/foydalanuvchi/bot/$ids/$f.php");
+if($files->puli>=200){ 
+date_default_timezone_set('Asia/Tashkent'); 
+$t=date("d"); 
+$d['sana']=$t; 
+$f=$files->puli-200; 
+$d['puli']=$f; 
+$d['kun']=$files->kun-1; 
+file_put_contents("foydalanuvchi/bot/$ids/kunlik.tolov",json_encode($d)); 
+}else{ 
+file_get_contents("https://api.telegram.org/bot$t/deletewebhook?url=https://".$_SERVER['SERVER_NAME']."/ORGBuilder/foydalanuvchi/bot/$ids/$f.php");
+}}}}
 
-$board=file_get_contents("foydalanuvchi/$cid/bots.txt");
+$board=file_get_contents("foydalanuvchi/bot/$cid/bots.txt");
 $more = explode("\n",$board);
 $soni = substr_count($board,"\n");
 $key=[];
 for ($for = 1; $for <= $soni; $for++) {
 $title=str_replace("\n","",$more[$for]);
-$key[]=["text"=>"🤖 $more[$for]","callback_data"=>"set=".$more[$for]];
+$key[]=["text"=>"️🤖 $title","callback_data"=>"set_$title"];
 $keyboard2=array_chunk($key, 2);
 $keyboard=json_encode([
 'inline_keyboard'=>$keyboard2,
@@ -3070,7 +2314,7 @@ $keyboard=json_encode([
 }
 
 if($tx=="⚙️ Botni sozlash" and joinchat($fid)=="true"){
-$botsss = file_get_contents("foydalanuvchi/$cid/bots.txt");
+$botsss = file_get_contents("foydalanuvchi/bot/$cid/bots.txt");
 if($botsss){
 bot('sendMessage',[
 'chat_id'=>$cid,
@@ -3086,21 +2330,22 @@ bot('sendMessage',[
 ]);
 }}
 
-$backboard=file_get_contents("foydalanuvchi/$ccid/bots.txt");
+$backboard=file_get_contents("foydalanuvchi/bot/$ccid/bots.txt");
 $backmore = explode("\n",$backboard);
 $backsoni = substr_count($backboard,"\n");
 $backkey=[];
 for ($backfor = 1; $backfor <= $backsoni; $backfor++) {
-$backkey[]=["text"=>"🤖 $backmore[$backfor]","callback_data"=>"set=".$backmore[$backfor]];
+$title=str_replace("\n","",$backmore[$backfor]);
+$backkey[]=["text"=>"️🤖 $title","callback_data"=>"set_$title"];
 $backkeyboard2=array_chunk($backkey, 2);
 $backkeyboard=json_encode([
 'inline_keyboard'=>$backkeyboard2,
 ]);
 }
 
-if(mb_stripos($data,"back=")!==false){
-$ex=explode("=",$data)[1];
-$botsss = file_get_contents("foydalanuvchi/$ccid/bots.txt");
+if(mb_stripos($data,"back_")!==false){
+$ex=explode("back_",$data)[1];
+$botsss = file_get_contents("foydalanuvchi/bot/$ccid/bots.txt");
 if($botsss){
 bot('deleteMessage',[
 'chat_id'=>$ccid,
@@ -3124,243 +2369,248 @@ bot('sendMessage',[
 ]);
 }}
 
-if(mb_stripos($data,"set=")!==false){
-$ex=explode("=",$data)[1];
-$token=file_get_contents("foydalanuvchi/$ccid/$ex/token.txt");
-$turi=file_get_contents("foydalanuvchi/$ccid/$ex/turi.txt");
-$kunida=file_get_contents("foydalanuvchi/$ccid/$ex/kunida.txt");
-$soatida=file_get_contents("foydalanuvchi/$ccid/$ex/soat.txt");
-$text = "$token"; 
-$i = substr($text,31,46); 
-$b = substr($text,0,15); 
-$alitoken =  "$b****************$i"; 
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
+if(mb_stripos($data,"set_")!==false){
+$ex=explode("set_",$data)[1];
+$token=file_get_contents("foydalanuvchi/bot/$ccid/token.txt");
+$turi=file_get_contents("foydalanuvchi/bot/$ccid/turi.txt");
+$kunida=file_get_contents("foydalanuvchi/bot/$ccid/kunida.txt");
+$soatida=file_get_contents("foydalanuvchi/bot/$ccid/soat.txt");
 bot('editmessagetext',[ 
 'chat_id'=>$ccid, 
 'message_id'=>$cmid, 
 'text'=>"<b>✅ @$ex tanlandi!</b> 
  
-<b>Bot tokeni:</b> <code>$alitoken</code> 
-<b>Bot ochilgan vaqt:</b> $kunida | $soatida 
-
-<b>Bot turi:</b> $turi
+<b><i>🔑 Bot tokeni:</i></b> <code>$token</code> 
+<b><i>🗓 Bot ochilgan vaqt:</i></b> $kunida | $soatida 
+<b><i>📂 Bot turi:</i></b> <i>$turi</i> 
  
-<b>Quyidagi tugmalar yordamida botingizni sozlashingiz mumkin:</b>", 
+<b><i> 🔽 Quyidagi tugmalar yordamida botingizni sozlashingiz mumkin:</i></b>", 
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"⚙. Qo'shimcha sozlamalar",'callback_data'=>"plus=$ex"]],
-[['text'=>"💡. Yangilash",'callback_data'=>"up=$ex"],['text'=>"🗑. O'chirish",'callback_data'=>"del=$ex"]],
-[['text'=>"🔄. Botni o'tkazish",'callback_data'=>"trans=$ex"]],
-[['text'=>"🔐. Bot holat",'callback_data'=>"sozlash=$ex"],["text"=>"◀️. Orqaga","callback_data"=>"back=$ex"]],
+[['text'=>"🔑 Tokenni almashtirish",'callback_data'=>"token_$ex"]],
+[['text'=>"🔄 Yangilash",'callback_data'=>"up_$ex"],['text'=>"🗑 O'chirish",'callback_data'=>"del_$ex"]],
+[["text"=>"◀️ Orqaga","callback_data"=>"back_$ex"]],
 ]])
 ]);
 }
 
-if(mb_stripos($data,"trans=") !== false){
-$files = json_decode(file_get_contents("foydalanuvchi/$ccid/$ex/kunlik.tolov"));
-$ex = explode("=",$data);
-$nomi = $ex[1];
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('SendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>@$nomi ni kimga o'tkazmoqchisiz?</b>
-
-<i>Kerakli foydalanuvchi ID raqamini yuboring:</i>",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"◀️ Orqaga"]],
-]])
-]);
-file_put_contents("step/$ccid.txt","trans=$nomi");
-}
-
-if(mb_stripos($userstep, "trans=")!==false){
-if($tx=="◀️ Orqaga"){
-unlink("step/$cid.txt");
-}else{
-$ex = explode("=",$userstep);
-$nomi = $ex[1];
-if(file_exists("foydalanuvchi/hisob/$tx.txt")){
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"📑 <b>@$nomi ni <a href='tg://user?id=$text'>$text</a> ga o'tkazishga ishonchingiz komilmi?</b>
-
-<i>Bot ushbu foydalanuvchiga o'tgach, botning to'liq boshqaruviga ega bo'ladi!</i>",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"✅ Tasdiqlash",'callback_data'=>"confirm=$nomi=$text"]],
-[['text'=>"◀️ Orqaga",'callback_data'=>"set=$nomi"]],
-]])
-]);
-unlink("step/$cid.txt");
-}else{
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Foydalanuvchi topilmadi.</b>
-
-Qayta urinib ko'ring:",
-'parse_mode'=>'html',
-]);
-}}}
-
-if(mb_stripos($data, "confirm=")!==false){
-$files = json_decode(file_get_contents("foydalanuvchi/$ccid/$ex/kunlik.tolov"));
-$ex = explode("=",$data);
-$bot = $ex[1];
-$odam = $ex[2];
-mkdir("foydalanuvchi/$odam");
-$turi = file_get_contents("foydalanuvchi/$ccid/$bot/turi.txt");
-$tokeni = file_get_contents("foydalanuvchi/$ccid/$bot/token.txt");
-$kod = file_get_contents("foydalanuvchi/$ccid/$bot/$turi.php");
-$kod = str_replace("$ccid", "$odam", $kod);
-file_put_contents("foydalanuvchi/$ccid/$bot/$turi.php","$kod");
-$get = json_decode(file_get_contents("https://api.telegram.org/bot$tokeni/setwebhook?url=https://".$_SERVER['SERVER_NAME']."/$xostfile/bots/$botname/foydalanuvchi/$odam/$bot/$turi.php"))->result;
-rename("foydalanuvchi/$ccid/$bot","foydalanuvchi/$odam/$bot");
-$minus = file_get_contents("foydalanuvchi/$ccid/bots.txt");
-$oladi = str_replace("\n".$bot."","",$minus);
-file_put_contents("foydalanuvchi/$ccid/bots.txt", $oladi);
-$plus = file_get_contents("foydalanuvchi/$odam/bots.txt");
-file_put_contents("foydalanuvchi/$odam/bots.txt","$plus\n$bot");
+if(mb_stripos($data,"kesh_")!==false){
+$ex=explode("kesh_",$data)[1];
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
+'text'=>"⏱ <b>Tozalanmoqda...</b>",
 'parse_mode'=>'html',
 ]);
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid + 1,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('SendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>✅ Botingiz $odam ga o'tkazildi!</b>",
-'parse_mode'=>'html',
-'reply_markup'=>$menyus,
-]);
-bot('SendMessage',[
-'chat_id'=>$odam,
-'text'=>"🔔 <b>Sizga bot o'tkazishdi!
-
-🔗  Havola:</b> @$bot
-📨 <b>Yuboruvchi:</b> <a href='tg://user?id=$ccid'>$ccid</a>
-
-<i>Bot to'liq sizni boshqaruvingizga o'tishi uchun, yangilab olishni unutmang!</i>",
-'parse_mode'=>'html',
-]);
-}
-
-if(mb_stripos($data,"plus=")!==false){
-$ex=explode("=",$data)[1];
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
+'text'=>"⏱ <b>Tozalanmoqda...</b>",
 'parse_mode'=>'html',
 ]);
 bot('editMessageText',[
 'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
+'message_id'=>$cmid + 2,
+'text'=>"⏱ <b>Tozalanmoqda...</b>",
+'parse_mode'=>'html',
+]);
+bot('editMessageText',[
+'chat_id'=>$ccid,
+'message_id'=>$cmid + 3,
+'text'=>"⏱ <b>Tozalanmoqda...</b>",
 'parse_mode'=>'html',
 ]);
 bot('editmessagetext',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"<b>📋 Quyidagilardan birini tanlang:</b>",
+'text'=>"<b>💡 Kesh fayllar muvaffaqiyatli tozalandi</b>",
 'parse_mode'=>"html",
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"🔑. Tokenni almashtirish",'callback_data'=>"token=$ex"]],
-[['text'=>"🚀. Keshni tozalash",'callback_data'=>"kesh=$ex"]],
-[['text'=>"◀️. Orqaga",'callback_data'=>"set=$ex"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"plus_$ex"]],
 ]])
 ]);
 }
 
-if(mb_stripos($data,"sozlash=")!==false){
-$ex=explode("=",$data)[1];
-$holat=file_get_contents("foydalanuvchi/$ccid/$ex/botholat.txt");
-if($holat == "activ"){
-$holat = "Ishlamoqda";
-}else{
-$holat = "To'xtatilgan";
-}
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
+if(mb_stripos($data,"del_")!==false){
+$ex=explode("del_",$data)[1];
 bot('editmessagetext',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"<b><i>🤖 Bot holati:</i></b> <i>$holat</i>",
-'parse_mode'=>"html",
+'text'=>"<b>⚠️ @$ex ni o'chirib yuborishga ishonchingiz komilmi?</b>",
+'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"🔔. Ishlatish",'callback_data'=>"fl=$ex"],['text'=>"🔕. To'xtatish",'callback_data'=>"flz=$ex"]],
-[['text'=>"◀️. Orqaga",'callback_data'=>"set=$ex"]],
+[['text'=>"🗑 O'chirish",'callback_data'=>"dels_$ex"]],
+[["text"=>"◀️ Orqaga","callback_data"=>"set_$ex"]],
 ]])
 ]);
 }
 
-if(mb_stripos($data,"token=")!==false){
-$ex=explode("=",$data)[1];
-$turi = file_get_contents("foydalanuvchi/$ccid/$ex/turi.txt");
-$tokeni = file_get_contents("foydalanuvchi/$ccid/$ex/token.txt");
-file_put_contents("botuser$ccid.txt","$ex");
-file_put_contents("boturi$ccid.txt","$turi");
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
+if(mb_stripos($data,"dels_")!==false){
+$ex=explode("dels_",$data)[1];
+$turi = file_get_contents("foydalanuvchi/bot/$ccid/$ex/turi.txt");
 bot('deleteMessage',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
 ]);
 bot('sendMessage',[
 'chat_id'=>$ccid,
-'text'=>"<b>🔑 Botingizni yangi tokenini yuboring:</b>
+'text'=>"<b>🗑 @$ex ni o'chirish yakunlandi</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[["text"=>"◀️ Orqaga","callback_data"=>"back_$ex"]],
+]])
+]);
+$aktivbot = file_get_contents("statistika/aktivbot.txt");
+$aktivbot -= 1;
+file_put_contents("statistika/aktivbot.txt", $aktivbot);
+deleteFolder("foydalanuvchi/bot/$ccid");
+$bots2 = file_get_contents("foydalanuvchi/bot/$ccid/bots.txt");
+unlink("foydalanuvchi/bot/$ccid/turi.txt");
+unlink("foydalanuvchi/bot/$ccid/user.json");
+if(mb_stripos($bots2,$ex)!==false){
+$ex1 = str_replace("\n".$ex."","",$bots2);
+file_put_contents("foydalanuvchi/bot/$ccid/bots.txt",$ex1);
+}}
 
-<i>Diqqat, yangi token tanlangan botga tegishli bo'lmasa, qabul qilinmaydi!</i>",
+if(mb_stripos($data,"up_")!==false){
+$ex=explode("up_",$data)[1];
+$turi = file_get_contents("foydalanuvchi/bot/$ccid/turi.txt");
+$tokeni = file_get_contents("foydalanuvchi/bot/$ccid/token.txt");
+$kod = file_get_contents("botlar/$turi.php");
+$kod = str_replace("9198802347:AAEK5rYoZ6C0NlrJlLr-IPyNQkHrc-8Rj9M", "$tokeni", $kod);
+$kod = str_replace("8697727409", "$ccid", $kod);
+file_put_contents("foydalanuvchi/bot/$ccid/$turi.php","$kod");
+file_put_contents("foydalanuvchi/bot/$ccid/botholat.txt","activ");
+$get = json_decode(file_get_contents("https://api.telegram.org/bot$tokeni/setwebhook?url=https://".$_SERVER['SERVER_NAME']."/ORGBuilder/foydalanuvchi/bot/$ccid/$turi.php"))->result;
+if($get){
+bot('editMessageText',[
+'chat_id'=>$ccid,
+'message_id'=>$cmid,
+'text'=>"⏱ <b>Yangilanmoqda...</b>",
+'parse_mode'=>'html',
+]);
+bot('editMessageText',[
+'chat_id'=>$ccid,
+'message_id'=>$cmid + 1,
+'text'=>"⏱ <b>Yangilanmoqda...</b>",
+'parse_mode'=>'html',
+]);
+bot('editMessageText',[
+'chat_id'=>$ccid,
+'message_id'=>$cmid + 2,
+'text'=>"⏱ <b>Yangilanmoqda...</b>",
+'parse_mode'=>'html',
+]);
+bot('editMessageText',[
+'chat_id'=>$ccid,
+'message_id'=>$cmid + 3,
+'text'=>"⏱ <b>Yangilanmoqda...</b>",
+'parse_mode'=>'html',
+]);
+bot('editmessagetext',[
+'chat_id'=>$ccid,
+'message_id'=>$cmid,
+'text'=>"<b>🔄 Botingiz muvaffaqiyatli yangilandi</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"➡️ Botga o'tish",'url'=>"https://t.me/$ex"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"set_$ex"]],
+]])
+]);
+}}
+
+if($text == "$tugma5" and joinchat($fid)=="true"){
+bot('sendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>$tugma5-ga xush kelibsiz</b>
+
+<i>O'z mahsulotingizni soting yoki sotib oling!</i>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"📊 Statistika","callback_data"=>"botstat"]],
+[['text'=>"📋 Elon joylash",'callback_data'=>"sotish"],['text'=>"📇 Elon kuzatish",'callback_data'=>"sotib_olish"]],
+]])
+]);
+}
+
+if($data=="men" and joinchat($ccid)=="true"){
+bot('deleteMessage',[
+'chat_id'=>$ccid,
+'message_id'=>$cmid,
+]);
+bot('sendMessage',[
+'chat_id'=>$ccid,
+'text'=>"<b>$tugma5-ga xush kelibsiz</b>
+
+<i>O'z mahsulotingizni soting yoki sotib oling!</i>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"📊 Statistika","callback_data"=>"botstat"]],
+[['text'=>"📋 Elon joylash",'callback_data'=>"sotish"],['text'=>"📇 Elon kuzatish",'callback_data'=>"sotib_olish"]],
+]])
+]);
+}
+
+if($data == "botstat" and joinchat($ccid)=="true"){
+bot('deleteMessage',[
+'chat_id'=>$ccid,
+'message_id'=>$cmid,
+]);
+bot('sendMessage',[
+'chat_id'=>$ccid,
+'text'=>"<b>🧾 Sotuvdagi mahsulotlar soni:</b> $num ta",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🗑 Bazani tozalash","callback_data"=>"tbaza=$admin"]],
+[['text'=>"◀️ Orqaga","callback_data"=>"men"]],
+]])
+]);
+}
+
+if(stripos($data,"tbaza=")!==false && stripos($statistika,"$callfrid")!==false){
+$ex = explode("=",$data);
+$odam = $ex[1];
+if(stripos($admin,"$callfrid")!== false){
+bot("deletemessage",[
+'chat_id'=>$admin,
+'message_id'=>$cmid,
+]);
+bot('sendMessage',[
+"chat_id"=>$odam,
+"text"=>"🗑 <b>Baza tozalandi</b>",
+"parse_mode"=>'html',
+]);
+deleteFolder("baza/");
+}else{
+bot('answercallbackquery',[
+'callback_query_id'=>$cqid,
+'text'=>"⚠️ Faqat admin tozalashi mumkin!",
+'show_alert'=>true,
+]);
+}}
+
+if($data == "sotish" and joinchat($ccid)=="true"){
+bot('deleteMessage',[
+'chat_id'=>$ccid,
+'message_id'=>$cmid,
+]);
+bot('sendMessage',[
+'chat_id'=>$ccid,
+'text'=>"<b>📝 Mahsulotingiz haqida malumot yozing:
+
+Namuna:</b> <code>Bot turi: Nakrutka bot
+Azosi: 1000 ta
+Useri: @Nakrutka_bot
+Narxi: 50.000 so'm
+Obmen: Yo'q</code>",
 'parse_mode'=>"html",
 'reply_markup'=>json_encode([
 'resize_keyboard'=>true,
@@ -3368,308 +2618,126 @@ bot('sendMessage',[
 [['text'=>"◀️ Orqaga"]],
 ]])
 ]);
-file_put_contents("step/$ccid.txt","token");
+file_put_contents("step/$ccid.txt","bot_sotish");
 }
 
-if($userstep == "token"){
+if($userstep == "bot_sotish"){
+if($cid==$admin){
+if($tx=="◀️ Orqaga"){
+unlink("step/$admin.txt");
+}else{
+$num=file_get_contents("baza/all.num");
+$ok = $num + 1;
+file_put_contents("baza/all.num","$ok");
+file_put_contents("baza/$admin.num","$ok");
+file_put_contents("baza/$ok.botext", "$tx");
+file_put_contents("baza/$ok.admin",$admin);
+unlink("step/$admin.txt");
+bot("SendMessage",[
+'chat_id'=>$admin,
+'text'=>"<b>🧾 Mahsulotingiz sotuvga qo'shildi!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$main_menuad,
+]);
+unlink("step/$admin.txt");
+}}else{
 if($tx=="◀️ Orqaga"){
 unlink("step/$cid.txt");
-unlink("botuser$cid.txt");
-unlink("boturi$cid.txt");
 }else{
-if(mb_stripos($tx, ":")!==false){
-$bot=file_get_contents("botuser$cid.txt");
-$boturi=file_get_contents("boturi$cid.txt");
-file_put_contents("foydalanuvchi/$cid/$bot/token.txt","$tx");
-$yengitoken=file_get_contents("foydalanuvchi/$cid/$bot/token.txt");
-$kod = file_get_contents("botlar/$boturi.php");
-$kod = str_replace("LITE_TOKEN", "$yengitoken", $kod);
-$kod = str_replace("LITE_ID", "$cid", $kod);
-file_put_contents("foydalanuvchi/$cid/$bot/$boturi.php","$kod");
-file_put_contents("foydalanuvchi/$cid/$bot/botholat.txt","activ");
-$get = json_decode(file_get_contents("https://api.telegram.org/bot$yengitoken/setwebhook?url=https://".$_SERVER['SERVER_NAME']."/$xostfile/bots/$botname/foydalanuvchi/$cid/$bot/$boturi.php"))->result;
-if($get){
-bot('sendMessage',[
+$num=file_get_contents("baza/all.num");
+$ok = $num + 1;
+file_put_contents("baza/all.num","$ok");
+file_put_contents("baza/$cid.num","$ok");
+file_put_contents("baza/$ok.botext", "$tx");
+file_put_contents("baza/$ok.admin",$cid);
+unlink("step/$cid.txt");
+bot("SendMessage",[
 'chat_id'=>$cid,
-'text'=>"<b>✅ Yangi token qabul qilindi</b>",
-'parse_mode'=>"html",
-'reply_markup'=>$menyu,
+'text'=>"<b>🧾 Mahsulotingiz sotuvga qo'shildi!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$main_menu,
 ]);
 unlink("step/$cid.txt");
-unlink("botuser$cid.txt");
-unlink("boturi$cid.txt");
-}}}}
+}}}
 
-if(mb_stripos($data,"kesh=")!==false){
-$ex=explode("=",$data)[1];
-bot('editMessageText',[
+if($data=="sotib_olish" and joinchat($ccid)=="true"){
+$array = rand(1,$num);
+$bk = $array - 1;
+$ali=file_get_contents("baza/$array.botext");
+if($ali){
+$caption = file_get_contents("baza/$array.botext");
+$ega= file_get_contents("baza/$array.admin");
+bot("deletemessage",[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"⏱ <b>Tozalanmoqda...</b>",
-'parse_mode'=>'html',
 ]);
-bot('editMessageText',[
+bot("sendPhoto",[
 'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Tozalanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Tozalanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-date_default_timezone_set("asia/Tashkent");
-$soat = date('H:i');
-$bottoken = file_get_contents("foydalanuvchi/$ccid/$ex/token.txt");
-$api0 = json_decode(file_get_contents("https://api.telegram.org/bot".$bottoken."/getwebhookinfo"));
-$s = $api0->result->url;
-if($soat){
-$api1 = json_decode(file_get_contents("https://api.telegram.org/bot".$bottoken."/deletewebhook"));
-$a1 = $api1->ok;
-if($a1){
-$api2 = json_decode(file_get_contents("https://api.telegram.org/bot".$bottoken."/getupdates?offset=-1"));
-$a2 = $api2->ok;
-if($a2){
-$api3 = json_decode(file_get_contents("https://api.telegram.org/bot".$bottoken."/setwebhook?url=$s"));
-$a3 = $api3->ok;
-if($a3){
-file_get_contents("https://api.telegram.org/bot".$bottoken."");
-}}}}
-bot('editmessagetext',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"<b>✅ Kesh fayllar muvaffaqiyatli tozalandi</b>",
+'photo'=>"https://t.me/botim1chi/440",
+'caption'=>"Elon raqam: $array | $soat
+
+<b>$caption</b>",
 'parse_mode'=>"html",
 'reply_markup'=>json_encode([
+'resize_keyboard'=>true, 
 'inline_keyboard'=>[
-[['text'=>"◀️ Orqaga",'callback_data'=>"plus=$ex"]],
+[['text'=>"☎️ Murojat",'url'=>"tg://user?id=$ega"]],
+[['text'=>"️⏪ Qaytish",'callback_data'=>"next=$bk"],['text'=>"️⏩ O'tkazish",'callback_data'=>"next=$array"]],
+[['text'=>"🏠 Menyu",'callback_data'=>"men"]],
 ]])
 ]);
-}
-
-if(mb_stripos($data,"del=")!==false){
-$ex=explode("=",$data)[1];
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editmessagetext',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"<b>⚠️ @$ex ni o'chirib yuborishga ishonchingiz komilmi?</b>
-
-Agar o'chirib yuborsangiz keyinchalik botni qayta tiklab bo'lmaydi!",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"🗑 O'chirish",'callback_data'=>"dels=$ex"]],
-[["text"=>"◀️ Orqaga","callback_data"=>"set=$ex"]],
-]])
-]);
-}
-
-if(mb_stripos($data,"dels=")!==false){
-$ex=explode("=",$data)[1];
-$turi = file_get_contents("foydalanuvchi/$ccid/$ex/turi.txt");
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>✅ @$ex ni o'chirish yakunlandi</b>",
-'parse_mode'=>'html',
-]);
-$minus = file_get_contents("foydalanuvchi/$ccid/bots.txt");
-$oladi = str_replace("\n".$ex."","",$minus);
-file_put_contents("foydalanuvchi/$ccid/bots.txt", $oladi);
-$minus2 = file_get_contents("statistika/hammabot.txt");
-$oladi2=str_replace("\n".$ex."","",$minus2);
-file_put_contents("statistika/hammabot.txt", $oladi2);
-deleteFolder("foydalanuvchi/$ccid/$ex");
-}
-
-if(mb_stripos($data,"fl=")!==false){
-$ex=explode("=",$data)[1];
-$turi = file_get_contents("foydalanuvchi/$ccid/$ex/turi.txt");
-$tokeni = file_get_contents("foydalanuvchi/$ccid/$ex/token.txt");
-$kod = file_get_contents("botlar/$turi.php");
-$kod = str_replace("LITE_TOKEN", "$tokeni", $kod);
-$kod = str_replace("LITE_ID", "$ccid", $kod);
-file_put_contents("foydalanuvchi/$ccid/$ex/$turi.php","$kod");
-file_put_contents("foydalanuvchi/$ccid/$ex/botholat.txt","activ");
-$get = json_decode(file_get_contents("https://api.telegram.org/bot$tokeni/setwebhook?url=https://".$_SERVER['SERVER_NAME']."/$xostfile/bots/$botname/foydalanuvchi/$ccid/$ex/$turi.php"))->result;
-if($get){
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Faollashmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Faollashmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Faollashmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editmessagetext',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"<b>✅ Botingiz muvaffaqiyatli faollashdi</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"➡️ Botga o'tish",'url'=>"https://t.me/$ex"]],
-[['text'=>"◀️ Orqaga",'callback_data'=>"sozlash=$ex"]],
-]])
+}else{
+bot("answerCallbackQuery",[
+"callback_query_id"=>$callid,
+"text"=>"⚠️ Sotuvga qo'yilgan mahsulotlar topilmadi...",
+"show_alert"=>true,
 ]);
 }}
 
-if(mb_stripos($data,"flz=")!==false){
-$ex=explode("=",$data)[1];
-$turi = file_get_contents("foydalanuvchi/$ccid/$ex/turi.txt");
-$tokeni = file_get_contents("foydalanuvchi/$ccid/$ex/token.txt");
-$kod = file_get_contents("botlar/$turi.php");
-$kod = str_replace("LITE_TOKEN", "$tokeni", $kod);
-$kod = str_replace("LITE_ID", "$ccid", $kod);
-file_put_contents("foydalanuvchi/$ccid/$ex/$turi.php","$kod");
-file_put_contents("foydalanuvchi/$ccid/$ex/botholat.txt","none");
-$get = json_decode(file_get_contents("https://api.telegram.org/bot$tokeni/deletewebhook?url=https://".$_SERVER['SERVER_NAME']."/$xostfile/bots/$botname/foydalanuvchi/$ccid/$ex/$turi.php"))->result;
-if($get){
-bot('editMessageText',[
+if(mb_stripos($data,"next=")!==false){
+$next = explode("=",$data)[1];
+$nex = $next + 1;
+$bk = $next - 1;
+$ali2=file_get_contents("baza/$nex.botext");
+if($ali2){
+$caption = file_get_contents("baza/$nex.botext");
+$ega= file_get_contents("baza/$nex.admin");
+bot("deletemessage",[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"⏱ <b>Faolsizlanmoqda...</b>",
-'parse_mode'=>'html',
 ]);
-bot('editMessageText',[
+bot("sendPhoto",[
 'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Faolsizlanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Faolsizlanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editmessagetext',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"<b>✅ Botingiz muvaffaqiyatli faolsizlandi</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"➡️ Botga o'tish",'url'=>"https://t.me/$ex"]],
-[['text'=>"◀️ Orqaga",'callback_data'=>"sozlash=$ex"]],
-]])
-]);
-}}
+'photo'=>"https://t.me/botim1chi/440",
+'caption'=>"Elon raqam: $nex | $soat
 
-if(mb_stripos($data,"up=")!==false){
-$ex=explode("=",$data)[1];
-$turi = file_get_contents("foydalanuvchi/$ccid/$ex/turi.txt");
-$tokeni = file_get_contents("foydalanuvchi/$ccid/$ex/token.txt");
-$kod = file_get_contents("botlar/$turi.php");
-$kod = str_replace("LITE_TOKEN", "$tokeni", $kod);
-$kod = str_replace("LITE_ID", "$ccid", $kod);
-file_put_contents("foydalanuvchi/$ccid/$ex/$turi.php","$kod");
-file_put_contents("foydalanuvchi/$ccid/$ex/botholat.txt","activ");
-if($turi=="KonstruktorBot"){
-file_put_contents("foydalanuvchi/$ccid/$ex/mini/SarmoyaBot.php",file_get_contents("mini/SarmoyaBot.php"));
-file_put_contents("foydalanuvchi/$ccid/$ex/mini/ObunachiBot.php",file_get_contents("mini/ObunachiBot.php"));
-file_put_contents("foydalanuvchi/$ccid/$ex/mini/SpecialSMM Lite.php",file_get_contents("mini/SpecialSMM Lite.php"));
-file_put_contents("foydalanuvchi/$ccid/$ex/mini/PulBot Lite.php",file_get_contents("mini/PulBot Lite.php"));
-file_put_contents("foydalanuvchi/$ccid/$ex/mini/TurfaBot.php",file_get_contents("mini/TurfaBot.php"));
-file_put_contents("foydalanuvchi/$ccid/$ex/mini/GramAPIBot.php",file_get_contents("mini/GramAPIBot.php"));
-file_put_contents("foydalanuvchi/$ccid/$ex/mini/AvtoNakrutka.php",file_get_contents("mini/AvtoNakrutka.php"));
-file_put_contents("foydalanuvchi/$ccid/$ex/mini/Obunachi Lite.php",file_get_contents("mini/Obunachi Lite.php"));
-file_put_contents("foydalanuvchi/$ccid/$ex/mini/Reklamachi.php",file_get_contents("mini/Reklamachi.php"));
-file_put_contents("foydalanuvchi/$ccid/$ex/mini/SpecialMember.php",file_get_contents("mini/SpecialMember.php"));
-file_put_contents("foydalanuvchi/$ccid/$ex/mini/NamozVAQT.php",file_get_contents("mini/NamozVAQT.php"));
-file_put_contents("foydalanuvchi/$ccid/$ex/mini/AutoNumber.php",file_get_contents("mini/AutoNumber.php"));
-file_put_contents("foydalanuvchi/$ccid/$ex/mini/VideoDown.php",file_get_contents("mini/VideoDown.php"));
-}
-$get = json_decode(file_get_contents("https://api.telegram.org/bot$tokeni/setwebhook?url=https://".$_SERVER['SERVER_NAME']."/$xostfile/bots/$botname/foydalanuvchi/$ccid/$ex/$turi.php"))->result;
-if($get){
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yangilanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yangilanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yangilanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editmessagetext',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"<b>✅ Botingiz muvaffaqiyatli yangilandi</b>",
+<b>$caption</b>",
 'parse_mode'=>"html",
 'reply_markup'=>json_encode([
+'resize_keyboard'=>true, 
 'inline_keyboard'=>[
-[['text'=>"➡️ Botga o'tish",'url'=>"https://t.me/$ex"]],
-[['text'=>"◀️ Orqaga",'callback_data'=>"set=$ex"]],
+[['text'=>"☎️ Murojat",'url'=>"tg://user?id=$ega"]],
+[['text'=>"️⏪ Qaytish",'callback_data'=>"next=$bk"],['text'=>"️⏩ O'tkazish",'callback_data'=>"next=$nex"]],
+[['text'=>"🏠 Menyu",'callback_data'=>"men"]],
 ]])
+]);
+}else{
+bot("answerCallbackQuery",[
+"callback_query_id"=>$callid,
+"text"=>"⚠️ Boshqa mahsulotlar topilmadi...",
+"show_alert"=>true,
 ]);
 }}
 
 if($text == "➕ Yangi bot ochish" and joinchat($cid)==true){
-if($botholat=="off"){
-bot('SendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>⛔️ Bot yaratish imkoniyati admin tomonidan o'chirilgan!</b>",
-'parse_mode'=>'html',
-]);
-}else{
 $kategoriya = file_get_contents("sozlamalar/bot/kategoriya.txt");
 $more = explode("\n",$kategoriya);
 $soni = substr_count($kategoriya,"\n");
 $key=[];
 for ($for = 1; $for <= $soni; $for++) {
 $title = str_replace("\n","",$more[$for]);
-$botlar = file_get_contents("sozlamalar/bot/".$more[$for]."/royxat.txt");
-$ta = substr_count($botlar,"\n");
-$key[]=["text"=>"$title ($ta/$ta)","callback_data"=>"bolim-$title"];
-$keyboard2 = array_chunk($key, 1);
+$key[]=["text"=>"$title","callback_data"=>"bolim-$title"];
+$keyboard2 = array_chunk($key, 2);
 $bolim = json_encode([
 'inline_keyboard'=>$keyboard2,
 ]);
@@ -3677,39 +2745,28 @@ $bolim = json_encode([
 if($kategoriya == null){
 bot('SendMessage',[
 'chat_id'=>$cid,
-'text'=>"<b>🤷🏻‍♂ Bo'limlar qo'shilmagan!</b>",
+'text'=>"<b>⚠️ Kategoriyalar mavjud emas!</b>",
 'parse_mode'=>'html',
 ]);
+exit();
 }else{
 bot('SendMessage',[
 'chat_id'=>$cid,
-'text'=>"⬇️ <b>Quyidagi bo'limlardan birini tanlang:</b>",
+'text'=>"📋 <b>Quyidagi bo‘limlardan birini tanlang:</b>",
 'parse_mode'=>'html',
 'reply_markup'=>$bolim,
 ]);
-}}}
+exit();
+}}
 
 if($data == "orqaga" and joinchat($ccid)=="true"){
-if($botholat=="off"){
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('SendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>⛔️ Bot yaratish imkoniyati admin tomonidan o'chirilgan!</b>",
-'parse_mode'=>'html',
-]);
-}else{
 $more = explode("\n",$kategoriya);
 $soni = substr_count($kategoriya,"\n");
 $key=[];
 for ($for = 1; $for <= $soni; $for++) {
 $title = str_replace("\n","",$more[$for]);
-$botlar = file_get_contents("sozlamalar/bot/".$more[$for]."/royxat.txt");
-$ta = substr_count($botlar,"\n");
-$key[]=["text"=>"$title ($ta/$ta)","callback_data"=>"bolim-$title"];
-$keyboard2 = array_chunk($key, 1);
+$key[]=["text"=>"$title","callback_data"=>"bolim-$title"];
+$keyboard2 = array_chunk($key, 2);
 $bolim = json_encode([
 'inline_keyboard'=>$keyboard2,
 ]);
@@ -3720,27 +2777,26 @@ bot('deleteMessage',[
 ]);
 bot('sendMessage',[
 'chat_id'=>$ccid,
-'text'=>"⬇️ <b>Quyidagi bo'limlardan birini tanlang:</b>",
+'text'=>"📋 <b>Quyidagi bo‘limlardan birini tanlang:</b>",
 'parse_mode'=>"html",
 'reply_markup'=>$bolim,
 ]);
-}}
+exit();
+}
 
 if(mb_stripos($data, "bolim-")!==false){
 $ex = explode("-",$data);
 $kat = $ex[1];
 $royxat = file_get_contents("sozlamalar/bot/$kat/royxat.txt");
-$ids = explode("\n",$royxat);
+$kategoriya = file_get_contents("sozlamalar/bot/kategoriya.txt");
+$more = explode("\n",$royxat);
 $soni = substr_count($royxat,"\n");
-foreach($ids as  $id){
-$key = [];
-$text = "";
+$keys=[];
 for ($for = 1; $for <= $soni; $for++) {
-$narx = file_get_contents("sozlamalar/bot/$kat/".$ids[$for]."/narx.txt");
-$key[]=["text"=>"🤖 $ids[$for] - $narx $pul","callback_data"=>"botyarat-".$ids[$for]."-".$kat];
-}
-$keysboard2 = array_chunk($key, 1);
-$keysboard2[] = [['text'=>"🔙 Orqaga",'callback_data'=>"orqaga"]];
+$title=str_replace("\n","",$more[$for]);
+$keys[]=["text"=>"🤖 $title","callback_data"=>"botyarat-$title-$kat"];
+$keysboard2 = array_chunk($keys, 1);
+$keysboard2[] = [['text'=>"◀️ Orqaga",'callback_data'=>"orqaga"]];
 $key = json_encode([
 'inline_keyboard'=>$keysboard2,
 ]);
@@ -3749,171 +2805,91 @@ if($royxat != null){
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⬇️ <b>Quyidagi botlardan birini tanlang:</b>",
+'text'=>"🤖 <b>Quyidagi botlardan birini tanlang:</b>",
 'parse_mode'=>'html',
 'reply_markup'=>$key,
 ]);
 }else{
 bot('answerCallbackQuery',[
 'callback_query_id'=>$callid,
-'text'=>"🤷🏻‍♂ Botlar qo'shilmagan!",
+'text'=>"📂 Botlar mavjud emas!",
 'show_alert'=>true,
 ]);
-}}
+}
+}
 
 if(mb_stripos($data, "botyarat-")!==false){
+$bots=file_get_contents("foydalanuvchi/bot/$cid/bots.txt");
 $ex = explode("-",$data);
 $royxat = $ex[1];
 $kategoriya = $ex[2];
 $type = file_get_contents("sozlamalar/bot/$kategoriya/$royxat/turi.txt");
-$tavsif = file_get_contents("sozlamalar/bot/$kategoriya/$royxat/tavsif.txt");
 $narx = file_get_contents("sozlamalar/bot/$kategoriya/$royxat/narx.txt");
-$karta=file_get_contents("foydalanuvchi/hisob/$ccid.karta");
-$get=file_get_contents("foydalanuvchi/hisob/$ccid.txt");
-$hisob = file_get_contents("foydalanuvchi/hisob/$ccid.txt");
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
+$tavsif = file_get_contents("sozlamalar/bot/$kategoriya/$royxat/tavsif.txt");
+if($bots){
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
 'text'=>"<b>🤖 $type</b>
 
-<b>💬 Interfeys tili:</b> O'zbekcha
-<b>💵 Bot ochish narxi:</b> $narx $pul 
-<b>📆 Kunlik to'lov narxi:</b> $kunnarx $pul
+<b>💬 Bot tili:</b> O'zbekcha
+<b>💵 Bot narxi:</b> $narx $pul
+<b>🗓 Kunlik to'lov:</b> 200 $pul
 
-🎁 Bonus sifatida <b>$bkun kunlik</b> to'lov bepul taqdim etiladi!
+📋 <b>Qo'shimcha ma'lumot:</b> <i>$tavsif</i>
 
-<b>*️⃣ Qo'shimcha ma'lumot:</b> $tavsif
-
-<b>💵 Asosiy balansingiz:</b> $get $pul
-<b>🧩 Bot ochish uchun kartalaringiz:</b> $karta ta",
+🎁 Bonus sifatida 10 kunlik to'lov bepul taqdim etiladi!",
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"🛠 Botni yaratish",'callback_data'=>"create-$type-$narx"]],
-[['text'=>"🔙️ Orqaga",'callback_data'=>"bolim-$kategoriya"]],
+[['text'=>"✅ Yaratish",'callback_data'=>"botbor"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"bolim-$kategoriya"]],
 ]])
+]);
+}else{
+bot('editMessageText',[
+'chat_id'=>$ccid,
+'message_id'=>$cmid,
+'text'=>"<b>🤖 $type</b>
+
+<b>💬 Bot tili:</b> O'zbekcha
+<b>💵 Bot narxi:</b> $narx $pul
+<b>🗓 Kunlik to'lov:</b> 200 $pul
+
+📋 <b>Qo'shimcha ma'lumot:</b> <i>$tavsif</i>
+
+🎁 Bonus sifatida 10 kunlik to'lov bepul taqdim etiladi!",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"✅ Yaratish",'callback_data'=>"bots-$type-$narx-$royxat-$kategoriya"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"bolim-$kategoriya"]],
+]])
+]);
+}}
+
+if($data =="botbor"){
+bot("answerCallbackQuery",[
+'callback_query_id'=>$callid,
+'text'=>"⚠️ Sizda aktiv bot mavjud!",
+'show_alert'=>true,
 ]);
 }
 
-if(mb_stripos($data, "create-")!==false){
+if(mb_stripos($data, "bots-")!==false){
 $ex = explode("-",$data);
 $turi = $ex[1];
 $narx = $ex[2];
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-$hammasi=substr_count($hammabot,"\n");
-if($hammasi=="$botlimit" or $hammasi>="$botlimit"){
+$royxat = $ex[3];
+$kategoriya = $ex[4];
+$get = file_get_contents("foydalanuvchi/hisob/$ccid.txt");
+if($get < $narx){
 bot("answerCallbackQuery",[
 'callback_query_id'=>$callid,
-'text'=>"⚠️ Bot limitga yetib kelgan!",
+'text'=>"⚠️ Hisobingizda mablag' yetarli emas",
 'show_alert'=>true,
 ]);
-bot('sendMessage',[
-'chat_id'=>$builder24,
-'text'=>"<b>⚠️ Sizning botingiz limitga yetib keldi!</b>
-
-Botingizda $botlimit ta aktiv bot mavjud, endi botlar o'chsa yoki o'chirilsa qayta yaratish mumkin!",
-'parse_mode'=>'html',
-]);
 }else{
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>🤷🏻‍♂ Qaysi usul bilan yaratmoqchisiz?</b>
-
-Quyidagilardan birini tanlang:",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"💵 Balans orqali",'callback_data'=>"botpul-$turi-$narx"],['text'=>"🧩 Karta orqali",'callback_data'=>"botkarta-$turi-0"]],
-]])
-]);
-}}
-
-if(mb_stripos($data, "botpul-")!==false){
-$ex = explode("-",$data);
-$turi = $ex[1];
-$narx = $ex[2];
-$karta = file_get_contents("foydalanuvchi/hisob/$ccid.karta");
-$botpul = file_get_contents("foydalanuvchi/hisob/$ccid.txt");
-if($botpul < "$narx"){
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>🤷🏻‍♂ Hisobingizda mablag' yetarli emas</b>
-
-Hisobingizni to'ldiring!",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"💳 Pul kiritish",'callback_data'=>"oplata"]],
-]])
-]);
-}else{
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
 bot('deleteMessage',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
@@ -3930,85 +2906,15 @@ bot('sendMessage',[
 [['text'=>"◀️ Orqaga"]],
 ]])
 ]);
-file_put_contents("step/$ccid.txt","make-$turi-$narx");
+file_put_contents("step/$ccid.txt","bots&token-$turi-$narx-$royxat-$kategoriya");
 }}
 
-if(mb_stripos($data, "botkarta-")!==false){
-$ex = explode("-",$data);
-$turi = $ex[1];
-$narx = $ex[2];
-$karta = file_get_contents("foydalanuvchi/hisob/$ccid.karta");
-if($karta < "1"){
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>🤷🏻‍♂ Hisobingizda karta 0 ga teng</b>
-
-Karta sotib oling!",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"🧩 Karta sotib olish",'callback_data'=>"sotib_olish"]],
-]])
-]);
-}else{
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>🔑 Botingizni tokenini yuboring:</b>
-
-<i>Token haqida ma'lumotga ega bo'lmasangiz qo'llanma bilan tanishib chiqing:</i>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"◀️ Orqaga"]],
-]])
-]);
-file_put_contents("step/$ccid.txt","make-$turi-1");
-}}
-
-if(mb_stripos($userstep, "make-")!==false){
-if($tx=="◀️ Orqaga"){
-unlink("step/$cid.txt");
-}else{
-bot('deleteMessage',[
-'chat_id'=>$cid,
-'message_id'=>$mid,
-]);
+if(mb_stripos($userstep, "bots&token-")!==false){
 $ex = explode("-",$userstep);
 $turi = $ex[1];
 $narx = $ex[2];
+$nomi = $ex[3];
+$kategoriya = $ex[4];
 if(mb_stripos($tx, ":")!==false){
 $getid = bot('SendMessage',[
 'chat_id'=>$cid,
@@ -4017,66 +2923,44 @@ $getid = bot('SendMessage',[
 ])->result->message_id;
 $botuser = json_decode(file_get_contents("https://api.telegram.org/bot$tx/getme"))->result->username;
 $kod = file_get_contents("botlar/$turi.php");
-$kod = str_replace("LITE_TOKEN", "$tx", $kod);
-$kod = str_replace("LITE_ID", "$fid", $kod);
+$kod = str_replace("9198802347:AAEK5rYoZ6C0NlrJlLr-IPyNQkHrc-8Rj9M", "$tx", $kod);
+$kod = str_replace("8697727409", "$fid", $kod);
 
-mkdir("foydalanuvchi/$cid");
-mkdir("foydalanuvchi/$cid/$botuser");
-file_put_contents("foydalanuvchi/$cid/$botuser/$turi.php", $kod);
+mkdir("foydalanuvchi/bot/$cid");
+file_put_contents("foydalanuvchi/bot/$cid/$turi.php", $kod);
 
-if($turi=="KonstruktorBot"){
-mkdir("foydalanuvchi/$cid/$botuser/mini");
-file_put_contents("foydalanuvchi/$cid/$botuser/mini/SarmoyaBot.php",file_get_contents("mini/SarmoyaBot.php"));
-file_put_contents("foydalanuvchi/$cid/$botuser/mini/ObunachiBot.php",file_get_contents("mini/ObunachiBot.php"));
-file_put_contents("foydalanuvchi/$cid/$botuser/mini/SpecialSMM Lite.php",file_get_contents("mini/SpecialSMM Lite.php"));
-file_put_contents("foydalanuvchi/$cid/$botuser/mini/PulBot Lite.php",file_get_contents("mini/PulBot Lite.php"));
-file_put_contents("foydalanuvchi/$cid/$botuser/mini/TurfaBot.php",file_get_contents("mini/TurfaBot.php"));
-file_put_contents("foydalanuvchi/$cid/$botuser/mini/GramAPIBot.php",file_get_contents("mini/GramAPIBot.php"));
-file_put_contents("foydalanuvchi/$cid/$botuser/mini/AvtoNakrutka.php",file_get_contents("mini/AvtoNakrutka.php"));
-file_put_contents("foydalanuvchi/$cid/$botuser/mini/Obunachi Lite.php",file_get_contents("mini/Obunachi Lite.php"));
-file_put_contents("foydalanuvchi/$cid/$botuser/mini/Reklamachi.php",file_get_contents("mini/Reklamachi.php"));
-file_put_contents("foydalanuvchi/$cid/$botuser/mini/SpecialMember.php",file_get_contents("mini/SpecialMember.php"));
-file_put_contents("foydalanuvchi/$cid/$botuser/mini/NamozVAQT.php",file_get_contents("mini/NamozVAQT.php"));
-file_put_contents("foydalanuvchi/$cid/$botuser/mini/AutoNumber.php",file_get_contents("mini/AutoNumber.php"));
-file_put_contents("foydalanuvchi/$cid/$botuser/mini/VideoDown.php",file_get_contents("mini/VideoDown.php"));
-}
+$get = json_decode(file_get_contents("https://api.telegram.org/bot$tx/setwebhook?url=https://".$_SERVER['SERVER_NAME']."/ORGBuilder/foydalanuvchi/bot/$cid/$turi.php"))->result;
 
-$get = json_decode(file_get_contents("https://api.telegram.org/bot$tx/setwebhook?url=https://".$_SERVER['SERVER_NAME']."/$xostfile/bots/$botname/foydalanuvchi/$cid/$botuser/$turi.php"))->result;
 if($get){
 $botuser = json_decode(file_get_contents("https://api.telegram.org/bot$tx/getme"))->result->username;
 $nomi = json_decode(file_get_contents("https://api.telegram.org/bot$tx/getme"))->result->first_name;
 $id = json_decode(file_get_contents("https://api.telegram.org/bot$tx/getme"))->result->id;
-mkdir("foydalanuvchi/$cid/$botuser");
-$soat = date("H:i",strtotime("0 hour"));
-$kun = date("d.m.y",strtotime("0 hour"));
-file_put_contents("foydalanuvchi/$cid/$botuser/soat.txt","$soat");
-file_put_contents("foydalanuvchi/$cid/$botuser/kunida.txt","$kun");
-file_put_contents("foydalanuvchi/$cid/$botuser/token.txt","$tx");
-file_put_contents("foydalanuvchi/$cid/$botuser/botholat.txt","activ");
-file_put_contents("foydalanuvchi/$cid/$botuser/turi.txt","$turi");
-file_put_contents("foydalanuvchi/$cid/$botuser/admin.txt","$builder24");
-file_put_contents("foydalanuvchi/$cid/$botuser/botnomi.txt","$botname");
-file_put_contents("foydalanuvchi/$cid/bots.txt");
-$bots=file_get_contents("foydalanuvchi/$cid/bots.txt");
-file_put_contents("foydalanuvchi/$cid/bots.txt", "$bots\n$botuser");
-bot('editMessageText',[
-'chat_id'=>$cid,
-'message_id'=>$getid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
+mkdir("foydalanuvchi/bot/$cid");
+$soat = date("H:i",strtotime("2 hour"));
+$kun = date("d.m.y",strtotime("2 hour"));
+file_put_contents("foydalanuvchi/bot/$cid/soat.txt","$soat");
+file_put_contents("foydalanuvchi/bot/$cid/kunida.txt","$kun");
+file_put_contents("foydalanuvchi/bot/$cid/token.txt","$tx");
+file_put_contents("foydalanuvchi/bot/$cid/botholat.txt","activ");
+file_put_contents("foydalanuvchi/bot/$cid/turi.txt","$turi");
+if(isset($message)){
+$bots=file_get_contents("foydalanuvchi/bot/$cid/bots.txt");
+if(mb_stripos($bots,$botuser)==false){
+file_put_contents("foydalanuvchi/bot/$cid/bots.txt", "$bots\n$botuser");
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>➕ Yangi bot yaratildi!</b>
+
+🧾 <b>Bot turi</b>: $turi
+🔎 <b>Bot useri</b>: @$botuser",
+'parse_mode'=>"html",
 ]);
-bot('editMessageText',[
+sleep(0.5);
+bot('deleteMessage',[
 'chat_id'=>$cid,
-'message_id'=>$getid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
+'message_id'=>$mid,
 ]);
-bot('editMessageText',[
-'chat_id'=>$cid,
-'message_id'=>$getid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
+sleep(1);
 bot('editMessageText',[
 'chat_id'=>$cid,
 'message_id'=>$getid,
@@ -4085,37 +2969,39 @@ bot('editMessageText',[
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
 [['text'=>"➡️ Botga o'tish",'url'=>"https://t.me/$botuser"]],
-[['text'=>"◀️ Orqaga",'callback_data'=>"orqaga"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"orqagauz"]],
 ]])
 ]);
+$pul = file_get_contents("foydalanuvchi/hisob/$cid.txt");
+$f=$pul/200;
 date_default_timezone_set('Asia/Tashkent');
 $t=date("d");
 $d['sana']=$t;
-$d['kun']=$bkun;
-file_put_contents("foydalanuvchi/$cid/$botuser/kunlik.tolov",json_encode($d));
-if($narx=="1"){
-$karta = file_get_contents("foydalanuvchi/hisob/$cid.karta");
-$minus = $karta - 1;
-file_put_contents("foydalanuvchi/hisob/$cid.karta", $minus);
-}else{
-$hisob = file_get_contents("foydalanuvchi/hisob/$cid.txt");
-$minus = $hisob - $narx;
-file_put_contents("foydalanuvchi/hisob/$cid.txt", $minus);
-}
-$botlar=file_get_contents("statistika/hammabot.txt");
-file_put_contents("statistika/hammabot.txt", "$botlar\n$botuser");
-}
+$d['kun']=10;
+$d['puli']=2000;
+file_put_contents("foydalanuvchi/bot/$cid/kunlik.tolov",json_encode($d));
+$gett = file_get_contents("foydalanuvchi/hisob/$cid.txt");
+$gett -= $narx;
+file_put_contents("foydalanuvchi/hisob/$cid.txt", $gett);
+$aktivbot = file_get_contents("statistika/aktivbot.txt");
+$aktivbot += 1;
+file_put_contents("statistika/aktivbot.txt", $aktivbot);
+$hammabot = file_get_contents("statistika/hammabot.txt");
+$hammabot += 1;
+file_put_contents("statistika/hammabot.txt", $hammabot);
+}}}
 unlink("step/$cid.txt");
 }else{
 bot('sendMessage',[
 'chat_id'=>$cid,
 'message_id'=>$getid,
-'text'=>"<b>⛔️ Kechirasiz token qabul qilinmadi!</b>
-
-Qayta yuboring:",
+'text'=>"<b>⛔️ Kechirasiz token qabul qilinmadi!</b>",
 'parse_mode'=>"html",
 ]);
-}}}
+unlink("step/$cid.txt");
+}
+unlink("step/$ccid.txt");
+}
 
 if($tx=="$tugma2" and joinchat($fid)=="true"){
 $odam=file_get_contents("foydalanuvchi/referal/$cid.txt");
@@ -4124,144 +3010,75 @@ bot('sendMessage',[
 'text'=>"<b>🔎 ID raqamingiz:</b> <code>$cid</code>
 
 <b>💵 Asosiy balans:</b> $asosiy $pul
+<b>🏦 Qo'shimcha balans:</b> $sar $pul
 <b>🔗 Takliflaringiz:</b> $odam ta
 
-<b>🧩 Bot ochish uchun karta:</b> [$karta] ta",
+<b>💳 Botga kiritgan pullaringiz:</b> $kiritgan $pul",
 'parse_mode'=>"html",
 'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"💈 Ruletka ochish"]],
-[['text'=>"💳 Pul o'tkazish"],['text'=>"💳 Pul kiritish"]],
-[['text'=>"⚙ Sozlamalar",'callback_data'=>"sozlamalar"],['text'=>"◀️ Orqaga"]],
-]])
-]);
-}
-
-if($tx == "💈 Ruletka ochish" and joinchat($fid)=="true"){
-$get= file_get_contents("foydalanuvchi/hisob/$cid.txt");
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"💈 Ruletka bo'limidasiz:
-
-Bir marta aylantirish narxi - <b>1000 $pul (Balansdan sarflanadi).</b> Yutib olgan pullaringiz balansingizga tushadi!
-<b>💵 Asosiy balans:</b> $get $pul
-
-<b>Ruletkadagi yutuqlar:</b>
-0 $pul | 250 $pul | 500 $pul | 2000 $pul<b></b>",
-'parse_mode'=>'html',
-'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"💈 Ruletka aylantirish",'callback_data'=>"ruletka_aylantirish"]],
+[['text'=>"🔁 O'tkazmalar",'callback_data'=>"puliz"]],
+[['text'=>"💳 Hisobni to'ldirish",'callback_data'=>"oplata"]],
 ]])
 ]);
 }
 
-if($data == "ruletka_aylantirish"){
-$rand = array('0','0','250','250','500','2000');
-$ra = array_rand($rand, 1);
-$rand1 = array('0','0','250','250','500','2000');
-$ra1 = array_rand($rand1, 1);
-$rand2 = array('0','0','250','250','500','2000');
-$ra2 = array_rand($rand2, 1);
-$get= file_get_contents("foydalanuvchi/hisob/$ccid.txt");
-if($get>"1000"){
+if($data == "orqaga12" and joinchat($ccid)=="true"){
+$hisob = file_get_contents("foydalanuvchi/hisob/$ccid.txt");
+$kiritgan = file_get_contents("foydalanuvchi/hisob/$ccid.1.txt");
+$sar = file_get_contents("foydalanuvchi/hisob/$ccid.1txt");
+$odam=file_get_contents("foydalanuvchi/referal/$ccid.txt");
 bot('deleteMessage',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
 ]);
-bot('sendMessage',[
+bot('SendMessage',[
 'chat_id'=>$ccid,
-'text'=>"<b>💈 Ruletka aylantirildi</b>
+'text'=>"<b>🔎 ID raqamingiz:</b> <code>$ccid</code>
 
-$rand1[$ra1] $pul
-👉 $rand[$ra] $pul 👈
-$rand2[$ra2] $pul
+<b>💵 Asosiy balans:</b> $hisob $pul
+<b>🏦 Qo'shimcha balans:</b> $sar $pul
+<b>🔗 Takliflaringiz:</b> $odam ta
 
-<b>Siz $rand[$ra] $pul yutib oldingiz va ushbu pullar balansingizga qo'shildi!</b>",
+<b>💳 Botga kiritgan pullaringiz:</b> $kiritgan $pul",
 'parse_mode'=>"html",
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"◀️ Orqaga",'callback_data'=>"ruletka"]],
+[['text'=>"🔁 O'tkazmalar",'callback_data'=>"puliz"]],
+[['text'=>"💳 Hisobni to'ldirish",'callback_data'=>"oplata"]],
 ]])
 ]);
-$gett = file_get_contents("foydalanuvchi/hisob/$ccid.txt");
-$gett -= 1000;
-file_put_contents("foydalanuvchi/hisob/$ccid.txt", $gett);
-$yut = file_get_contents("foydalanuvchi/hisob/$ccid.txt");
-$yut += $rand[$ra];
-file_put_contents("foydalanuvchi/hisob/$ccid.txt", $yut);
-}else{
-bot("answerCallbackQuery",[
-"callback_query_id"=>$callid,
-"text"=>"😞 Kechirasiz, hisobingizda yetarli mablag' yetarli emas.",
-"show_alert"=>true,
+}
+
+if($tx == "◀️ Orqaga" and joinchat($fid)=="true"){
+if($cid==$admin){
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>🖥 Asosiy menyuga qaytdingiz</b>",
+'parse_mode'=>"html",
+'reply_markup'=>$main_menuad,
 ]);
+unlink("step/$cid.txt");
+unlink("step/$cid.txt1");
+}else{
+bot('sendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>🖥 Asosiy menyuga qaytdingiz</b>",
+'parse_mode'=>"html",
+'reply_markup'=>$main_menu,
+]);
+unlink("step/$cid.txt");
+unlink("step/$cid.txt1");
 }}
 
-if($tx=="⚙ Sozlamalar" and joinchat($cid)=="true"){
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>📋 Quyidagilardan birini tanlang:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"💬 Interfeys tilini almashtirish",'callback_data'=>"interfeys"]],
-]])
-]);
-}
-
-if($data == "sozlamalar" and joinchat($ccid)=="true"){
-bot('editMessageText',[
+if($data == "puliz" and joinchat($ccid)=="true"){
+bot('deleteMessage',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
 ]);
-bot('editMessageText',[
+bot('SendMessage',[
 'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"<b>📋 Quyidagilardan birini tanlang:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"💬 Interfeys tilini almashtirish",'callback_data'=>"interfeys"]],
-]])
-]);
-}
-
-if($data == "interfeys" and joinchat($ccid)=="true"){
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"<b>📋 Quyidagilardan birini tanlang:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"🇺🇿 O'zbek tili - 🟢",'callback_data'=>"ozbek"]],
-[['text'=>"◀️ Orqaga",'callback_data'=>"sozlamalar"]],
-]])
-]);
-}
-
-if($data == "ozbek" and joinchat($ccid)=="true"){
-bot('answerCallbackQuery',[
-'callback_query_id'=>$callid,
-'text'=>"🤷🏻‍♂ Siz ushbu tildan foydalanyapsiz!",
-'show_alert'=>true,
-]);
-}
-
-if($tx == "💳 Pul o'tkazish" and joinchat($cid)=="true"){
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Foydalanuvchi ID raqamini yuboring:</b>",
+'text'=>"<b>Kerakli foydalanuvchi ID raqamini yuboring:</b>",
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'resize_keyboard'=>true,
@@ -4269,20 +3086,16 @@ bot('sendMessage',[
 [['text'=>"◀️ Orqaga"]]
 ]])
 ]);
-file_put_contents("step/$cid.txt","otkazma");
+file_put_contents("step/$ccid.txt","perevodid");
 }
-
-if($userstep == "otkazma"){
-if($text=="◀️ Orqaga"){
+if($userstep == "perevodid" and $tx !== "◀️ Orqaga" and joinchat($fid)=="true"){
+file_put_contents("otkazma/$fid.idraqam","$tx");
 unlink("step/$cid.txt");
-}else{
-$odambor = file_get_contents("foydalanuvchi/hisob/$text.txt");
-if($odambor){
-bot('sendMessage',[
+$getid = bot('sendMessage',[
 'chat_id'=>$cid,
-'text'=>"<b>O'tkazma miqdorini yuboring:
+'text'=>"<b>Qancha mablag'ingizni o'tkazmoqchisiz?
 
-💵 Asosiy balans:</b> $asosiy $pul",
+Hisobingiz:</b> $asosiy $pul",
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'resize_keyboard'=>true,
@@ -4291,139 +3104,75 @@ bot('sendMessage',[
 ]])
 ]);
 
-file_put_contents("step/$cid.txt","otkazma2-$text");
-}else{
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Ushbu foydalanuvchi botdan foydalanmaydi!</b>
+file_put_contents("step/$cid.txt","perevodid1");
+}
+if($userstep == "perevodid1" and $tx !== "◀️ Orqaga" and joinchat($fid)=="true"){
+file_put_contents("otkazma/$cid.pulraqam","$tx");
+$raqamid = file_get_contents("otkazma/$cid.idraqam");
+$raqapul = file_get_contents("otkazma/$cid.pulraqam");
+$olmos1 = file_get_contents("foydalanuvchi/hisob/$raqamid.txt");
+$olmos2 = file_get_contents("foydalanuvchi/hisob/$cid.txt");
+$csful = $raqapul / 1 * 1;
+if($olmos2>=$csful and $tx>=0){
+$olmoslar1 = $olmos1 + $raqapul;
+$olmoslar2 = $olmos2 - $csful;
 
-Qayta yuboring:",
-'parse_mode'=>'html',
-]);
-}}}
-
-if(mb_stripos($userstep, "otkazma2-")!==false){
-if($text=="◀️ Orqaga"){
-unlink("step/$cid.txt");
-}else{
-$ex = explode("-",$userstep);
-$odam = $ex[1];
-$qoshiladi = file_get_contents("foydalanuvchi/hisob/$odam.txt");
-$olinadi = file_get_contents("foydalanuvchi/hisob/$cid.txt");
-$komisa = $text / 1 * 1;
-if($olinadi>=$komisa and $text>=0){
-$plus = $qoshiladi + $text;
-$minus = $olinadi - $komisa;
-file_put_contents("foydalanuvchi/hisob/$odam.txt","$plus");
-file_put_contents("foydalanuvchi/hisob/$cid.txt","$minus");
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>✅</b> <a href='tg://user?id=$odam'>Foydalanuvchiga</a><b> $text $pul o'tkazildi</b>",
-'parse_mode'=>'html',
-'reply_markup'=>$menyu,
-]);
-unlink("step/$cid.txt");
+file_put_contents("foydalanuvchi/hisob/$raqamid.txt","$olmoslar1");
+file_put_contents("foydalanuvchi/hisob/$cid.txt","$olmoslar2");
 bot("sendMessage",[
-"chat_id"=>$odam,
-"text"=>"<a href='tg://user?id=$cid'>$cid</a><b> hisobingizga $text $pul o'tkazdi</b>",
+"chat_id"=>$raqamid,
+"text"=>"<b>Hisobingizga</b> <a href='tg://user?id=$cid'>$cid</a><b> tomonidan $tx $pul o'tkazdi.</b>",
 'parse_mode'=>'html',
 ]);
+bot('sendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>✅ O'tkazma muvaffaqiyatli amalga oshirildi!</b>",
+'parse_mode'=>'html',
+]);
+unlink("step/$cid.txt");
 }else{
 bot("sendMessage",[
 "chat_id"=>$cid,
-"text"=>"<b>⚠️ Mablag' yetarli emas!</b>",
+"text"=>"<b>⚠️ Hisobingizda mablag' yetarli emas!</b>",
 'parse_mode'=>'html',
-]);
-}}}
-
-if($tx == "◀️ Orqaga" and joinchat($fid)=="true"){
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"$start",
-'parse_mode'=>"html",
-'reply_markup'=>$menyu,
-]);
-unlink("step/$cid.txt");
-}
-
-if($tx=="💳 Pul kiritish"and joinchat($fid)=="true"){
-$hamyon = file_get_contents("hamyon/kategoriya.txt");
-$more = explode("\n",$hamyon);
-$soni = substr_count($hamyon,"\n");
-$key=[];
-for ($for = 1; $for <= $soni; $for++) {
-$title = str_replace("\n","",$more[$for]);
-$key[]=["text"=>"$title","callback_data"=>"cards=$title"];
-$keyboard2 = array_chunk($key, 1);
-$oplata = json_encode([
-'inline_keyboard'=>$keyboard2,
-]);
-}
-if($hamyon == null){
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>⚠️ To'lov tizimlari qo'shilmagan!</b>",
-'parse_mode'=>'html',
-]);
-}else{
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>💳 To'lov tizimlaridan birini tanlang:</b>",
-'parse_mode'=>'html',
-'reply_markup'=>$oplata,
 ]);
 }}
 
-if($data=="kiritish"and joinchat($ccid)=="true"){
-$hamyon = file_get_contents("hamyon/kategoriya.txt");
-$more = explode("\n",$hamyon);
-$soni = substr_count($hamyon,"\n");
+if($data=="oplata" and joinchat($ccid)==true){
+$kategoriya = file_get_contents("sozlamalar/hamyon/kategoriya.txt");
+$more = explode("\n",$kategoriya);
+$soni = substr_count($kategoriya,"\n");
 $key=[];
 for ($for = 1; $for <= $soni; $for++) {
 $title = str_replace("\n","",$more[$for]);
-$key[]=["text"=>"$title","callback_data"=>"cards=$title"];
+$key[]=["text"=>"$title","callback_data"=>"karta-$title"];
 $keyboard2 = array_chunk($key, 1);
-$oplata = json_encode([
+$keyboard2[] = [['text'=>"◀️ Orqaga",'callback_data'=>"orqaga12"]];
+$bolim = json_encode([
 'inline_keyboard'=>$keyboard2,
 ]);
 }
+if($kategoriya == null){
+bot("answerCallbackQuery",[
+"callback_query_id"=>$callid,
+"text"=>"⚠️ To'lov tizimlari qo'shilmagan!",
+"show_alert"=>true,
+]);
+}else{
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
+'text'=>"<b>💳 Quyidagi to'lov tizimlaridan birini tanlang:</b>",
 'parse_mode'=>'html',
+'reply_markup'=>$bolim,
 ]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"<b>💳 To'lov tizimlaridan birini tanlang:</b>",
-'parse_mode'=>'html',
-'reply_markup'=>$oplata,
-]);
-}
+exit();
+}}
 
-if(mb_stripos($data, "cards=")!==false){
-$ex = explode("=",$data);
+if(mb_stripos($data, "karta-")!==false){
+$ex = explode("-",$data);
 $kategoriya = $ex[1];
-$raqam = file_get_contents("hamyon/$kategoriya/raqam.txt");
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
+$raqam = file_get_contents("sozlamalar/hamyon/$kategoriya/raqam.txt");
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
@@ -4442,31 +3191,19 @@ Almashuvingiz muvaffaqiyatli bajarilishi uchun quyidagi harakatlarni amalga oshi
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
 [['text'=>"✅ To'lov qildim",'callback_data'=>"tolov"]],
-[['text'=>"◀️ Orqaga",'callback_data'=>"kiritish"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"oplata"]],
 ]])
 ]);
 }
 
-if($data == "tolov"){
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('deleteMessage',[
+if($data == "tolov" and joinchat($ccid)=="true"){
+bot('DeleteMessage',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
 ]);
-bot('sendMessage',[
+bot('SendMessage',[
 'chat_id'=>$ccid,
-'text'=>"<b>📝 To'lov miqdorini yuboring:</b>",
+'text'=>"<b>To'lov miqdorini kiriting:</b>",
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'resize_keyboard'=>true,
@@ -4477,20 +3214,51 @@ bot('sendMessage',[
 file_put_contents("step/$ccid.txt",'oplata');
 }
 
-if($userstep == "oplata"){
+if($userstep == "oplata" and joinchat($ccid)=="true"){
 if($tx=="◀️ Orqaga"){
 unlink("step/$cid.txt");
 }else{
 file_put_contents("step/hisob.$cid",$text);
 bot('SendMessage',[
 'chat_id'=>$cid,
-'text'=>"<b>🧾 To'lovingiz haqidagi chekni shu yerga yuboring:</b>",
+'text'=>"<b>To'lovingizni chek yoki skreenshotini shu yerga yuboring:</b>",
 'parse_mode'=>'html',
 ]);
 file_put_contents("step/$cid.txt",'rasm');
 }}
 
 if($userstep == "rasm"){
+if($cid==$admin){
+if($tx=="◀️ Orqaga"){
+unlink("step/$fid.txt");
+}else{
+$photo = $message->photo;
+$file = $photo[count($photo)-1]->file_id;
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"*Hisobni to'ldirganingiz haqida ma'lumot asosiy adminga yuborildi. Agar to'lovni amalga oshirganingiz haqida ma'lumot mavjud bo'lsa, hisobingiz to'ldiriladi.*",
+'parse_mode'=>'MarkDown',
+'reply_markup'=>$main_menuad,
+]);
+$hisob=file_get_contents("step/hisob.$fid");
+unlink("step/$fid.txt");
+bot('sendPhoto',[
+'chat_id'=>$admin,
+'photo'=>$file,
+'caption'=>"📄 <b>Foydalanuvchidan check:
+
+👮‍♂️ Foydalanuvchi:</b> <a href='https://tg://user?id=$cid'>$name</a>
+🔎 <b>ID raqami:</b> $fid
+💵 <b>To'lov miqdori:</b> $hisob $pul",
+'disable_web_page_preview'=>true,
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"✅ Hisobini to'ldirish",'callback_data'=>"on=$fid"]],
+[['text'=>"❌ Bekor qilish",'callback_data'=>"off=$fid"]],
+]])
+]);
+}}else{
 if($tx=="◀️ Orqaga"){
 unlink("step/$fid.txt");
 }else{
@@ -4498,54 +3266,54 @@ $photo = $message->photo;
 $file = $photo[count($photo)-1]->file_id;
 bot('sendMessage',[
 'chat_id'=>$cid,
-'text'=>"<b>💌 So'rovingiz adminga yuborildi!</b>
-
-<i>Biroz kuting...</i>",
-'parse_mode'=>'html',
-'reply_markup'=>$menyu,
+'text'=>"*Hisobni to'ldirganingiz haqida ma'lumot asosiy adminga yuborildi. Agar to'lovni amalga oshirganingiz haqida ma'lumot mavjud bo'lsa, hisobingiz to'ldiriladi.*",
+'parse_mode'=>'MarkDown',
+'reply_markup'=>$main_menu,
 ]);
-$hisob=file_get_contents("step/hisob.$cid");
+$hisob=file_get_contents("step/hisob.$fid");
+unlink("step/$fid.txt");
 bot('sendPhoto',[
-'chat_id'=>$builder24,
+'chat_id'=>$admin,
 'photo'=>$file,
 'caption'=>"📄 <b>Foydalanuvchidan check:
 
 👮‍♂️ Foydalanuvchi:</b> <a href='https://tg://user?id=$cid'>$name</a>
-🔎 <b>ID raqami:</b> $cid
+🔎 <b>ID raqami:</b> $fid
 💵 <b>To'lov miqdori:</b> $hisob $pul",
 'disable_web_page_preview'=>true,
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"✅ Tasdiqlash",'callback_data'=>"on=$cid=$hisob"],['text'=>"❌ Bekor qilish",'callback_data'=>"off=$cid=$hisob"]],
+[['text'=>"✅ Hisobini to'ldirish",'callback_data'=>"on=$fid"]],
+[['text'=>"❌ Bekor qilish",'callback_data'=>"off=$fid"]],
 ]])
 ]);
-unlink("step/$cid.txt");
-unlink("step/hisob.$cid");
-}}
+}}}
 
 if(mb_stripos($data,"on=")!==false){
 $odam=explode("=",$data)[1];
-$hisob=explode("=",$data)[2];
 bot('deleteMessage',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
 ]);
+$hisob=file_get_contents("step/hisob.$odam");
 bot('SendMessage',[
 'chat_id'=>$odam,
-'text'=>"<b>✅ So'rovingiz qabul qilindi!</b>
-
-<i>Hisobingizga $hisob $pul qo'shildi</i>",
+'text'=>"<b>Hisobingiz $hisob $pul ga to'ldirildi</b>",
 'parse_mode'=>'html',
 ]);
+$currency=file_get_contents("foydalanuvchi/hisob/$odam.1.txt");
 $get = file_get_contents("foydalanuvchi/hisob/$odam.txt");
 $get += $hisob;
+$currency += $hisob;
 file_put_contents("foydalanuvchi/hisob/$odam.txt",$get);
+file_put_contents("foydalanuvchi/hisob/$odam.1.txt",$currency);
 bot('SendMessage',[
-'chat_id'=>$builder24,
-'text'=>"<b>✅ Foydalanuvchi cheki qabul qilindi!</b>",
+'chat_id'=>$admin,
+'text'=>"<b>Foydalanuvchi hisobi $hisob $pul ga to'ldirildi</b>",
 'parse_mode'=>'html',
 ]);
+unlink("step/hisob.$odam");
 }
 
 if(mb_stripos($data,"off=")!==false){
@@ -4554,16 +3322,18 @@ bot('deleteMessage',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
 ]);
+$hisob=file_get_contents("step/hisob.$odam");
 bot('SendMessage',[
 'chat_id'=>$odam,
-'text'=>"<b>❌ So'rovingiz bekor qilindi!</b>",
+'text'=>"<b>Hisobingizni $hisob $pul ga to'ldirish bekor qilindi</b>",
 'parse_mode'=>'html',
 ]);
 bot('SendMessage',[
-'chat_id'=>$builder24,
-'text'=>"<b>❌ Foydalanuvchi cheki bekor qilindi!</b>",
+'chat_id'=>$admin,
+'text'=>"<b>Foydalanuvchi cheki bekor qilindi</b>",
 'parse_mode'=>'html',
 ]);
+unlink("step/hisob.$odam");
 }
 
 if($tx=="$tugma3" and joinchat($fid)=="true"){
@@ -4573,128 +3343,38 @@ bot('sendMessage',[
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"$tugma6",'callback_data'=>"taklifnoma"]],
-[['text'=>"$tugma7",'callback_data'=>"promokod"]],
+[['text'=>"$tugma7",'callback_data'=>"taklifnoma"]],
 ]])
 ]);
 }
 
 if($data == "orqaga3" and joinchat($ccid)=="true"){
-bot('editMessageText',[
+bot('deleteMessage',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
 ]);
-bot('editMessageText',[
+bot('SendMessage',[
 'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
 'text'=>"<b>📋 Quyidagilardan birini tanlang:</b>",
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"$tugma6",'callback_data'=>"taklifnoma"]],
-[['text'=>"$tugma7",'callback_data'=>"promokod"]],
+[['text'=>"$tugma7",'callback_data'=>"taklifnoma"]],
 ]])
 ]);
 }
 
-if($data=="promokod"){ 
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
+if($data == "taklifnoma" and joinchat($ccid)=="true"){
+$odam=file_get_contents("foydalanuvchi/referal/$ccid.txt");
 bot('deleteMessage',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
 ]);
 bot('sendMessage',[
 'chat_id'=>$ccid,
-'text'=>"<b>Promokodni yuboring:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"◀️ Orqaga"]]
-]])
-]);
-file_put_contents("step/$ccid.txt","getcoin");
-}
-
-if($userstep == 'getcoin'){
-if($text=="◀️ Orqaga"){
-unlink("step/$cid.txt");
-}else{
-$code = file_get_contents("code.txt");
-if($text == $code){
-$promopul = file_get_contents("codemiq.txt");
-$balans = file_get_contents("foydalanuvchi/hisob/$cid.txt");
-$qoshildi = $balans + $promopul;
-file_put_contents("foydalanuvchi/hisob/$cid.txt","$qoshildi");
-bot('sendmessage',[ 
-'chat_id'=>$cid, 
-'text'=>"✅<b> Promokodni to'g'ri yubordingiz va hisobingizga $promopul $pul qo'shildi</b>", 
-'parse_mode'=>"html",
-'reply_markup'=>$menyu,
-]);
-unlink("step/$cid.txt");
-bot('editMessageText',[
-'chat_id'=>"@".$promo."",
-'message_id'=>$post,
-'text'=>"<b>✅ Promokod ishlatildi!</b>
-
-🎫 <b>Promokod:</b> <del>$code</del>
-👤 <b>Foydalangan odam:</b> <a href='tg://user?id=$cid'>$cid</a>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"▶️ Botga kirish",'url'=>"https://t.me/$botname"]],
-]])
-]);
-unlink("code.txt");
-unlink("codemiq.txt"); 
-}else{ 
-bot('sendmessage',[ 
-'chat_id'=>$cid, 
-'text'=>"<b>⚠️ Bunday promokod topilmadi!</b>",
-'parse_mode'=>"html",
-]); 
-}}}
-
-if($data == "taklifnoma" and joinchat($ccid)=="true"){
-$odam=file_get_contents("foydalanuvchi/referal/$ccid.txt");
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
 'text'=>"<b>🔗 Sizning taklif havolangiz:</b>
 
-https://t.me/$botname?start=$ccid
+<code>https://t.me/$botname?start=$ccid</code>
 
 <b>1 ta taklif uchun $taklifpul so'm beriladi
 
@@ -4702,113 +3382,13 @@ Sizning takliflaringiz: $odam ta</b>",
 'parse_mode'=>"html",
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
+[['text'=>"👥 Do'stlarga yuborish",'url'=>"https://t.me/share/url?url=https://t.me/$botname?start=$ccid"]],
 [['text'=>"◀️ Orqaga",'callback_data'=>"orqaga3"]],
 ]])
 ]);
 }
 
-if($tx=="$tugma4" and joinchat($fid)=="true"){
-$karta1 = $kartanarx * 1;
-$karta3 = $kartanarx * 3;
-$karta7 = $kartanarx * 7;
-bot('sendMessage',[
-'chat_id'=>$cid,
-'text'=>"<b>Karta sotib olish uchun narxlar bilan tanishing!</b>
-
-🧩 <b>[1] dona karta</b> - $karta1 $pul
-🧩 <b>[3] dona karta</b> - $karta3 $pul
-🧩 <b>[7] dona karta</b> - $karta7 $pul
-
-Quyidagilardan birini tanlang:",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"🧩 [1]",'callback_data'=>"card-1-$karta1"],['text'=>"🧩 [3]",'callback_data'=>"card-3-$karta3"],['text'=>"🧩 [7]",'callback_data'=>"card-7-$karta7"]],
-]])
-]);
-}
-
-if($data=="sotib_olish" and joinchat($ccid)=="true"){
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-$karta1 = $kartanarx * 1;
-$karta3 = $kartanarx * 3;
-$karta7 = $kartanarx * 7;
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"<b>Karta sotib olish uchun narxlar bilan tanishing!</b>
-
-🧩 <b>[1] dona karta</b> - $karta1 $pul
-🧩 <b>[3] dona karta</b> - $karta3 $pul
-🧩 <b>[7] dona karta</b> - $karta7 $pul
-
-Quyidagilardan birini tanlang:",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'inline_keyboard'=>[
-[['text'=>"🧩 [1]",'callback_data'=>"card-1-$karta1"],['text'=>"🧩 [3]",'callback_data'=>"card-3-$karta3"],['text'=>"🧩 [7]",'callback_data'=>"card-7-$karta7"]],
-]])
-]);
-}
-
-if(mb_stripos($data, "card-")!==false){
-$ex = explode("-",$data);
-$son = $ex[1];
-$narx = $ex[2];
-$get = file_get_contents("foydalanuvchi/hisob/$ccid.txt");
-if($get < "$narx"){
-bot("answerCallbackQuery",[
-'callback_query_id'=>$callid,
-'text'=>"⚠️ Mablag' yetarli emas!
-
-Balansingiz: $get $pul",
-'show_alert'=>true,
-]);
-}else{
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('deleteMessage',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-]);
-bot('sendMessage',[
-'chat_id'=>$ccid,
-'text'=>"✅<b> [$son] ta karta uchun to'lov muvaffaqiyatli yechildi!</b>",
-'parse_mode'=>'html',
-]);
-$karta = file_get_contents("foydalanuvchi/hisob/$ccid.karta");
-$plus = $karta + $son;
-file_put_contents("foydalanuvchi/hisob/$ccid.karta", $plus);
-$hisob = file_get_contents("foydalanuvchi/hisob/$ccid.txt");
-$minus = $hisob - $narx;
-file_put_contents("foydalanuvchi/hisob/$ccid.txt", $minus);
-}}
-
-if($tx=="$tugma5" and joinchat($fid)=="true"){
+if($text=="☎️ Murojaat" and joinchat($cid)==true){
 bot('sendMessage',[
 'chat_id'=>$cid,
 'text'=>"<b>📝 Murojaat matnini yuboring:</b>",
@@ -4819,52 +3399,69 @@ bot('sendMessage',[
 [['text'=>"◀️ Orqaga"]],
 ]])
 ]);
-file_put_contents("step/$cid.txt","suport");
+file_put_contents("step/$cid.step","murojat");
 }
 
-if($userstep=="suport"){
-if($tx=="◀️ Orqaga"){
-unlink("step/$cid.txt");
-}else{
+if($data=="boglanish" and joinchat($ccid)==true){
+bot('deleteMessage',[
+'chat_id'=>$ccid,
+'message_id'=>$cmid,
+]);
 bot('sendMessage',[
-'chat_id'=>$builder24,
-'text'=>"<b>📨 Yangi murojat keldi:</b> <a href='tg://user?id=$cid'>$cid</a>
+'chat_id'=>$ccid,
+'text'=>"<b>📝 Murojaat matnini yuboring:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"◀️ Orqaga"]],
+]])
+]);
+file_put_contents("step/$ccid.txt","murojat");
+}
 
-<b>📑 Murojat matni:</b> $tx
+if($userstep=="murojat"){
+if($text=="◀️ Orqaga"){
+unlink("step/$cid.step");
+}else{
+file_put_contents("step/$cid.murojat","$cid");
+$murojat=file_get_contents("step/$cid.murojat");
+bot('sendMessage',[
+'chat_id'=>$admin,
+'text'=>"<b>📨 Yangi murojat keldi:</b> $murojat
+
+<b>📑 Murojat matni:</b> $text
 
 <b>⏰ Kelgan vaqti:</b> $soat",
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"Javob yozish",'callback_data'=>"yozish=$cid"]],
+[['text'=>"💌 Javob yozish",'callback_data'=>"yozish=$murojat"]],
 ]])
 ]);
-}
+unlink("step/$murojat.txt");
+if($cid==$admin){
 bot('sendMessage',[
-'chat_id'=>$cid,
+'chat_id'=>$admin,
 'text'=>"<b>✅ Murojaatingiz yuborildi.</b>
 
 <i>Tez orada javob qaytaramiz!</i>",
 'parse_mode'=>'html',
-'reply_markup'=>$menyu,
+'reply_markup'=>$main_menuad,
 ]);
-unlink("step/$cid.txt");
-}
+}else{
+bot('sendMessage',[
+'chat_id'=>$murojat,
+'text'=>"<b>✅ Murojaatingiz yuborildi.</b>
+
+<i>Tez orada javob qaytaramiz!</i>",
+'parse_mode'=>'html',
+'reply_markup'=>$main_menu,
+]);
+}}}
 
 if(mb_stripos($data,"yozish=")!==false){
 $odam=explode("=",$data)[1];
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
-bot('editMessageText',[
-'chat_id'=>$ccid,
-'message_id'=>$cmid,
-'text'=>"⏱ <b>Yuklanmoqda...</b>",
-'parse_mode'=>'html',
-]);
 bot('deleteMessage',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
@@ -4885,15 +3482,15 @@ file_put_contents("step/$ccid.javob","$odam");
 
 if($userstep=="javob"){
 if($tx=="◀️ Orqaga"){
-unlink("step/$cid.txt");
-unlink("step/$cid.javob");
+unlink("step/$admin.step");
+unlink("step/$admin.javob");
 }else{
 $murojat=file_get_contents("step/$cid.javob");
 bot('sendMessage',[
 'chat_id'=>$murojat,
 'text'=>"<b>☎️ Administrator:</b>
 
-$tx",
+<i>$text</i>",
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
@@ -4901,13 +3498,13 @@ $tx",
 ]])
 ]);
 bot('sendMessage',[
-'chat_id'=>$builder24,
+'chat_id'=>$admin,
 'text'=>"<b>Javob yuborildi</b>",
 'parse_mode'=>"html",
-'reply_markup'=>$menyu,
+'reply_markup'=>$main_menuad,
 ]);
 unlink("step/$murojat.murojat");
-unlink("step/$cid.txt");
-unlink("step/$cid.javob");
+unlink("step/$admin.step");
+unlink("step/$admin.javob");
 }}
 ?>

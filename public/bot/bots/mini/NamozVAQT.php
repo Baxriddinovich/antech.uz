@@ -553,6 +553,6 @@ bot('sendMessage',[
 'text'=>"🖥",
 'reply_markup'=>$admin1_menu,
 ]);
-unlink("admin/$cid.txt");
+unlink("step/$cid.txt");
 }
 ?>

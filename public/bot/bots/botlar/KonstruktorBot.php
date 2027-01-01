@@ -1868,7 +1868,7 @@ $status="Yoqilgan";
 $status="O'chirilgan";
 }
 if($status == "Yoqilgan"){
-unlink("bonus/bonnom.txt");
+unlink("hamyon/holat.txt");
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
@@ -1880,7 +1880,7 @@ bot('editMessageText',[
 ]])
 ]);
 }else{
-file_put_contents("hamyon/holati.txt","📳 Payme (Avto to'lov)");
+file_put_contents("hamyon/holat.txt","📳 Payme (Avto to'lov)");
 bot('editMessageText',[
 'chat_id'=>$ccid,
 'message_id'=>$cmid,
@@ -2688,7 +2688,7 @@ $kod = str_replace("API_TOKEN", "$tokeni", $kod);
 $kod = str_replace("ADMIN_ID", "$ccid", $kod);
 file_put_contents("foydalanuvchi/$ccid/$ex/$turi.php","$kod");
 file_put_contents("foydalanuvchi/$ccid/$ex/botholat.txt","activ");
-$get = json_decode(file_get_contents("https://api.telegram.org/bot$tokeni/setwebhook?url=https://".$_SERVER['SERVER_NAME']."/$xostfile/foydalanuvchi/$adminid/$botnomi/foydalanuvchi/$builder24/$botname/foydalanuvchi/$ccid/$ex/$turi.php"))->result;
+$get = json_decode(file_get_contents("https://api.telegram.org/bot$tokeni/setwebhook?url=https://".$_SERVER['SERVER_NAME']."/$xostfile/bots/$botnomi/foydalanuvchi/$builder24/$botname/foydalanuvchi/$ccid/$ex/$turi.php"))->result;
 if($get){
 if($p>=$narx){
 bot('editMessageText',[
@@ -3490,7 +3490,9 @@ file_put_contents("foydalanuvchi/$cid/$botuser/kunida.txt","$kun");
 file_put_contents("foydalanuvchi/$cid/$botuser/token.txt","$tx");
 file_put_contents("foydalanuvchi/$cid/$botuser/botholat.txt","activ");
 file_put_contents("foydalanuvchi/$cid/$botuser/turi.txt","$turi");
-file_put_contents("foydalanuvchi/$cid/bots.txt");
+if(!file_exists("foydalanuvchi/$cid/bots.txt")){
+file_put_contents("foydalanuvchi/$cid/bots.txt","");
+}
 $bots=file_get_contents("foydalanuvchi/$cid/bots.txt");
 file_put_contents("foydalanuvchi/$cid/bots.txt", "$bots\n$botuser");
 bot('editMessageText',[

@@ -648,7 +648,7 @@ $odam = file_get_contents("odam/$cid3.txt");
 $b = $odam + 1;
 file_put_contents("pul/$cid3.txt","$a");
 file_put_contents("odam/$cid3.txt","$b");
-if($ccid != $admin){
+if($cid2 != $admin){
 bot('SendMessage',[
 'chat_id'=>$cid2,
 'text'=>"$welcome",
@@ -1264,8 +1264,8 @@ file_put_contents("step/$cid2.step",'plus');
 }
 
 if($step == "plus"){
-if($data=="Foydalanuvchi"){
-unlink("step/$ccid.step");
+if($data=="foydalanuvchi"){
+unlink("step/$cid2.step");
 }else{
 if($cid == $admin){
 if(is_numeric($text)=="true"){
@@ -1310,7 +1310,7 @@ file_put_contents("step/$cid2.step",'minus');
 
 if($step == "minus"){
 if($data=="foydalanuvchi"){
-unlink("step/$ccid.step");
+unlink("step/$cid2.step");
 }else{
 if($cid == $admin){
 if(is_numeric($text)=="true"){

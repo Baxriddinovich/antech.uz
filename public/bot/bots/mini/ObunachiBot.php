@@ -476,7 +476,7 @@ file_put_contents("step/$cid2.step","getcoin");
 
 if($step == 'getcoin'){
 if($text=="◀️ Orqaga"){
-unlink("step/$cid.txt");
+unlink("step/$cid.step");
 }else{
 $code = file_get_contents("code.txt");
 if($text == $code){
@@ -490,7 +490,7 @@ bot('sendmessage',[
 'parse_mode'=>"html",
 'reply_markup'=>$menyu,
 ]);
-unlink("step/$cid.txt");
+unlink("step/$cid.step");
 bot('editMessageText',[
 'chat_id'=>"@".$promo."",
 'message_id'=>$post,
@@ -631,12 +631,12 @@ bot('sendMessage',[
 [['text'=>"◀️ Orqaga"]]
 ]])
 ]);
-file_put_contents("step/$cid2.txt","otkazma");
+file_put_contents("step/$cid2.step","otkazma");
 }
 
 if($step == "otkazma"){
 if($text=="◀️ Orqaga"){
-unlink("step/$cid.txt");
+unlink("step/$cid.step");
 }else{
 $odambor = file_get_contents("pul/$text.txt");
 if($odambor){
@@ -652,8 +652,7 @@ bot('sendMessage',[
 [['text'=>"◀️ Orqaga"]]
 ]])
 ]);
-
-file_put_contents("step/$cid.txt","otkazma2-$text");
+file_put_contents("step/$cid.step","otkazma2-$text");
 }else{
 bot('sendMessage',[
 'chat_id'=>$cid,
@@ -666,7 +665,7 @@ Qayta yuboring:",
 
 if(mb_stripos($step, "otkazma2-")!==false){
 if($text=="◀️ Orqaga"){
-unlink("step/$cid.txt");
+unlink("step/$cid.step");
 }else{
 $ex = explode("-",$step);
 $odam = $ex[1];
@@ -684,7 +683,7 @@ bot('sendMessage',[
 'parse_mode'=>'html',
 'reply_markup'=>$menyu,
 ]);
-unlink("step/$cid.txt");
+unlink("step/$cid.step");
 bot("sendMessage",[
 "chat_id"=>$odam,
 "text"=>"<a href='tg://user?id=$cid'>$cid</a><b> hisobingizga $text $pul o'tkazdi</b>",
@@ -1066,7 +1065,7 @@ bot('editMessageText',[
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"☎️ Administrator",url=>"tg://user?id=$admin"]],
+[['text'=>"☎️ Administrator",'url'=>"tg://user?id=$admin"]],
 [['text'=>"◀️ Orqaga",'callback_data'=>"orqa"]],
 ]])
 ]);
@@ -1091,7 +1090,7 @@ bot('editMessageText',[
 'parse_mode'=>'html',
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
-[['text'=>"☎️ Administrator",url=>"tg://user?id=$admin"]],
+[['text'=>"☎️ Administrator",'url'=>"tg://user?id=$admin"]],
 [['text'=>"◀️ Orqaga",'callback_data'=>"orqa"]],
 ]])
 ]);
@@ -1419,7 +1418,7 @@ $types = $get->result->type;
 $gr_name = $get->result->title;
 $gr_user = $get->result->username;
 if($types != "channel"){
-if($types="supergroup" and $types="group"){
+if($types=="supergroup" or $types=="group"){
 $pulmiq=file_get_contents("nakrutka/$cid/miqdor.txt");
 file_put_contents("nakrutka/$cid/manzil.txt",$text);
 $inew = $pulmiq * $guruho;
@@ -1968,7 +1967,7 @@ bot('SendMessage',[
 'chat_id'=>$cid,
 'text'=>"<b>$text - kanal qo'shildi</b>",
 'parse_mode'=>'html',
-'reply_markup'=>$admin1_menu,
+'reply_markup'=>$panel,
 ]);
 unlink("step/$cid.step");
 }}else{
@@ -3111,7 +3110,7 @@ file_put_contents("step/$cid2.step","tolov");
 
 if($step=="tolov"){
 if($tx=="🗄 Boshqarish"){
-unlink("step/$cid.txt");
+unlink("step/$cid.step");
 }else{
 if(isset($text)){
 $kategoriya2 = file_get_contents("admin/hamyon/kategoriya.txt");
@@ -3137,7 +3136,7 @@ if(mb_stripos($step, "raqam-")!==false){
 $ex = explode("-",$step);
 $kat = $ex[1];
 if($tx=="🗄 Boshqarish"){
-unlink("step/$cid.txt");
+unlink("step/$cid.step");
 unlink("admin/hamyon/$kat");
 }else{
 file_put_contents("admin/hamyon/$kat/raqam.txt",$text);

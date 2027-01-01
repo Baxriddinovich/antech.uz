@@ -1649,8 +1649,8 @@ file_put_contents("step/$ccid.txt",'add-admin');
 }
 
 if($userstep=="add-admin" and $cid == $builder24){
-if($tx=="🗄 Boshqarish"){
-unlink("step/$cid.step");
+if($tx=="🗄 Boshqaruv"){
+unlink("step/$cid.txt");
 }else{
 if(is_numeric($text)=="true"){
 if($text != $builder24){
@@ -1701,8 +1701,8 @@ file_put_contents("step/$ccid.txt",'remove-admin');
 }
 
 if($userstep == "remove-admin" and $cid == $builder24){
-if($tx=="🗄 Boshqarish"){
-unlink("step/$cid.step");
+if($tx=="🗄 Boshqaruv"){
+unlink("step/$cid.txt");
 }else{
 if(is_numeric($text)=="true"){
 if($text != $builder24){
@@ -2248,7 +2248,7 @@ if($userstep == "matn3"){
 if($tx=="🗄 Boshqaruv"){
 unlink("step/$cid.txt");
 }else{
-file_put_contents("sozlamalar/matn/info.txt","$tx");
+file_put_contents("sozlamalar/matn/qollama.txt","$tx");
 bot('sendMessage',[
 'chat_id'=>$cid,
 'text'=>"<b>Muvaffaqiyatli o'zgartirildi.</b>",

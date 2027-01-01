@@ -141,6 +141,8 @@ $admins_manager = json_encode([
 [['text'=>"🗄 Boshqarish"],],
 ]]);
 
+$back = "◀️ Orqaga";
+
 $ortga = json_encode([
 'resize_keyboard'=>true,
 'keyboard'=>[
@@ -416,7 +418,6 @@ bot('sendMessage',[
 'chat_id'=>$cid,
 'text'=>"<b>👨‍💻 Bu bo‘limni faqat bot administratori ishlata oladi!</b>",
 'parse_mode'=>'html',
-'reply_markup'=>$home,
 ]);
 }}
 
@@ -447,7 +448,6 @@ bot('sendMessage',[
 'chat_id'=>$cid,
 'text'=>"<b>👨‍💻 Bu bo‘limni faqat bot administratori ishlata oladi!</b>",
 'parse_mode'=>'html',
-'reply_markup'=>$home,
 ]);
 }}
 
@@ -674,7 +674,6 @@ bot('sendMessage',[
 
 🤖 Botga qayta /start bosing</b>",
 'parse_mode'=>'html',
-'reply_markup'=>$home,
 ]);
 }}}
 
@@ -810,7 +809,6 @@ bot('sendMessage',[
 'chat_id'=>$text,
 'text'=>"<b>👨‍💻 Siz botga admin qilib tayinlandingiz!</b>",
 'parse_mode'=>'html',
-'reply_markup'=>$home,
 ]);
 }else{
 unlink("step/$cid/$cid.txt");
@@ -868,7 +866,6 @@ bot('sendMessage',[
 'chat_id'=>$text,
 'text'=>"<b>👨‍💻 Siz bot adminligidan olib tashlandingiz!</b>",
 'parse_mode'=>'html',
-'reply_markup'=>$home,
 ]);
 }else{
 bot('sendMessage',[

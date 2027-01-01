@@ -648,7 +648,7 @@ $odam = file_get_contents("odam/$cid3.txt");
 $b = $odam + 1;
 file_put_contents("pul/$cid3.txt","$a");
 file_put_contents("odam/$cid3.txt","$b");
-if($ccid != $admin){
+if($cid2 != $admin){
 bot('SendMessage',[
 'chat_id'=>$cid2,
 'text'=>"$welcome",
@@ -1264,8 +1264,8 @@ file_put_contents("step/$cid2.step",'plus');
 }
 
 if($step == "plus"){
-if($data=="Foydalanuvchi"){
-unlink("step/$ccid.step");
+if($data=="foydalanuvchi"){
+unlink("step/$cid2.step");
 }else{
 if($cid == $admin){
 if(is_numeric($text)=="true"){
@@ -1310,7 +1310,7 @@ file_put_contents("step/$cid2.step",'minus');
 
 if($step == "minus"){
 if($data=="foydalanuvchi"){
-unlink("step/$ccid.step");
+unlink("step/$cid2.step");
 }else{
 if($cid == $admin){
 if(is_numeric($text)=="true"){
@@ -1857,50 +1857,38 @@ unlink("step/$cid.step");
 }
 
 if($data == "forsend"){
-$lich=substr_count($user_id,"\n");
 bot('deleteMessage',[
 'chat_id'=>$cid2,
 'message_id'=>$mid2,
 ]);
-bot('sendMessage',[
+bot('SendMessage',[
 'chat_id'=>$cid2,
-'text'=>"<b>$lich ta foydalanuvchiga yuboriladigan forward xabarni yuboring:</b>",
-'parse_mode'=>"html",
-'reply_markup'=>json_encode([
-'resize_keyboard'=>true,
-'keyboard'=>[
-[['text'=>"🗄 Boshqarish"]],
-]])
+'text'=>"*Xabaringizni yuboring:*",
+'parse_mode'=>"markdown",
+'reply_markup'=>$boshqarish
 ]);
-file_put_contents("step/$cid2.step","forward");
+file_put_contents("step/$cid2.step","forusers");
 }
-if($step=="forward"){
+if($step=="forusers"){
 if($tx=="🗄 Boshqarish"){
 unlink("step/$cid.step");
 }else{
-if(in_array($cid,$admin)){
-$lich=substr_count($user_id,"\n");
-bot('sendmessage',[
-'chat_id'=>$cid,
-'text'=>"<b>$lich ta foydalanuvchiga xabar yuborish boshlandi!</b>",
-'parse_mode'=>"html",
-'reply_markup'=>$panel,
-]);
-$lichka = explode("\n",$user_id);
+if($cid == $admin){
+$lich = file_get_contents("azo.dat");
+$lichka = explode("\n",$lich);
 foreach($lichka as $lichkalar){
-$fors=bot("forwardMessage",[
+$okforuser=bot("forwardMessage",[
 'from_chat_id'=>$cid,
 'chat_id'=>$lichkalar,
 'message_id'=>$mid,
 ]);
-unlink("step/$cid.step");
 }}}}
-if($fors){
-$lich=substr_count($user_id,"\n");
+if($okforuser){
 bot("sendmessage",[
-'chat_id'=>$cid,
-'text'=>"<b>$lich ta foydalanuvchiga muvaffaqiyatli yuborildi</b>",
+'chat_id'=>$admin,
+'text'=>"<b>Hammaga yuborildi ✅</b>",
 'parse_mode'=>'html',
+'reply_markup'=>$panel
 ]);
 unlink("step/$cid.step");
 }
